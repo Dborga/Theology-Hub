@@ -26,7 +26,13 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					soft: 'hsl(var(--primary-soft))'
+				},
+				sacred: {
+					DEFAULT: 'hsl(var(--sacred))',
+					foreground: 'hsl(var(--sacred-foreground))',
+					soft: 'hsl(var(--sacred-soft))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
@@ -67,6 +73,24 @@ export default {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'
+			},
+			backgroundImage: {
+				'gradient-divine': 'var(--gradient-divine)',
+				'gradient-peaceful': 'var(--gradient-peaceful)',
+				'gradient-sacred': 'var(--gradient-sacred)'
+			},
+			boxShadow: {
+				'divine': 'var(--shadow-divine)',
+				'sacred': 'var(--shadow-sacred)',
+				'soft': 'var(--shadow-soft)'
+			},
+			transitionTimingFunction: {
+				'divine': 'cubic-bezier(0.23, 1, 0.32, 1)',
+				'gentle': 'ease'
+			},
+			fontFamily: {
+				'serif': ['Crimson Text', 'serif'],
+				'sans': ['Inter', 'system-ui', 'sans-serif']
 			},
 			keyframes: {
 				'accordion-down': {
