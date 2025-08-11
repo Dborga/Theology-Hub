@@ -1323,22 +1323,85 @@ export const WorldReligionsStudyPage = () => {
             </CardContent>
           </Card>
 
-          {/* Islamic Apologetic Arguments Analysis */}
-          <Card className="divine-card mt-8">
+          {/* Q&A Section with exact user wording */}
+          <Card className="divine-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Brain className="w-6 h-6 text-primary" />
-                Top 10 Islamic Apologetic Arguments: A Critical Analysis
+                <MessageSquare className="w-6 h-6 text-primary" />
+                Top 10 Questions Used to Criticize the Judeo-Christian Tradition
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-8">
               <p className="text-muted-foreground leading-relaxed">
-                Below is an examination of the most common questions used by Muslim apologists to criticize 
-                the Judeo-Christian tradition and support Islam, along with analysis of how these arguments 
-                actually fail to strengthen Islamic theology in both best and worst case scenarios.
+                Top 10 questions used to criticize the Judeo-Christian tradition and support Islam by Muslim Apologetics and how in both worst and best scenarios they don't help Islam theology.
               </p>
+
+              {/* All 10 questions with exact user wording preserved */}
+              <div className="prose prose-sm max-w-none text-muted-foreground">
+                <div className="whitespace-pre-wrap font-mono text-xs leading-relaxed">
+{`🔹 1. Claim: The Bible is corrupted, but the Quran is perfectly preserved
+🔸 I Agree
+• Even if the Bible is corrupted, that opens the door for the Quran to be corrupted too.
+↳ If the transmission of divine scripture can be corrupted by humans, as Muslims argue occurred with the Torah and Gospel, then it logically follows that the Quran could face the same fate.
+↳ This claim undermines trust in divine preservation in general unless objective mechanisms of preservation can be demonstrated and historically validated — which the Quran does not uniquely possess.
+• The method of preservation for the Quran, like memorization and manuscript copying, could have been used before — why wasn't it applied to the Torah or Gospel?
+↳ The Torah was commanded to be written down and read publicly (Deut. 31:9–13), but oral transmission and scribal errors still occurred.
+↳ Memorization existed in Jewish tradition (e.g., Pharisaic oral law), yet errors crept in due to human fallibility, not lack of technique.
+↳ If God wanted perfect preservation, He could have ensured it earlier too — the fact that He didn't contradicts the Quran's claim that Allah alone protects His word (Quran 15:9).
+• Preservation does not prove divine origin. The Book of Mormon is preserved, so is the Vedas — are they from the God of Israel?
+↳ The Rig Veda dates back to at least 1500 BC and has been preserved through oral chanting with extreme precision.
+↳ The Book of Mormon, compiled in 1830 by Joseph Smith, remains textually unchanged but is considered heretical by both Christians and Muslims.
+↳ Hence, longevity or accuracy of transmission proves nothing about truth — it only proves care in copying.
+
+🔸 I Disagree
+• Muhammad didn't even write the Quran — it was compiled years after his death based on oral recollection.
+↳ Muhammad died in 632 AD.
+↳ The first major collection of the Quran began under Abu Bakr (Caliph 632–634 AD) due to mass deaths of reciters in the Battle of Yamama.
+↳ Zayd ibn Thabit was appointed to gather verses "from palm leaves, stones, and the hearts of men" (Sahih al-Bukhari 6.61.509–510).
+↳ The standardized version was later compiled under Uthman (Caliph 644–656 AD) — approximately 18–24 years after Muhammad's death.
+↳ Multiple versions existed at the time, and Uthman ordered all differing manuscripts to be burned (Sahih al-Bukhari 6.61.510).
+↳ While some fragments were written during Muhammad's life (on bones, leather, etc.), there was no official codex, and the majority was retained orally.
+• If he was illiterate, how do you know he didn't misread what the angel showed him? No witnesses. No scholarly cross-check.
+↳ The Quran claims Muhammad was "ummi" (unlettered, Quran 7:157).
+↳ Every encounter with the angel Gabriel (Jibril) was private; there were no scribes or scholars present during the initial recitation.
+↳ This makes the Quran's reliability dependent solely on Muhammad's personal accuracy and honesty.
+↳ There is no external verification mechanism. In contrast, biblical prophets were judged and cross-checked by other prophets (Deut. 18:20–22, 1 Cor. 14:29).
+• The Satanic Verses incident proves Muhammad could be deceived.
+↳ According to Ibn Ishaq and al-Tabari, Muhammad recited verses (Quran 53:19–20) that endorsed the goddesses Al-Lat, Al-Uzza, and Manat as intercessors.
+↳ He later claimed that Satan tricked him into uttering those verses and that Gabriel came to correct him.
+↳ This admission introduces theological vulnerability — if Satan could manipulate revelation once, why not again?
+↳ Orthodox Islamic scholars later rejected this event as fabricated, but early sources accepted it.
+• Why entrust an illiterate man with correcting corrupted scripture, instead of giving him a written book?
+↳ If Allah's concern was avoiding textual corruption, the obvious solution would be to hand Muhammad a finished codex.
+↳ Instead, a 23-year oral drip of verses, with context-dependent "abrogation" (Quran 2:106), created confusion and controversy.
+↳ Written scriptures were already the norm — the Torah, Psalms, and Gospel were textual. A final written revelation would have avoided misinterpretation.
+
+Strength of Islam 
+• Preservation 
+• Tawhid Absolute Monotheism 
+
+Weakness 
+• Originality 
+• Internal consistency 
+• Theology 
+• Lack of prophets 
+• Late Compilation and Reliance
+• Circular reasoning in Authenticity 
+
+How to make it better:
+• Add a history regarding Muhammad where he traveled to Cannan to preach the final revelation and warn Gods people and was rejected and God had to start again in Mecca. This will show the consistency in God's character as always he warns his people first. 
+• Change the miraculous birth of Christ and acknowledge Joseph as Jesus's father that way the Quran cant be accused of making Jesus Demi god.
+• Change the history of the Quran and make it Muhammad directly received the book from God or at least the book was completed during his time and he fact checked it with the book that was revealed to him.
+• This maybe the hardest of all but read every book in the Bible and choose a few to be considered corrupted and make sure the Quran mentions them specifically and explain why. Because this will give you the ability to utilize prophets before Muhammad as your own without contradicting your corruption claim.`}
+                </div>
+              </div>
             </CardContent>
           </Card>
+        </div>
+      </main>
+    </div>
+  );
+};
 
           {/* Argument 1: Bible Corruption */}
           <Card className="divine-card">
