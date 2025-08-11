@@ -712,40 +712,306 @@ export default function WorldReligionsStudyPage() {
             <TabsContent value="islam-analysis" className="space-y-8">
               <div className="text-center py-8">
                 <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-blue-100 to-indigo-100 border-blue-300">
-                  Part 3: Islam Analysis - Theological Examination
+                  Part 3: Islam - Why I'm not Muslim
                 </Badge>
               </div>
 
+              {/* Introduction */}
               <Card className="divine-card">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <MessageSquare className="w-6 h-6 text-sacred" />
-                    Introduction to Islamic Analysis
+                    Introduction
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground leading-relaxed mb-6">
-                    This section provides a detailed theological examination of Islamic claims and doctrines. 
-                    We approach this analysis with respect for Muslim individuals while critically examining 
-                    the theological and historical foundations of Islamic apologetics through a biblical lens.
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <img 
+                      src="/lovable-uploads/820dc08b-2d6c-43f9-a8e1-e0c6c24e629c.png" 
+                      alt="The Kaaba with pilgrims circling in prayer"
+                      className="w-full rounded-lg shadow-md"
+                    />
+                    <div className="flex flex-col justify-center space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <img 
+                          src="/lovable-uploads/19f7daa5-51fc-473c-b31f-61fbcceedcfe.png" 
+                          alt="Ancient Hubal relief showing moon worship"
+                          className="w-full rounded-lg shadow-md"
+                        />
+                        <img 
+                          src="/lovable-uploads/b64d4940-40fa-412e-86fc-2c9dc4fc5836.png" 
+                          alt="Crescent Moon symbol in ancient carving"
+                          className="w-full rounded-lg shadow-md"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Welcome to this page of my website, where I share my personal reasons for not believing in Islamic theology, offering a critical examination of its claims and practices. I explore how, upon closer inspection, Islam shares significant structural similarities with other religions, such as Hinduism, and how its theological foundations raise important questions about historical authenticity and doctrinal consistency.
                   </p>
                   
-                  <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                    <h4 className="font-semibold mb-4 text-blue-800">Approach to Analysis</h4>
-                    <ul className="space-y-2 text-sm text-blue-700">
-                      <li>• Examining claims about Quranic preservation and biblical corruption</li>
-                      <li>• Analyzing Islamic christology and views of Jesus Christ</li>
-                      <li>• Investigating claimed biblical prophecies about Muhammad</li>
-                      <li>• Evaluating assertions about Islamic peace and tolerance</li>
-                      <li>• Assessing claims about Paul's alleged corruption of Christianity</li>
-                    </ul>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Firstly, I disagree with Islam's bold claim that our Holy Scripture has been corrupted. This claim lacks substantial evidence and contradicts the nature of the true God of Abraham, Jacob, and Isaac—known for thousands of years before Muhammad attempted to merge Him with the pre-Islamic pagan gods of Arabia. Muhammad's narrative introduces Ishmael to the known title of God and redefines biblical stories to fit his own revelations, which, according to Islamic tradition, occurred during meditation in a cave. However, these revelations come with no supporting evidence, yet followers are expected to accept them simply because Muhammad and the Quran assert them to be true.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Biblical Corruption Claims */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Book className="w-6 h-6 text-primary" />
+                    Claims of Biblical Corruption
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    According to Muslim scholars like Muhammad al-Bukhari and al-Tabari, the Quran does assert that previous scriptures were altered by their followers over time. However, this assertion is not universally accepted. Studies in textual criticism and the preservation of ancient scriptures, such as the Dead Sea Scrolls, demonstrate a remarkable consistency in the Hebrew Bible, particularly in its Old Testament books. As F.F. Bruce and James VanderKam note, "The transmission of the Hebrew Bible is one of the most extraordinary phenomena in the history of literature" (Bruce, The Canon of Scripture; VanderKam, The Dead Sea Scrolls and the Bible). These findings support the idea that the Bible, especially in its Hebrew form, has not been corrupted to the extent Islam claims.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    A closer look at Muhammad's reinterpretation of Biblical figures reveals significant divergences between Islamic and Jewish-Christian traditions. For example, the Quran's narrative of Abraham, Ishmael, and Isaac diverges sharply from the Bible's account. In Genesis 17:19, Isaac, not Ishmael, is promised as the heir of God's covenant, yet the Quran, in Surah 37:100-113, aligns Ishmael with this promise. This change has profound theological implications, as it not only alters the family dynamics of Abraham but also reorients the Abrahamic covenant. Scholars such as Gregory Baum and Michael Cook have noted that Muhammad's choice to integrate Ishmael as the chosen heir rather than Isaac was not just a theological shift but a strategic means of placing Arabia at the center of Abrahamic history (Baum, Islam: A Theological Introduction; Cook, Muhammad). These alterations demonstrate Muhammad's attempt to reframe sacred history for the political and social needs of his followers.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* The Kaaba and Abraham */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="w-6 h-6 text-primary" />
+                    The Kaaba and Abraham: Historical Problems
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Furthermore, the Quran claims that Abraham was involved in building the Kaaba, yet there is no historical evidence to support this. The history of that location is filled with pagan gods and goddesses, and pre-Islamic Arabia shows no connection with the God of Israel. There is no indication that Abraham was ever in that region, let alone building a house for God. I will delve into these questions and provide more detailed explanations below.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Archaeological findings indicate that the Kaaba was a central shrine for pre-Islamic Arabian polytheism, housing idols representing multiple deities, including Hubal, Al-Lat, Al-Uzza, and Manat. According to historian Patricia Crone, there is little archaeological or textual evidence that ties Abraham to the Kaaba, as Crone points out in "Meccan Trade and the Rise of Islam" (Crone, Meccan Trade and the Rise of Islam). The association of Abraham with the Kaaba may have been introduced to give the shrine a more profound religious legitimacy in the face of emerging monotheistic movements. The idea that Abraham built the Kaaba is more of a theological justification than a historical fact. The archaeological findings surrounding the Kaaba strongly point to its roots in Arabian polytheism, with its association with Islam being a later theological reinterpretation.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Revelation of the Quran */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Eye className="w-6 h-6 text-primary" />
+                    Revelation of the Quran
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Prophet Muhammad, born in Mecca around 570 CE, is regarded as the final prophet in Islam. Muslims believe that Muhammad received revelations from God through the angel Gabriel over a period of approximately 23 years. These revelations began when Muhammad was meditating in the cave of Hira, near Mecca, and continued until his death in 632 CE. The messages he received were eventually compiled into the Quran.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Theological Continuity */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="w-6 h-6 text-primary" />
+                    Theological Continuity: From Pre-Islamic Moon Worship to Islamic Monotheism
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex justify-center mb-6">
+                    <img 
+                      src="/lovable-uploads/f518b233-abff-4409-a92c-e6115818470f.png" 
+                      alt="Ancient relief showing moon and star symbols with figures"
+                      className="w-2/3 rounded-lg shadow-md"
+                    />
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    When exploring the evolution of religious practices from pre-Islamic Arabia to the rise of Islam, it's important to understand the theological changes that took place. One key aspect of this transformation involves the deity Hubal, a moon god worshipped at the Kaaba in Mecca, and how his worship might have influenced the later reverence for Allah in Islam. Historical records show that Hubal was considered the chief god among the 360 idols housed at the Kaaba, which also served as the center of worship for other significant deities like Al-Lat, Al-Uzza, and Manat—often referred to as the daughters of Allah in pre-Islamic tradition. These deities played an essential role in religious practices, including the act of circumambulating the Kaaba, a ritual that continued into Islamic practice but became solely focused on worshipping Allah.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    The connection between Hubal and Allah suggests that the shift to monotheism under Prophet Muhammad didn't introduce an entirely new god, but instead redefined the concept of the divine within a monotheistic framework. This view emphasizes continuity rather than a complete break, arguing that pre-Islamic moon worship influenced the development of Islamic theology. The transition from polytheism to monotheism, with a focus on one all-powerful God and the rejection of other deities, marks a major change in the religious landscape of Arabia.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* The Triple Goddesses */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Globe className="w-6 h-6 text-primary" />
+                    The Triple Goddesses and Pre-Islamic Arabia
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex justify-center mb-6">
+                    <img 
+                      src="/lovable-uploads/4f4d313b-5610-4c77-8ef2-da41a0726875.png" 
+                      alt="Ancient relief showing three goddesses figures"
+                      className="w-2/3 rounded-lg shadow-md"
+                    />
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    The crescent moon, now widely associated with Islam, has deep historical ties to pre-Islamic Arabian and Mesopotamian paganism. The use of the crescent as a symbol of the divine is linked to the worship of moon deities like Hubal in Mecca, Sin in Mesopotamia, and Artemis in Greek tradition. According to Patricia Crone in her work Meccan Trade and the Rise of Islam, the crescent moon was a key emblem of these ancient deities, often appearing in religious iconography and rituals that celebrated the power and cycle of the moon (Crone, Meccan Trade and the Rise of Islam). The early Muslims, while purging polytheistic idols, still retained the crescent moon symbol atop the Kaaba and later mosques, possibly as a symbol of continuity, albeit reinterpreted under monotheism.
+                  </p>
+                  
+                  <div className="p-6 bg-gradient-to-br from-red-50 to-pink-50 rounded-lg border border-red-200">
+                    <h4 className="font-semibold mb-4 text-red-800">Major Deities and Worship Practices:</h4>
+                    <p className="text-red-700 text-sm leading-relaxed">
+                      Pre-Islamic Arab paganism was rich with deities, notably the goddesses Al-Lat, Al-Uzza, and Manat, often worshipped as a triple goddess. Hubal, associated with the moon, was another prominent deity. Rituals involved idol worship and veneration of stones and crystals. The Kaaba, now a central Islamic site, originally served as a major pagan shrine where rituals included topless circling, dancing, and singing praises to the goddesses.
+                    </p>
+                  </div>
+                  
+                  <div className="p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                    <h4 className="font-semibold mb-4 text-yellow-800">Muhammad and the Three Goddesses:</h4>
+                    <p className="text-yellow-700 text-sm leading-relaxed">
+                      The incident of the Satanic Verses, also known as the Gharaniq incident, refers to an episode in the life of Prophet Muhammad when he seemingly acknowledged the existence and intercessory power of three Meccan deities: Al-Lat, Al-Uzza, and Manat. This occurred around 613 CE, during a time when Muhammad was trying to gain the acceptance of the Quraysh tribe in Mecca, who were initially resistant to his monotheistic message. According to various early Islamic sources, Muhammad was reciting Sura An-Najm (Chapter 53) when he reached verses 19 and 20: "Have you considered Al-Lat and Al-Uzza and Manat, the third, the other?" It is said that Satan influenced Muhammad to continue with the words: "These are the exalted cranes (gharaniq), whose intercession is hoped for." This statement pleased the Quraysh, as it appeared to recognize the divinity and intercessory power of their traditional deities.
+                    </p>
                   </div>
                 </CardContent>
               </Card>
-            </TabsContent>
 
+              {/* Islamic Art and Hindu Mandalas */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Brain className="w-6 h-6 text-primary" />
+                    Islamic Art and Hindu Mandalas
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <img 
+                      src="/lovable-uploads/6304e9d3-9ec8-4073-819a-32159350d198.png" 
+                      alt="Islamic geometric star pattern - Rub el Hizb symbol"
+                      className="w-full rounded-lg shadow-md"
+                    />
+                    <img 
+                      src="/lovable-uploads/8fb3bcce-b823-4e13-9c79-476222d7fc5c.png" 
+                      alt="Islamic geometric patterns with circular motifs"
+                      className="w-full rounded-lg shadow-md"
+                    />
+                    <img 
+                      src="/lovable-uploads/9a749162-13f1-4055-81c6-c4c1ad850414.png" 
+                      alt="Ornate mosque interior with intricate geometric patterns"
+                      className="w-full rounded-lg shadow-md"
+                    />
+                  </div>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Islamic art is renowned for its intricate geometric patterns, which serve both an aesthetic and spiritual function. These patterns, often found adorning mosques and other Islamic architecture, are deeply symbolic, reflecting the Islamic principle of Tawhid—the unity and oneness of God. The patterns frequently feature repeated motifs such as stars, circles, and polygons, all of which are designed to lead the observer to a contemplation of the infinite, a core aspect of Islamic spirituality. This emphasis on geometry as a gateway to the divine bears striking similarities to the Hindu practice of creating mandalas.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    In both traditions, the use of symmetry and repetition creates a sense of cosmic harmony. The eight-pointed star, which appears in both Islamic art (particularly the Rub el Hizb symbol) and Hindu mandalas, is a perfect example of this shared symbolism. The eight points represent balance, unity, and the cyclical nature of existence, embodying the dual forces of creation and destruction that are central to both Islamic and Hindu worldviews.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    It's also notable that many individuals who experience psychedelic drugs often report that their visions include patterns resembling the geometric designs mentioned earlier. Many of these individuals, particularly those from atheist backgrounds, tend to shift toward spiritualism after such experiences. This shift frequently leads them to practices like tarot reading and other forms of pagan rituals, often in an attempt to reconnect with the sensations they encountered during their drug-induced state. Even some who come from Christian backgrounds may abandon their faith, lured by the thrill of encountering these entities. This serves as strong evidence that such practices are not aligned with the God of Israel.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Jesus Christ in Islam */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Shield className="w-6 h-6 text-primary" />
+                    Jesus Christ in Islamic Theology
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    In Islamic theology, Jesus (known as Isa in Arabic) holds a significant and revered position as one of the greatest prophets. The Quran presents a unique perspective on Jesus, distinguishing it from Christian teachings. According to the Quran, Jesus was born to the Virgin Mary (Maryam) through a miraculous birth, without a human father. This event is described in Surah Maryam (Chapter 19:16-21) and Surah Al-Imran (Chapter 3:45-47), where the angel Gabriel announces to Mary that she will bear a son despite being a virgin. This miraculous birth underscores Jesus' unique and special status in Islamic theology.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Jesus is attributed with performing several miracles by the will of God (Allah). These include speaking as an infant, healing the blind and lepers, bringing the dead back to life, and creating a bird from clay. These acts are mentioned in Surah Al-Imran (Chapter 3:49) and Surah Al-Maidah (Chapter 5:110), highlighting his role as a powerful and divinely supported prophet. The Quran portrays Jesus as sinless and righteous. This sinless nature adds to his unique status among the prophets. Jesus is acknowledged as a prophet who brought the Injil (Gospel) to guide the Children of Israel.
+                  </p>
+                  
+                  <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-4 text-blue-800">Comparison with Muhammad:</h4>
+                    <p className="text-blue-700 text-sm leading-relaxed">
+                      While both Jesus and Muhammad have miraculous aspects surrounding their births, Jesus' virgin birth is unparalleled and remains a profound miracle acknowledged in the Quran. In contrast, Muhammad was born through natural means to Abdullah and Amina. Jesus' miracles, performed from infancy and throughout his life, are numerous and dramatic. In comparison, Muhammad's primary miracle is considered the Quran itself, a revelation of unparalleled linguistic and spiritual depth. The Quran suggests that Jesus will play a significant role in the judgment of the world upon his return (Surah An-Nisa, 4:159). This role is significant and unique, indicating a high status that can be interpreted as bearing characteristics typically associated with divinity.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Is Islam Abrahamic */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="w-6 h-6 text-primary" />
+                    Is Islam Abrahamic?
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    I don't believe Islam can be classified as an Abrahamic religion, especially when considering its rendition of the story of Adam and Eve, the prophets, Israel, characteristics of God and Jesus. In the Quran, the tale of Adam and Eve diverges significantly from the Biblical account. According to Islamic tradition, after creating Adam from clay, God commanded all the angels to bow down to him. However, Iblis (Satan), out of pride and arrogance, refused to comply, asserting his superiority as a being created from fire. This act of defiance led to his expulsion from Heaven and his subsequent enmity towards humanity. This narrative, from the outset, contradicts the established character of God, who has declared that He never shares His glory with another and has never punished any creature for refusing to bow down to a man.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    I also question the concept of a "last prophet" as presented in Islam, especially given the ongoing need for prophetic voices to address the sins of nations and guide people towards repentance. In the Old Testament, prophets not only conveyed divine messages but also actively warned kings and people of their time, emphasizing immediate relevance to their contemporary society. I believe he declared himself, or was declared by his followers, as the last prophet to preempt future claims of prophethood. This precaution was necessary to prevent confusion and contradictions within Islamic belief, which could arise if someone else claimed to receive divine revelations after Muhammad.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    From my perspective, Muhammad can be seen as the first and last prophet of Islam. His narrative in the Quran, while drawing inspiration from Judeo-Christian stories, appears to be rebranded in a manner that serves the interests of the deity he represented, which I believe could be Hubal or another major deity previously worshipped in Mecca. This rebranding could be viewed as a strategic response to the monotheistic aspirations growing among the people of Arabia, who were surrounded by a multitude of deities.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Reflection */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Brain className="w-6 h-6 text-primary" />
+                    Reflection
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    While I acknowledge that a sincere commitment to Allah can lead to excellent discipline in prayer and practices, and it can foster a sense of personal well-being and community improvement, I'm concerned that these efforts may ultimately be in vain—especially if one believes they're serving the true God of Israel.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    I believe it's possible that Muslims, in their strong commitment to good works and prayers, may overlook a deeper examination of the characteristics of the God they serve, as well as the core beliefs of their faith. This makes me wonder if this was intentional when Islam was established—focusing on actions that earn rewards for heaven is easier than fully analyzing the nature of God or questioning His authority.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    The God of Israel and Allah are not the same. First of all, "Allah" isn't even a personal name—it's just a title that means "The God." The God of Israel has personal names, like YHWH, and He introduced Himself to Moses as "I AM THAT I AM," a name both Jews and Christians agree on. Muslims reject these names and claim they have a better, uncorrupted version of the truth, settling on the title Allah instead.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Additionally, the crescent moon and star found on top of mosques remind me of pre-Islamic Arabian traditions. The moon symbol was significant in ancient Arab cultures, where moon gods and goddesses, like Hubal, were worshiped. In fact, the number of idols around the Kaaba once numbered 360—coincidentally, the same number of degrees in a circle, which Muslims reenact when they circumambulate the Kaaba. It feels like these ancient symbols have persisted, disguised as representations of the God of Israel, and are still being honored today through the energy, prayer, and devotion of modern Muslims.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Conclusion */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="w-6 h-6 text-primary" />
+                    Conclusion
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Based on the arguments presented, it becomes clear that Islam, while claiming to be a continuation of the Abrahamic faiths, shares significant structural and ritualistic elements with pre-existing religious traditions, including Hinduism and Arabian polytheism. The incorporation of pagan practices, such as the circumambulation of the Kaaba and the use of moon symbolism, suggests that Islam, like many religious movements, adapted and reinterpreted existing cultural practices to create a unified theological framework. By integrating aspects of pre-Islamic paganism, Islam forms a distinct identity, which challenges its claim to be the pure continuation of Abrahamic faith.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    In crafting this page, my intention is to present a reasoned and thorough examination of why I do not adhere to Islamic theology. By highlighting historical inconsistencies, theological ambiguities, and similarities with other religious practices, I aim to provide a perspective that encourages critical thinking and deeper exploration of religious beliefs. While I respect the faith of others, my analysis leads me to conclude that Islam, as it stands, does not align with the traditional Abrahamic framework and lacks the foundational strength to be considered a pure continuation of those ancient traditions.
+                  </p>
+                </CardContent>
+              </Card>
+            </TabsContent>
             {/* Islam Critical Review Section */}
-            <TabsContent value="islam-critique" className="space-y-8">
+            <TabsContent value="islam-critique" className="space-y-8">/
               <div className="text-center py-8">
                 <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-red-100 to-pink-100 border-red-300">
                   Critical Review: 10 Key Islamic Claims Examined
