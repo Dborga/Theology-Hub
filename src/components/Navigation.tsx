@@ -1,9 +1,49 @@
 import { Button } from "@/components/ui/button";
-import { BookOpen, Menu, User } from "lucide-react";
-import { useState } from "react";
+import { BookOpen, Menu, User, LogOut } from "lucide-react";
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { User as SupabaseUser } from "@supabase/supabase-js";
+import { useToast } from "@/hooks/use-toast";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    // Check current session
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setUser(session?.user ?? null);
+    };
+
+    getSession();
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast({
+        title: "Error signing out",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Signed out successfully",
+        description: "You have been signed out of your account.",
+      });
+    }
+  };
 
   const navItems = [
     { name: "Study", href: "#study" },
@@ -42,12 +82,35 @@ export const Navigation = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" className="hidden sm:flex" asChild>
-              <a href="/auth">Sign In</a>
-            </Button>
-            <Button size="sm" className="sacred-button" asChild>
-              <a href="/auth">Sign Up</a>
-            </Button>
+            {user ? (
+              // Authenticated user actions
+              <>
+                <div className="hidden sm:flex items-center gap-3">
+                  <span className="text-sm text-muted-foreground">
+                    Welcome back!
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleSignOut}
+                    className="divine-outline"
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Sign Out
+                  </Button>
+                </div>
+              </>
+            ) : (
+              // Non-authenticated user actions
+              <>
+                <Button variant="ghost" size="sm" className="hidden sm:flex" asChild>
+                  <a href="/auth">Sign In</a>
+                </Button>
+                <Button size="sm" className="sacred-button" asChild>
+                  <a href="/auth">Sign Up</a>
+                </Button>
+              </>
+            )}
             
             {/* Mobile Menu Button */}
             <Button
@@ -76,12 +139,27 @@ export const Navigation = () => {
                 </a>
               ))}
               <hr className="border-border my-2" />
-              <Button variant="ghost" size="sm" className="justify-start" asChild>
-                <a href="/auth">
-                  <User className="w-4 h-4 mr-2" />
-                  Sign In
-                </a>
-              </Button>
+              {user ? (
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="justify-start" 
+                  onClick={() => {
+                    handleSignOut();
+                    setIsOpen(false);
+                  }}
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
+                </Button>
+              ) : (
+                <Button variant="ghost" size="sm" className="justify-start" asChild>
+                  <a href="/auth">
+                    <User className="w-4 h-4 mr-2" />
+                    Sign In
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
         )}
