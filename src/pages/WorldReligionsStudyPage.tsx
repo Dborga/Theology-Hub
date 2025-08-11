@@ -543,40 +543,167 @@ export default function WorldReligionsStudyPage() {
                 </Badge>
               </div>
 
-              {/* Buddhist Content Sections */}
-              {buddhismContent.map((section, index) => (
-                <Card key={index} className="divine-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Brain className="w-6 h-6 text-sacred" />
-                      {section.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                      {section.content}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
+              {/* Introduction */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Brain className="w-6 h-6 text-sacred" />
+                    Introduction
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    On this page, after providing a brief introduction to the core aspects and philosophies of Buddhism, I will outline why I personally do not follow this path and what I believe its long-term spiritual impacts are on humanity.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Buddhism's emphasis on detachment, self-realization, and enlightenment may seem attractive at first, but upon closer examination, I find that it shares similar spiritual dangers with Hinduism. While Buddhism may reject the idea of a personal God and focus on inner peace, I believe it is still influenced by spirits, just like many other ancient Eastern traditions. In fact, the meditation practices and rituals within Buddhism, in my opinion, open individuals to spiritual forces that ultimately lead to destruction rather than the promised liberation. These are the topics I will explore in detail below.
+                  </p>
+                </CardContent>
+              </Card>
 
-              {/* Core Buddhist Concepts */}
+              {/* Buddhism Overview */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Book className="w-6 h-6 text-primary" />
+                    Buddhism
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Buddhism, originating in the 5th century BCE in India, was founded by Siddhartha Gautama, commonly known as the Buddha. He is said to have achieved enlightenment through deep meditation under the Bodhi tree, after which he dedicated his life to teaching others the path to awakening. The core teachings of Buddhism include the Four Noble Truths and the Eightfold Path, which guide followers on how to end suffering (dukkha) and reach Nirvana, the ultimate state of liberation from the cycle of rebirth (samsara).
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    Buddhism, while not theistic in the way Hinduism or Christianity is, still interacts with the supernatural realm. The Buddhist cosmos includes various realms populated by beings such as devas (gods), bodhisattvas (enlightened beings), and hungry ghosts (preta). In these teachings, we find evidence that the spirit world is deeply intertwined with Buddhist practices, even though it may not be acknowledged directly in the same way it is in more theistic religions. These spiritual entities, I believe, continue to exert influence over those who engage in Buddhist rituals and meditations.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* The Role of Spirits in Buddhist Practices */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Eye className="w-6 h-6 text-primary" />
+                    The Role of Spirits in Buddhist Practices
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    While Buddhism teaches that liberation is achieved through one's own efforts, the influence of spirits within its practices cannot be overlooked. Take, for example, the practice of meditation. Many advanced Buddhist meditation techniques, such as Vipassana and Zen, emphasize the emptying of the mind and detachment from worldly thoughts. However, I believe that this form of mental emptiness can open practitioners to spiritual influence, much like how Hindu meditation invites spiritual forces through similar practices of detachment and self-transcendence.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    This concern is not new. In The Testament of Solomon, a text that provides insight into the nature of demons, it is revealed that certain spirits exploit human vulnerabilities, entering through states of passivity and offering knowledge or temporary relief in exchange for deeper bondage. This parallels Buddhist meditation practices, where the goal of detachment and transcendence can lead one to encounter spiritual entities, whether recognized or not. In Matthew 12:43-45, Jesus warns about the dangers of an "empty house," stating that when a spirit leaves, if the house remains empty, it may return with seven spirits more wicked than itself. I believe this applies to those who, through meditation, seek to detach from the material world without filling themselves with the truth of God.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Karma and Samsara: A Cycle of Bondage */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="w-6 h-6 text-primary" />
+                    Karma and Samsara: A Cycle of Bondage
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    The concept of karma and the cycle of samsara is central to Buddhism. Karma dictates that a person's actions in this life will determine their fate in future lives, creating an endless cycle of birth, death, and rebirth. While this may sound like a path toward moral accountability, I argue that it mirrors the spiritual deception found in many ancient religions where individuals are trapped in cycles of bondage through their own actions.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    In Buddhism, there is no promise of grace or salvation from an external, divine source. Instead, individuals are left to their own devices to purify themselves and escape this cycle. However, this pursuit of self-liberation can lead to pride, self-righteousness, and ultimately spiritual isolation from the God of Israel, who offers redemption through His Son, Yeshua. In Romans 3:23, it is written that "all have sinned and fall short of the glory of God," and only through faith in Yeshua can one be saved. Buddhism's reliance on karmic law denies this grace, and in doing so, traps individuals in an endless cycle that, from a biblical perspective, only leads to deeper separation from God.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Spirits of the Buddhist Pantheon */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="w-6 h-6 text-primary" />
+                    Spirits of the Buddhist Pantheon
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    Although Buddhism denies the existence of a creator deity, it acknowledges the existence of powerful beings like devas and bodhisattvas. In Buddhist cosmology, devas are celestial beings that inhabit higher realms of existence, often sought after by practitioners as sources of blessings. However, I believe these beings, though revered in Buddhism, bear striking similarities to the rebellious spirits mentioned in the Bible.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    The bodhisattva, an enlightened being who delays their own Nirvana to help others achieve it, may appear benevolent. However, I argue that these figures are spiritually akin to the "principalities and powers" mentioned in Ephesians 6:12, entities that seek to deceive humanity by offering false salvation. Just as the "gods" of Egypt were judged during the Exodus (Exodus 12:12), I believe these spiritual beings masquerade as benevolent figures while leading people away from the true God.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Modern Practices in the West */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Globe className="w-6 h-6 text-primary" />
+                    Modern Practices in the West
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    In the Western world, Buddhism has become popular among spiritual seekers, many of whom adopt its meditation techniques and mindfulness practices without a full understanding of the religious context. Much like in Hinduism, I have noticed that many who practice Buddhist rituals in the West often combine them with other New Age practices, such as chakra healing, crystal work, and even tarot reading, claiming that these practices lead to personal enlightenment or peace.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    However, this blending of practices often opens the door to spiritual deception. In the Bible, 2 Corinthians 11:14 warns that "Satan himself masquerades as an angel of light." I believe that many of the spirits encountered in Buddhist and New Age practices take on this deceptive guise, offering temporary benefits but leading individuals further from the truth of God.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Reflection */}
               <Card className="divine-card">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Brain className="w-6 h-6 text-primary" />
-                    Core Buddhist Philosophy
+                    Reflection
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {buddhistConcepts.map((concept, index) => (
-                      <div key={index} className="p-4 border rounded-lg bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
-                        <h4 className="font-bold text-lg text-yellow-800 mb-3">{concept.title}</h4>
-                        <p className="text-sm text-muted-foreground">{concept.description}</p>
-                      </div>
-                    ))}
-                  </div>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    I've considered various religious practices, and while I acknowledge Buddhism has its advantages, its lack of a definitive author and the way its rituals can easily blend with other practices have led me to question its authority. I don't base my conclusions solely on personal judgment; I view these religions and their benefits through a Biblical lens. This isn't out of bias but because we must recognize that, in a way, we are all spiritual customers. I believe I currently hold a "product" that is perfect, and if I were to adopt a new belief system, it would have to surpass what I already have. Why give up something perfect for something inferior?
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    This perspective is also why I don't believe in debates or religious conversion efforts. You can't truly convert a committed worshipper who has found favor with their deity. On my homepage, I've expressed that I don't believe in false religions. Every religion has a deity behind it, and atheists often fail in convincing devoted followers because it's their ungrounded argument against what the individual has witnessed and experienced firsthand. True conversion, especially to Christianity, occurs when someone sees that the God of Israel is the one true God. Unlike other deities, He doesn't conform to human desires. No matter how much you worship Him or live a righteous life, the story He's telling through you doesn't change, even if that story includes suffering. There are no deals or bargains with Him—He is the author of life, and when you accept Him, you embrace the path He has already written.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    That's why the God of Israel isn't for everyone. His nature is consistent—unchanging, the same yesterday, today, and forever. In contrast, practices like Hinduism and Buddhism, with their flexibility and openness to idolatry, feel less authoritative. Their appeal lies in the New Age emphasis on growth and change, but for me, the unchanging nature of the God of Israel is what sets Him apart. His perfection is affirmed by His inability to change. For humans, change implies growth or improvement, but when something is truly perfect, it remains constant.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    In fact, I believe the deities of these other practices rely on what our flesh desires, because that's all they have to offer. Just as we crave enlightenment, fame, money, or guidance—various forms of lust—these entities are equally desperate for a human vessel to inhabit. By doing so, they can have a stronger influence in this world, spreading their ways through us.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    This is why I reject these other paths. They seem to invite the same spirits found in Hinduism, Wicca, Jainism, and New Age practices, which all lack the unwavering authority and consistency of the God of Israel.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Conclusion */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="w-6 h-6 text-primary" />
+                    Conclusion
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    After reflecting on the core aspects and philosophies of Buddhism, I've come to the understanding that while it may offer some appealing ideas such as enlightenment and inner peace, the spiritual dangers it presents cannot be overlooked. Its flexible rituals, focus on self-liberation, and openness to blending with other practices are, to me, indications that it lacks the authority of the God of Israel, whose unchanging nature confirms His perfection. I believe the deities and spirits behind these practices exploit human desires for enlightenment, fame, or material success, but ultimately lead people further away from the true path to salvation.
+                  </p>
+                  
+                  <p className="text-muted-foreground leading-relaxed">
+                    In contrast, the God of Israel offers a steadfast relationship rooted in grace, truth, and a divine purpose that does not change based on human desires or efforts. His story for each of us is already written, and it does not involve bargaining or manipulation by spiritual forces. For these reasons, I choose to follow the God of Israel and reject the flexible, self-serving paths of Buddhism, Hinduism, and other similar practices. Only through the God of Israel can true freedom and salvation be found, free from the cycles of bondage that other belief systems perpetuate.
+                  </p>
                 </CardContent>
               </Card>
             </TabsContent>
