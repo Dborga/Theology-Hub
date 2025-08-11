@@ -1,11 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookOpen, PenTool, Library, Calendar, Heart, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import scriptureIcon from "@/assets/scripture-icon.jpg";
 import notesIcon from "@/assets/notes-icon.jpg";
 import prayerIcon from "@/assets/prayer-icon.jpg";
 
 export const Features = () => {
+  const navigate = useNavigate();
   const features = [
     {
       icon: BookOpen,
@@ -101,6 +103,12 @@ export const Features = () => {
                 <Button 
                   variant="ghost" 
                   className="w-full group-hover:bg-primary-soft transition-colors"
+                  onClick={() => {
+                    if (feature.title === 'Scripture Explorer') {
+                      navigate('/scripture-explorer');
+                    }
+                    // Add other feature navigations here
+                  }}
                 >
                   Explore Feature
                 </Button>
