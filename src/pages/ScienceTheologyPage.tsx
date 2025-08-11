@@ -433,12 +433,54 @@ export const ScienceTheologyPage = () => {
                 </p>
               </CardHeader>
               <CardContent className="space-y-6">
+                {/* Patriarchs Collage */}
                 <div className="mb-6">
-                  <img 
-                    src="/lovable-uploads/5961ca24-5155-4b0b-850b-c2403ddd68a4.png" 
-                    alt="Ancient alchemical illustration showing spiritual and celestial symbolism" 
-                    className="w-full h-64 object-cover rounded-lg"
-                  />
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+                    {/* Top row */}
+                    <div className="col-span-1">
+                      <img 
+                        src="/lovable-uploads/baa6ad91-aa3a-424f-9038-62f661b6a09b.png" 
+                        alt="Pythagoras with geometric instruments and sacred symbols" 
+                        className="w-full h-40 object-cover rounded-lg border border-primary/20"
+                      />
+                      <p className="text-xs text-center text-primary font-medium mt-1">Pythagoras</p>
+                    </div>
+                    <div className="col-span-1">
+                      <img 
+                        src="/lovable-uploads/565955af-5314-4bd7-b49b-2b3ab4cd8dce.png" 
+                        alt="Aristotle, ancient Greek philosopher and scientist" 
+                        className="w-full h-40 object-cover rounded-lg border border-sacred/20"
+                      />
+                      <p className="text-xs text-center text-sacred font-medium mt-1">Aristotle</p>
+                    </div>
+                    <div className="col-span-1">
+                      <img 
+                        src="/lovable-uploads/b8dd4a65-24ec-4aa8-afbb-c182ad464bd0.png" 
+                        alt="Ptolemy with astronomical instruments and celestial sphere" 
+                        className="w-full h-40 object-cover rounded-lg border border-primary/20"
+                      />
+                      <p className="text-xs text-center text-primary font-medium mt-1">Ptolemy</p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    {/* Bottom row */}
+                    <div className="col-span-1">
+                      <img 
+                        src="/lovable-uploads/58e8e1fb-8b58-4a0c-ba18-07b48210a865.png" 
+                        alt="Copernicus with astronomical instruments" 
+                        className="w-full h-40 object-cover rounded-lg border border-sacred/20"
+                      />
+                      <p className="text-xs text-center text-sacred font-medium mt-1">Copernicus</p>
+                    </div>
+                    <div className="col-span-1">
+                      <img 
+                        src="/lovable-uploads/cfc45cda-885d-4596-a959-2d4308356374.png" 
+                        alt="Isaac Newton, father of modern physics" 
+                        className="w-full h-40 object-cover rounded-lg border border-primary/20"
+                      />
+                      <p className="text-xs text-center text-primary font-medium mt-1">Newton</p>
+                    </div>
+                  </div>
                 </div>
                 
                 <p className="prose prose-lg max-w-none text-foreground">
