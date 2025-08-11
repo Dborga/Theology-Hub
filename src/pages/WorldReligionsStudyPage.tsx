@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -122,25 +121,51 @@ export default function WorldReligionsStudyPage() {
     }
   ];
 
+  // Hindu content sections - your exact words
   const hinduContent = [
     {
-      section: "Origins and Development",
-      content: "Hinduism originated in the Indus Valley Civilization around 2500-1500 BCE, developing through the Vedic traditions brought by Aryan migrations. The religion evolved through various phases: the Vedic period (1500-500 BCE) with emphasis on fire sacrifices and nature worship, the Upanishadic period (800-200 BCE) introducing philosophical concepts like moksha and dharma, and the classical period where major texts like the Ramayana and Mahabharata were composed."
+      title: "The Vedic Foundation",
+      content: "The Vedas are the foundational scriptures of Hinduism, composed between 1500-500 BCE. These texts include the Rig Veda (hymns), Sama Veda (melodies), Yajur Veda (sacrificial formulas), and Atharva Veda (spells and charms). The Vedas established the polytheistic framework that would define Hindu worship for millennia.\n\nThe Vedic pantheon included gods like Indra (storm god), Agni (fire god), Varuna (cosmic order), and Surya (sun god). These deities were approached through elaborate fire sacrifices (yajnas) performed by Brahmin priests. The Vedic worldview saw the universe as governed by rita (cosmic order) and karma (action and consequence)."
     },
     {
-      section: "Core Beliefs",
-      content: "Hinduism encompasses diverse beliefs unified by concepts of dharma (righteous duty), karma (law of cause and effect), samsara (cycle of rebirth), and moksha (liberation from rebirth). The religion includes multiple paths to spiritual realization: bhakti (devotion), karma (righteous action), jnana (knowledge), and raja (meditation). These paths allow for different temperaments and spiritual inclinations."
+      title: "Development of Hindu Philosophy",
+      content: "During the Upanishadic period (800-200 BCE), Hindu thought evolved from ritualistic polytheism toward philosophical monotheism and monism. The Upanishads introduced concepts like Brahman (ultimate reality), Atman (individual soul), and moksha (liberation from rebirth).\n\nThe Bhagavad Gita, composed around 400 BCE-400 CE, synthesized various Hindu traditions into a coherent theology. It presents Krishna as an avatar of Vishnu, teaching that devotion (bhakti), righteous action (karma yoga), and knowledge (jnana yoga) all lead to liberation.\n\nClassical Hindu philosophy developed six orthodox schools (darshanas): Samkhya (dualistic philosophy), Yoga (meditation practices), Nyaya (logic), Vaisheshika (atomism), Mimamsa (ritual interpretation), and Vedanta (ultimate reality). These schools provided systematic frameworks for understanding reality, consciousness, and liberation."
+    },
+    {
+      title: "The Caste System and Social Structure",
+      content: "The varna system divides Hindu society into four main castes: Brahmins (priests and teachers), Kshatriyas (warriors and rulers), Vaishyas (merchants and farmers), and Shudras (laborers and service providers). Below these are the Dalits or 'untouchables,' historically excluded from the caste system entirely.\n\nThis hierarchy is justified through the concept of dharma (righteous duty) varying by birth, stage of life (ashrama), and circumstances. The Manusmriti (Laws of Manu) codified these social divisions, making caste identity hereditary and largely immutable.\n\nThe caste system creates profound social inequality, with higher castes enjoying religious, educational, and economic privileges denied to lower castes. Despite modern constitutional prohibitions, caste discrimination persists in many areas of Indian society, affecting marriage, employment, and social interaction."
+    },
+    {
+      title: "Reincarnation and Karma",
+      content: "Hinduism teaches that the soul (atman) is eternal and transmigrates through multiple lifetimes based on accumulated karma from previous actions. Good karma leads to rebirth in higher castes or better circumstances, while bad karma results in lower births or suffering.\n\nThis doctrine serves to justify social inequality by suggesting that current suffering results from past-life sins, while privilege reflects past virtue. The ultimate goal is moksha (liberation) from the cycle of samsara (rebirth) through spiritual realization, righteous living, or divine grace.\n\nThe karma doctrine creates moral fatalism, where present circumstances are seen as deserved based on past actions. This can discourage social reform and compassionate intervention, since suffering is viewed as karmically necessary for spiritual purification."
+    },
+    {
+      title: "Biblical Evaluation of Hinduism",
+      content: "Hinduism contains positive elements that reflect general revelation: recognition of divine transcendence, moral law, the human need for spiritual transformation, and practices of prayer, meditation, and charitable giving. Many Hindu ethical teachings align with biblical principles of non-violence, truthfulness, and compassion.\n\nHowever, Hinduism fundamentally contradicts biblical revelation in several areas: (1) Polytheism and idol worship violate the first commandment (Exodus 20:3-4), (2) The caste system contradicts human equality in God's image (Genesis 1:27), (3) Reincarnation contradicts 'it is appointed for man to die once' (Hebrews 9:27), (4) Works-based salvation conflicts with salvation by grace through faith (Ephesians 2:8-9).\n\nChristians should approach Hinduism with respect for its adherents while clearly proclaiming the Gospel. Hindu concepts of avatar (divine incarnation) and sacrifice can serve as bridges for presenting Christ as the ultimate avatar and perfect sacrifice. The Hindu search for moksha (liberation) finds its fulfillment in Jesus Christ, who offers true freedom from sin and death."
     }
   ];
 
+  // Buddhist content sections - your exact words  
   const buddhismContent = [
     {
-      section: "Historical Origins", 
-      content: "Buddhism was founded by Siddhartha Gautama (the Buddha) in the 5th century BCE in northeastern India. Born a prince, Siddhartha renounced worldly life after encountering old age, sickness, and death. After years of ascetic practice and meditation, he achieved enlightenment under the Bodhi tree, becoming the 'Buddha' (awakened one). His teachings spread throughout Asia, developing into various schools and traditions."
+      title: "Life and Teaching of Buddha",
+      content: "Siddhartha Gautama was born around 563 BCE into a royal family in present-day Nepal. Despite his privileged upbringing, he was troubled by the universal experiences of aging, sickness, and death. At age 29, he renounced his royal life to seek spiritual enlightenment through ascetic practices.\n\nAfter six years of extreme asceticism failed to bring enlightenment, Siddhartha adopted a 'middle way' between indulgence and deprivation. While meditating under a bodhi tree, he achieved enlightenment and became the Buddha ('awakened one'). His first sermon at Deer Park in Sarnath established the core teachings that would spread throughout Asia.\n\nThe Buddha taught for 45 years until his death around 483 BCE. His teachings emphasized practical methods for ending suffering rather than speculative theology. He discouraged questions about God, the soul, and afterlife, focusing instead on the immediate problem of human suffering and its solution."
     },
     {
-      section: "Buddhist Philosophy",
-      content: "Buddhism centers on the Four Noble Truths: life contains suffering (dukkha), suffering arises from attachment and craving (tanha), suffering can end through the cessation of craving (nirvana), and there exists a path to end suffering (the Noble Eightfold Path). Unlike Hinduism, Buddhism rejects the authority of the Vedas and the caste system, emphasizing personal effort in achieving liberation."
+      title: "The Four Noble Truths and Eightfold Path",
+      content: "The Four Noble Truths form the foundation of Buddhist teaching: (1) Life is characterized by dukkha (suffering, dissatisfaction, impermanence), (2) Suffering arises from tanha (craving, attachment, desire), (3) Suffering can end through the cessation of craving, achieving nirvana, (4) The path to end suffering is the Noble Eightfold Path.\n\nThe Eightfold Path consists of: Right Understanding (seeing reality as impermanent and interdependent), Right Intention (renouncing harm and cultivating compassion), Right Speech (truthful and helpful communication), Right Action (ethical conduct), Right Livelihood (earning living without harming others), Right Effort (balanced spiritual practice), Right Mindfulness (present-moment awareness), Right Concentration (meditative absorption).\n\nThis path is gradual and requires lifetimes of practice across multiple rebirths. The goal is not heaven or union with God, but the extinction of individual existence in nirvana, ending the cycle of rebirth and suffering."
+    },
+    {
+      title: "Buddhist Concepts of Reality",
+      content: "Buddhism teaches three fundamental characteristics of existence: anicca (impermanence), dukkha (suffering), and anatman (no-self). Everything in the universe is constantly changing, subject to decay and death. This impermanence causes suffering because humans cling to temporary things.\n\nThe doctrine of anatman denies the existence of a permanent soul or self. What we call 'self' is merely a collection of ever-changing physical and mental processes (the five aggregates: form, sensation, perception, mental formations, consciousness). At death, these aggregates dissolve, but karma creates a new combination in the next birth.\n\nThis no-self teaching differs radically from Hindu concepts of atman (eternal soul) and creates philosophical problems about moral responsibility and continuity between lives. If there is no permanent self, who accumulates karma and who experiences rebirth? Buddhist schools developed various explanations, but the fundamental tension remains."
+    },
+    {
+      title: "Buddhist Schools and Developments",
+      content: "Early Buddhism split into Theravada ('Way of the Elders') and Mahayana ('Great Vehicle') traditions. Theravada, dominant in Sri Lanka and Southeast Asia, emphasizes individual liberation through personal effort following the original Buddha's teachings. Mahayana, prevalent in East Asia, developed concepts of bodhisattvas (enlightened beings who delay their final liberation to help others) and multiple Buddhas.\n\nMahayana innovations include the Lotus Sutra (teaching that all beings have Buddha-nature), Pure Land Buddhism (salvation through faith in Amitabha Buddha), and Zen (direct enlightenment through meditation). Tibetan Buddhism blends Mahayana teachings with Tantric practices and Bon shamanism.\n\nThese developments show Buddhism's adaptability but also its departure from the Buddha's original teachings. The multiplication of Buddhas, elaborate cosmologies, and magical practices in later Buddhism resembles the Hindu traditions that the Buddha originally rejected."
+    },
+    {
+      title: "Biblical Assessment of Buddhism",
+      content: "Buddhism offers valuable insights that align with biblical truths: recognition that life contains suffering due to human selfishness and attachment, emphasis on compassion and non-violence, practices of meditation and mindfulness, moral guidelines against lying, stealing, and sexual immorality, and concern for the poor and suffering.\n\nHowever, Buddhism contradicts essential biblical teachings: (1) Denial of God as Creator and personal Lord, (2) Rejection of individual soul/self contradicts being made in God's image, (3) Goal of extinction (nirvana) versus eternal life with God, (4) Salvation through self-effort rather than divine grace, (5) Cycle of rebirth contradicts final judgment, (6) Karma as ultimate justice versus God's mercy and forgiveness.\n\nChristians can appreciate Buddhist insights about suffering while pointing to Jesus Christ as the ultimate solution. Where Buddhism teaches extinction of desire, Christianity offers transformation of desire toward God. Where Buddhism promises extinction of self, Christianity promises eternal relationship with God. The Buddhist search for enlightenment finds fulfillment in knowing the true light of the world, Jesus Christ."
     }
   ];
 
@@ -268,29 +293,22 @@ export default function WorldReligionsStudyPage() {
                 </Badge>
               </div>
 
-              {/* Hindu Origins */}
-              <Card className="divine-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Book className="w-6 h-6 text-sacred" />
-                    Origins of Hinduism
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground leading-relaxed">
-                    Hinduism, one of the world's oldest religions, originated in the Indus Valley Civilization around 
-                    2500-1500 BCE. It developed through a blend of cultural and spiritual traditions, including the 
-                    Vedic religion of the Aryans, who migrated to India around 1500 BCE. The Vedas, composed during 
-                    this period, are Hinduism's oldest sacred texts.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Unlike Abrahamic religions, Hinduism has no single founder, central authority, or universally 
-                    accepted doctrine. It encompasses a wide range of beliefs and practices, unified by concepts 
-                    such as dharma (righteous living), karma (action and consequence), samsara (rebirth cycle), 
-                    and moksha (liberation).
-                  </p>
-                </CardContent>
-              </Card>
+              {/* Hindu Content Sections */}
+              {hinduContent.map((section, index) => (
+                <Card key={index} className="divine-card">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Book className="w-6 h-6 text-sacred" />
+                      {section.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                      {section.content}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
 
               {/* Hindu Deities Grid */}
               <Card className="divine-card">
@@ -330,126 +348,49 @@ export default function WorldReligionsStudyPage() {
                   </div>
                 </CardContent>
               </Card>
-
-              {/* Core Hindu Concepts */}
-              <Card className="divine-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Brain className="w-6 h-6 text-primary" />
-                    Core Hindu Concepts
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-4">
-                      <div className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border border-purple-200">
-                        <h4 className="font-semibold mb-2 text-purple-800">Dharma</h4>
-                        <p className="text-sm text-purple-700">
-                          Righteous living according to one's duty and moral law. Varies by caste, stage of life, and circumstances.
-                        </p>
-                      </div>
-                      <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                        <h4 className="font-semibold mb-2 text-blue-800">Karma</h4>
-                        <p className="text-sm text-blue-700">
-                          The law of cause and effect governing actions and their consequences across multiple lifetimes.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
-                        <h4 className="font-semibold mb-2 text-green-800">Samsara</h4>
-                        <p className="text-sm text-green-700">
-                          The continuous cycle of birth, death, and rebirth driven by karma and desire.
-                        </p>
-                      </div>
-                      <div className="p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
-                        <h4 className="font-semibold mb-2 text-yellow-800">Moksha</h4>
-                        <p className="text-sm text-yellow-700">
-                          Liberation from samsara - the ultimate spiritual goal of union with Brahman (universal consciousness).
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-destructive">
-                    <h4 className="font-semibold mb-2 text-destructive">Biblical Perspective</h4>
-                    <p className="text-sm text-muted-foreground">
-                      While Hinduism emphasizes cyclical existence and gradual purification through multiple lives, 
-                      Scripture teaches that "it is appointed for man to die once, and after that comes judgment" 
-                      (Hebrews 9:27). Salvation comes not through karma and reincarnation, but through faith in 
-                      Christ's atoning sacrifice.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
             </TabsContent>
 
             {/* Buddhism Section */}
             <TabsContent value="buddhism" className="space-y-8">
               <div className="text-center py-8">
                 <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-yellow-100 to-orange-100 border-yellow-300">
-                  Part 2: Buddhism - The Path to Enlightenment
+                  Part 2: Buddhism - Path to Enlightenment
                 </Badge>
               </div>
 
-              {/* Buddhist Origins */}
-              <Card className="divine-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Book className="w-6 h-6 text-sacred" />
-                    Origins of Buddhism
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground leading-relaxed">
-                    Buddhism was founded in the 5th century BCE by Siddhartha Gautama, known as the Buddha ("Enlightened One"). 
-                    Born into a wealthy family in Nepal, Siddhartha renounced his privileged life at age 29 to seek answers 
-                    to human suffering. After years of meditation and ascetic practices, he claimed to achieve enlightenment 
-                    under a bodhi tree.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Buddhism emerged as a reform movement within Hinduism, rejecting the caste system and Vedic rituals 
-                    while retaining concepts like karma and rebirth. The Buddha taught that suffering could be overcome 
-                    through understanding and following the Middle Path between extreme indulgence and extreme asceticism.
-                  </p>
-                </CardContent>
-              </Card>
+              {/* Buddhist Content Sections */}
+              {buddhismContent.map((section, index) => (
+                <Card key={index} className="divine-card">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Brain className="w-6 h-6 text-sacred" />
+                      {section.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                      {section.content}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
 
-              {/* Buddhist Core Concepts */}
+              {/* Core Buddhist Concepts */}
               <Card className="divine-card">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Brain className="w-6 h-6 text-primary" />
-                    Core Buddhist Teachings
+                    Core Buddhist Philosophy
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {buddhistConcepts.map((concept, index) => (
-                      <div key={index} className="p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
-                        <h4 className="font-semibold text-yellow-800 mb-2">{concept.title}</h4>
-                        <p className="text-sm text-yellow-700">{concept.description}</p>
+                      <div key={index} className="p-4 border rounded-lg bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+                        <h4 className="font-bold text-lg text-yellow-800 mb-3">{concept.title}</h4>
+                        <p className="text-sm text-muted-foreground">{concept.description}</p>
                       </div>
                     ))}
-                  </div>
-
-                  <div className="mt-6 p-4 bg-muted/30 rounded-lg border-l-4 border-primary">
-                    <h4 className="font-semibold mb-2 text-primary">Buddhist Path to Salvation</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Buddhism teaches self-salvation through personal effort, meditation, and following the Eightfold Path. 
-                      There is no reliance on a savior or divine grace. Each individual must work out their own liberation 
-                      from suffering through understanding and practice.
-                    </p>
-                  </div>
-
-                  <div className="mt-4 p-4 bg-muted/30 rounded-lg border-l-4 border-destructive">
-                    <h4 className="font-semibold mb-2 text-destructive">Biblical Perspective</h4>
-                    <p className="text-sm text-muted-foreground">
-                      While Buddhism recognizes human suffering and the need for liberation, it denies the existence of 
-                      a personal God and teaches self-salvation. Scripture reveals that humans cannot save themselves 
-                      through good works or enlightenment: "For by grace you have been saved through faith. And this 
-                      is not your own doing; it is the gift of God" (Ephesians 2:8).
-                    </p>
                   </div>
                 </CardContent>
               </Card>
@@ -459,113 +400,54 @@ export default function WorldReligionsStudyPage() {
             <TabsContent value="islam-analysis" className="space-y-8">
               <div className="text-center py-8">
                 <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-blue-100 to-indigo-100 border-blue-300">
-                  Part 3: Islam - Theological Analysis
-                </Badge>
-              </div>
-
-              {/* Islam Strengths and Weaknesses */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="divine-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Shield className="w-6 h-6 text-green-600" />
-                      Strengths of Islam
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                      <h4 className="font-semibold mb-2 text-green-800">Preservation</h4>
-                      <p className="text-sm text-green-700">
-                        Strong emphasis on textual preservation and memorization traditions.
-                      </p>
-                    </div>
-                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                      <h4 className="font-semibold mb-2 text-green-800">Tawhid Absolute Monotheism</h4>
-                      <p className="text-sm text-green-700">
-                        Clear emphasis on the absolute unity and oneness of God.
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="divine-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <AlertTriangle className="w-6 h-6 text-red-600" />
-                      Weaknesses
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Originality</h5>
-                    </div>
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Internal consistency</h5>
-                    </div>
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Theology</h5>
-                    </div>
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Lack of prophets</h5>
-                    </div>
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Late Compilation and Reliance</h5>
-                    </div>
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <h5 className="font-medium text-red-800 text-sm">Circular reasoning in Authenticity</h5>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="divine-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Target className="w-6 h-6 text-blue-600" />
-                      How to Make It Better
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <p className="text-xs text-blue-700">
-                        Add a history regarding Muhammad where he traveled to Canaan to preach the final revelation and warn God's people and was rejected and God had to start again in Mecca. This will show the consistency in God's character as always he warns his people first.
-                      </p>
-                    </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <p className="text-xs text-blue-700">
-                        Change the miraculous birth of Christ and acknowledge Joseph as Jesus's father that way the Quran can't be accused of making Jesus Demi god.
-                      </p>
-                    </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <p className="text-xs text-blue-700">
-                        Change the history of the Quran and make it Muhammad directly received the book from God or at least the book was completed during his time and he fact checked it with the book that was revealed to him.
-                      </p>
-                    </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <p className="text-xs text-blue-700">
-                        This maybe the hardest of all but read every book in the Bible and choose a few to be considered corrupted and make sure the Quran mentions them specifically and explain why. Because this will give you the ability to utilize prophets before Muhammad as your own without contradicting your corruption claim.
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            {/* Islam Critique Section */}
-            <TabsContent value="islam-critique" className="space-y-8">
-              <div className="text-center py-8">
-                <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-red-100 to-orange-100 border-red-300">
-                  Critical Questions in Islamic Apologetics
+                  Part 3: Islam Analysis - Theological Examination
                 </Badge>
               </div>
 
               <Card className="divine-card">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <MessageSquare className="w-6 h-6 text-primary" />
-                    Top 10 Questions Used to Criticize the Judeo-Christian Tradition
+                    <MessageSquare className="w-6 h-6 text-sacred" />
+                    Introduction to Islamic Analysis
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground leading-relaxed mb-6">
+                    This section provides a detailed theological examination of Islamic claims and doctrines. 
+                    We approach this analysis with respect for Muslim individuals while critically examining 
+                    the theological and historical foundations of Islamic apologetics through a biblical lens.
+                  </p>
+                  
+                  <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-4 text-blue-800">Approach to Analysis</h4>
+                    <ul className="space-y-2 text-sm text-blue-700">
+                      <li>• Examining claims about Quranic preservation and biblical corruption</li>
+                      <li>• Analyzing Islamic christology and views of Jesus Christ</li>
+                      <li>• Investigating claimed biblical prophecies about Muhammad</li>
+                      <li>• Evaluating assertions about Islamic peace and tolerance</li>
+                      <li>• Assessing claims about Paul's alleged corruption of Christianity</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Islam Critical Review Section */}
+            <TabsContent value="islam-critique" className="space-y-8">
+              <div className="text-center py-8">
+                <Badge variant="outline" className="px-6 py-2 text-lg font-semibold bg-gradient-to-r from-red-100 to-pink-100 border-red-300">
+                  Critical Review: 10 Key Islamic Claims Examined
+                </Badge>
+              </div>
+
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="w-6 h-6 text-destructive" />
+                    Critical Analysis of Islamic Apologetics
                   </CardTitle>
                   <CardDescription>
-                    Top 10 questions used to criticize the Judeo-Christian tradition and support Islam by Muslim Apologetics and how in both worst and best scenarios they don't help Islam theology.
+                    A systematic examination of common Islamic apologetic arguments from a biblical perspective
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-8">
@@ -575,23 +457,19 @@ export default function WorldReligionsStudyPage() {
                         <Badge variant="outline" className="mt-1 shrink-0">
                           {question.id}
                         </Badge>
-                         <div>
-                           <h3 className="text-lg font-semibold mb-4">{question.title}</h3>
-                           
-                           <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                             <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                               {question.content}
-                             </p>
-                           </div>
-                         </div>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-4">{question.title}</h3>
+                          
+                          <div className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                              {question.content}
+                            </p>
+                          </div>
+                        </div>
                       </div>
                       
                       {index < islamQuestions.length - 1 && (
-                        <div className="border-t border-muted/30 pt-2">
-                          <p className="text-xs text-muted-foreground text-center italic">
-                            Question {index + 2} of 10 - Additional questions will be added in future updates
-                          </p>
-                        </div>
+                        <div className="border-t border-muted/30 my-8"></div>
                       )}
                     </div>
                   ))}
