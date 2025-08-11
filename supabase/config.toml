@@ -1,1 +1,4 @@
 project_id = "carvuhihliwpqriipqgv"
+
+[functions.bible-search]
+verify_jwt = false

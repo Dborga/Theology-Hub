@@ -1,4 +1,6 @@
 import { SearchResult } from "@/components/SearchResults";
+import { BibleAPIService } from "@/services/BibleAPIService";
+import { supabase } from "@/integrations/supabase/client";
 
 // Predefined database of search results based on your content
 const searchDatabase = {
@@ -206,11 +208,40 @@ export class ScriptureSearchService {
     const normalizedQuery = query.toLowerCase().trim();
     let results: SearchResult[] = [];
     
-    // Search through predefined database
+    // First, search through predefined database
     for (const [key, entries] of Object.entries(searchDatabase)) {
       if (normalizedQuery.includes(key) || key.includes(normalizedQuery)) {
         results.push(...entries);
       }
+    }
+    
+    // Search live Bible APIs
+    try {
+      const [freeApiResults, supabaseApiResults] = await Promise.allSettled([
+        BibleAPIService.searchAllFreeAPIs(query),
+        this.searchWithSupabaseAPI(query)
+      ]);
+
+      // Add results from free APIs
+      if (freeApiResults.status === 'fulfilled') {
+        const apiResults = freeApiResults.value.map((verse, index) => ({
+          id: `api-${index}-${Date.now()}`,
+          title: verse.reference,
+          type: 'verse' as const,
+          content: verse.text,
+          reference: verse.reference,
+          sources: [verse.translation],
+          url: this.getBibleStudyUrl(verse.reference)
+        }));
+        results.push(...apiResults);
+      }
+
+      // Add results from Supabase Edge Function (paid APIs)
+      if (supabaseApiResults.status === 'fulfilled') {
+        results.push(...supabaseApiResults.value);
+      }
+    } catch (error) {
+      console.error('API search error:', error);
     }
     
     // If no exact matches, try partial matches
@@ -233,7 +264,38 @@ export class ScriptureSearchService {
       index === self.findIndex(r => r.id === result.id)
     );
     
-    return uniqueResults.slice(0, 10);
+    return uniqueResults.slice(0, 15);
+  }
+
+  static async searchWithSupabaseAPI(query: string): Promise<SearchResult[]> {
+    try {
+      const { data, error } = await supabase.functions.invoke('bible-search', {
+        body: { query }
+      });
+
+      if (error) {
+        console.error('Supabase function error:', error);
+        return [];
+      }
+
+      return data.results?.map((result: any, index: number) => ({
+        id: `supabase-${index}-${Date.now()}`,
+        title: result.reference,
+        type: 'verse' as const,
+        content: result.text,
+        reference: result.reference,
+        sources: [result.translation, result.source],
+        url: this.getBibleStudyUrl(result.reference)
+      })) || [];
+    } catch (error) {
+      console.error('Supabase API search error:', error);
+      return [];
+    }
+  }
+
+  static getBibleStudyUrl(reference: string): string {
+    const encodedRef = encodeURIComponent(reference);
+    return `https://www.biblegateway.com/passage/?search=${encodedRef}&version=KJV`;
   }
   
   private static async getFallbackResults(query: string): Promise<SearchResult[]> {

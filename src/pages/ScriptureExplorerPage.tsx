@@ -3,8 +3,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search, BookOpen, Users, MapPin, Tag, GitBranch, Languages, Clock, Globe } from "lucide-react";
+import { Search, BookOpen, Users, MapPin, Tag, GitBranch, Languages, Clock, Globe, Home } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import { useNavigate } from "react-router-dom";
 import { SearchResults, SearchResult } from "@/components/SearchResults";
 import { ScriptureSearchService } from "@/services/ScriptureSearchService";
 
@@ -14,6 +15,7 @@ const ScriptureExplorerPage = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const starterQueries = [
     { query: "Sons of God", description: "Gen 6; Job 1; 1 Enoch; Jude 6", theme: "watchers" },
@@ -151,6 +153,18 @@ const ScriptureExplorerPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <div className="container mx-auto px-4 py-4">
+        <Button 
+          variant="outline" 
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2"
+        >
+          <Home className="h-4 w-4" />
+          Back to Home
+        </Button>
+      </div>
+
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary/10 via-sacred/5 to-background py-20">
         <div className="container mx-auto px-4">
