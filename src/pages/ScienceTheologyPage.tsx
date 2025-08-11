@@ -997,8 +997,8 @@ export const ScienceTheologyPage = () => {
                   </h3>
                   <div className="mb-6">
                     <img 
-                      src="/lovable-uploads/92d8c40f-6d72-48a1-8323-4365902a7b04.png" 
-                      alt="Portrait of Wernher von Braun" 
+                      src="/lovable-uploads/3f040c79-a024-4aa2-95a5-6b130b5dbd03.png" 
+                      alt="Wernher von Braun at NASA with colleague" 
                       className="w-full h-64 object-cover rounded-lg"
                     />
                   </div>
