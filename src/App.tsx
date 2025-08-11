@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import { ScienceTheologyPage } from "./pages/ScienceTheologyPage";
+import { WorldReligionsStudyPage } from "./pages/WorldReligionsStudyPage";
 import ScriptureExplorerPage from "./pages/ScriptureExplorerPage";
 import { AuthPage } from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
@@ -20,6 +21,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/science-theology" element={<ScienceTheologyPage />} />
+          <Route path="/world-religions-study" element={<WorldReligionsStudyPage />} />
           <Route path="/scripture-explorer" element={<ScriptureExplorerPage />} />
           <Route path="/auth" element={<AuthPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

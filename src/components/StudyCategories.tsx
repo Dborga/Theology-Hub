@@ -159,6 +159,8 @@ export const StudyCategories = () => {
                   onClick={() => {
                     if (category.id === 'science-theology') {
                       navigate('/science-theology');
+                    } else if (category.id === 'world-religions') {
+                      navigate('/world-religions-study');
                     }
                     // Add other category navigations here
                   }}
