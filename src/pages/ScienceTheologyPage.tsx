@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { ContentGate } from "@/components/ContentGate";
+import { CommentSection } from "@/components/CommentSection";
 import { 
   ArrowLeft, 
   Microscope, 
@@ -96,123 +98,129 @@ export const ScienceTheologyPage = () => {
         </Card>
 
         {/* Core Philosophy */}
-        <Card className="divine-card">
-          <CardHeader>
-            <CardTitle className="text-2xl font-serif">The Unity of Truth</CardTitle>
-          </CardHeader>
-          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
-            <p>
-              While it is commonly accepted that science and theology are inherently oppositional 
-              and contradictory, we firmly believe they have always been intertwined and will 
-              continue to be so, unless altered by those in control of the narrative.
-            </p>
-            <p>
-              Oftentimes, institutions or individuals may choose to elevate one field while 
-              undermining the other, driven by motives such as political, religious, or personal 
-              biases. Such actions are typically motivated by power, money, greed, or an 
-              unrestrained curiosity.
-            </p>
-            <p className="font-medium text-primary">
-              The Holy Scriptures serve as a user manual for this world, authored by the Creator. 
-              When viewed through this lens, many elements of our scientific understanding take 
-              on new significance.
-            </p>
-          </CardContent>
-        </Card>
+        <ContentGate>
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="text-2xl font-serif">The Unity of Truth</CardTitle>
+            </CardHeader>
+            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
+              <p>
+                While it is commonly accepted that science and theology are inherently oppositional 
+                and contradictory, we firmly believe they have always been intertwined and will 
+                continue to be so, unless altered by those in control of the narrative.
+              </p>
+              <p>
+                Oftentimes, institutions or individuals may choose to elevate one field while 
+                undermining the other, driven by motives such as political, religious, or personal 
+                biases. Such actions are typically motivated by power, money, greed, or an 
+                unrestrained curiosity.
+              </p>
+              <p className="font-medium text-primary">
+                The Holy Scriptures serve as a user manual for this world, authored by the Creator. 
+                When viewed through this lens, many elements of our scientific understanding take 
+                on new significance.
+              </p>
+            </CardContent>
+          </Card>
+        </ContentGate>
 
         {/* Biblical Parallel Analysis */}
-        <div className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-serif font-bold text-foreground mb-4">
-              Parallel Revelations
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Examining correlations between biblical accounts, scientific discoveries, and modern developments
-            </p>
-          </div>
-
-          {comparisons.map((comparison, index) => (
-            <Card key={comparison.category} className="divine-card">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary-soft flex items-center justify-center">
-                    <comparison.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl font-serif">{comparison.category}</CardTitle>
-                </div>
-              </CardHeader>
-              
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {/* Biblical Perspective */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <Badge className="bg-sacred text-white">Biblical</Badge>
-                      <BookOpen className="w-4 h-4 text-sacred" />
-                    </div>
-                    <p className="text-sm text-foreground leading-relaxed">
-                      {comparison.biblical}
-                    </p>
-                  </div>
-
-                  {/* Scientific Perspective */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <Badge className="bg-primary text-white">Scientific</Badge>
-                      <Microscope className="w-4 h-4 text-primary" />
-                    </div>
-                    <p className="text-sm text-foreground leading-relaxed">
-                      {comparison.scientific}
-                    </p>
-                  </div>
-
-                  {/* Modern Application */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline">Modern World</Badge>
-                      <Globe className="w-4 h-4 text-muted-foreground" />
-                    </div>
-                    <p className="text-sm text-foreground leading-relaxed">
-                      {comparison.modern}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Testing Scripture */}
-        <Card className="divine-card bg-gradient-peaceful">
-          <CardHeader>
-            <CardTitle className="text-2xl font-serif text-center">Testing the Scriptures</CardTitle>
-          </CardHeader>
-          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
-            <p>
-              Reading the Holy Scriptures parallels the concept of the red pill and blue pill from The Matrix. 
-              The Scriptures claim to speak about the very world we live in, so it's only logical to view 
-              this world through the lens they provide.
-            </p>
-            
-            <p>
-              Many people dismiss religion as illogical, often because they claim it's "untestable" or 
-              because they attempt to test it using a framework they've constructed themselves. However, 
-              if you approach the Holy Scriptures on their own terms, you'll find that they often challenge 
-              many of the things humanity has normalized and labeled as good.
-            </p>
-            
-            <div className="p-6 bg-background/60 rounded-lg border border-primary/20">
-              <p className="font-medium text-primary text-center mb-4">
-                The Key to Understanding
-              </p>
-              <p className="text-center italic">
-                "If you genuinely want to test the Scriptures, it's important to do so according to their 
-                own teachings—without any preconceived biases. Let the Scriptures speak for themselves, 
-                and you may be surprised by what you discover."
+        <ContentGate previewLength={300}>
+          <div className="space-y-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-serif font-bold text-foreground mb-4">
+                Parallel Revelations
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Examining correlations between biblical accounts, scientific discoveries, and modern developments
               </p>
             </div>
-          </CardContent>
-        </Card>
+
+            {comparisons.map((comparison, index) => (
+              <Card key={comparison.category} className="divine-card">
+                <CardHeader>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary-soft flex items-center justify-center">
+                      <comparison.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <CardTitle className="text-xl font-serif">{comparison.category}</CardTitle>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* Biblical Perspective */}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-sacred text-white">Biblical</Badge>
+                        <BookOpen className="w-4 h-4 text-sacred" />
+                      </div>
+                      <p className="text-sm text-foreground leading-relaxed">
+                        {comparison.biblical}
+                      </p>
+                    </div>
+
+                    {/* Scientific Perspective */}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-primary text-white">Scientific</Badge>
+                        <Microscope className="w-4 h-4 text-primary" />
+                      </div>
+                      <p className="text-sm text-foreground leading-relaxed">
+                        {comparison.scientific}
+                      </p>
+                    </div>
+
+                    {/* Modern Application */}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline">Modern World</Badge>
+                        <Globe className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                      <p className="text-sm text-foreground leading-relaxed">
+                        {comparison.modern}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </ContentGate>
+
+        {/* Testing Scripture */}
+        <ContentGate previewLength={150}>
+          <Card className="divine-card bg-gradient-peaceful">
+            <CardHeader>
+              <CardTitle className="text-2xl font-serif text-center">Testing the Scriptures</CardTitle>
+            </CardHeader>
+            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
+              <p>
+                Reading the Holy Scriptures parallels the concept of the red pill and blue pill from The Matrix. 
+                The Scriptures claim to speak about the very world we live in, so it's only logical to view 
+                this world through the lens they provide.
+              </p>
+              
+              <p>
+                Many people dismiss religion as illogical, often because they claim it's "untestable" or 
+                because they attempt to test it using a framework they've constructed themselves. However, 
+                if you approach the Holy Scriptures on their own terms, you'll find that they often challenge 
+                many of the things humanity has normalized and labeled as good.
+              </p>
+              
+              <div className="p-6 bg-background/60 rounded-lg border border-primary/20">
+                <p className="font-medium text-primary text-center mb-4">
+                  The Key to Understanding
+                </p>
+                <p className="text-center italic">
+                  "If you genuinely want to test the Scriptures, it's important to do so according to their 
+                  own teachings—without any preconceived biases. Let the Scriptures speak for themselves, 
+                  and you may be surprised by what you discover."
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </ContentGate>
 
         {/* Study Actions */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -224,6 +232,12 @@ export const ScienceTheologyPage = () => {
             Explore Other Categories
           </Button>
         </div>
+
+        {/* Comment Section */}
+        <CommentSection 
+          pageSlug="science-theology" 
+          title="Science & Theology Discussion"
+        />
       </div>
     </div>
   );
