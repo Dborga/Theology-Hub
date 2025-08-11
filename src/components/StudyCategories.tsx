@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
 import { 
   Microscope, 
   Church, 
@@ -24,6 +25,7 @@ interface StudyCategory {
 }
 
 export const StudyCategories = () => {
+  const navigate = useNavigate();
   const categories: StudyCategory[] = [
     {
       id: "science-theology",
@@ -154,6 +156,12 @@ export const StudyCategories = () => {
                 <Button 
                   variant="ghost" 
                   className="w-full group-hover:bg-primary-soft transition-colors"
+                  onClick={() => {
+                    if (category.id === 'science-theology') {
+                      navigate('/science-theology');
+                    }
+                    // Add other category navigations here
+                  }}
                 >
                   <BookOpen className="w-4 h-4 mr-2" />
                   Begin Study
