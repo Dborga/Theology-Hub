@@ -5,9 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, BookOpen, Users, MapPin, Tag, GitBranch, Languages, Clock, Globe } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+import { SearchResults, SearchResult } from "@/components/SearchResults";
+import { ScriptureSearchService } from "@/services/ScriptureSearchService";
 
 const ScriptureExplorerPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const { toast } = useToast();
 
   const starterQueries = [
@@ -87,7 +92,7 @@ const ScriptureExplorerPage = () => {
     }
   ];
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     if (!searchQuery.trim()) {
       toast({
         title: "Search Query Required",
@@ -97,15 +102,51 @@ const ScriptureExplorerPage = () => {
       return;
     }
     
-    toast({
-      title: "Searching Scripture",
-      description: `Exploring "${searchQuery}" across biblical and extra-biblical sources...`,
-    });
+    setIsSearching(true);
+    setHasSearched(true);
+    
+    try {
+      const results = await ScriptureSearchService.search(searchQuery);
+      setSearchResults(results);
+      
+      if (results.length > 0) {
+        toast({
+          title: "Search Complete",
+          description: `Found ${results.length} result(s) for "${searchQuery}"`,
+        });
+      } else {
+        toast({
+          title: "No Results",
+          description: "Try different search terms or browse our starter queries",
+          variant: "destructive"
+        });
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      toast({
+        title: "Search Error",
+        description: "There was an error performing the search. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSearching(false);
+    }
   };
 
-  const handleStarterQuery = (query: string) => {
+  const handleStarterQuery = async (query: string) => {
     setSearchQuery(query);
-    handleSearch();
+    
+    setIsSearching(true);
+    setHasSearched(true);
+    
+    try {
+      const results = await ScriptureSearchService.search(query);
+      setSearchResults(results);
+    } catch (error) {
+      console.error('Search error:', error);
+    } finally {
+      setIsSearching(false);
+    }
   };
 
   return (
@@ -133,8 +174,8 @@ const ScriptureExplorerPage = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
                 />
               </div>
-              <Button onClick={handleSearch} size="lg" className="px-8">
-                Explore
+              <Button onClick={handleSearch} size="lg" className="px-8" disabled={isSearching}>
+                {isSearching ? "Searching..." : "Explore"}
               </Button>
             </div>
 
@@ -155,6 +196,19 @@ const ScriptureExplorerPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Search Results */}
+      {hasSearched && (
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <SearchResults 
+              results={searchResults}
+              searchQuery={searchQuery}
+              isLoading={isSearching}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Features Grid */}
       <section className="py-20">
