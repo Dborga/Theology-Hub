@@ -83,21 +83,62 @@ export type Database = {
           created_at: string | null
           first_name: string
           id: string
+          last_activity: string | null
           last_name: string
         }
         Insert: {
           created_at?: string | null
           first_name: string
           id: string
+          last_activity?: string | null
           last_name: string
         }
         Update: {
           created_at?: string | null
           first_name?: string
           id?: string
+          last_activity?: string | null
           last_name?: string
         }
         Relationships: []
+      }
+      user_activities: {
+        Row: {
+          activity_data: Json | null
+          activity_type: string
+          created_at: string
+          id: string
+          ip_address: unknown | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          activity_data?: Json | null
+          activity_type: string
+          created_at?: string
+          id?: string
+          ip_address?: unknown | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          activity_data?: Json | null
+          activity_type?: string
+          created_at?: string
+          id?: string
+          ip_address?: unknown | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_activities_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
