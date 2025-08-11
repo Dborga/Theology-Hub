@@ -696,8 +696,628 @@ export const WorldReligionsStudyPage = () => {
 
               <div className="text-center p-4 bg-primary-soft rounded-lg">
                 <p className="text-sm font-medium text-primary">
-                  This concludes Parts 1-2 of our examination of world religions. Parts 3-4 will explore other major 
-                  faith traditions through a similar biblical lens.
+                  This concludes Part 2 of our examination. Part 3 (Islam) continues below.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Islam Section - Part 3 */}
+          <Card className="divine-card mt-16">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Eye className="w-6 h-6 text-primary" />
+                Part 3: Islam - Why I'm Not Muslim
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                Welcome to this page of my website, where I share my personal reasons for not believing in Islamic 
+                theology, offering a critical examination of its claims and practices. I explore how, upon closer 
+                inspection, Islam shares significant structural similarities with other religions, such as Hinduism, 
+                and how its theological foundations raise important questions about historical authenticity and 
+                doctrinal consistency.
+              </p>
+              
+              <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-destructive">
+                <p className="text-sm text-muted-foreground">
+                  I disagree with Islam's bold claim that our Holy Scripture has been corrupted. This claim lacks 
+                  substantial evidence and contradicts the nature of the true God of Abraham, Jacob, and Isaac—known 
+                  for thousands of years before Muhammad attempted to merge Him with the pre-Islamic pagan gods of Arabia.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Muhammad's Reinterpretation */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Book className="w-6 h-6 text-sacred" />
+                Muhammad's Reinterpretation of Biblical Figures
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                Muhammad's narrative introduces Ishmael to the known title of God and redefines biblical stories to 
+                fit his own revelations, which, according to Islamic tradition, occurred during meditation in a cave. 
+                However, these revelations come with no supporting evidence, yet followers are expected to accept them 
+                simply because Muhammad and the Quran assert them to be true.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500">
+                  <h4 className="font-semibold mb-2">Biblical Account</h4>
+                  <p className="text-sm text-muted-foreground">
+                    In Genesis 17:19, Isaac, not Ishmael, is promised as the heir of God's covenant with Abraham.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-blue-500">
+                  <h4 className="font-semibold mb-2">Quranic Version</h4>
+                  <p className="text-sm text-muted-foreground">
+                    The Quran, in Surah 37:100-113, aligns Ishmael with this promise, altering the family dynamics 
+                    and reorienting the Abrahamic covenant.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Strategic Reframing</h4>
+                <p className="text-sm text-muted-foreground">
+                  Muhammad's choice to integrate Ishmael as the chosen heir rather than Isaac was not just a theological 
+                  shift but a strategic means of placing Arabia at the center of Abrahamic history. These alterations 
+                  demonstrate Muhammad's attempt to reframe sacred history for the political and social needs of his followers.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Bible Corruption Claims */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
+                Claims of Biblical Corruption
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                One common argument used to support the claim of corruption is the existence of different translations 
+                of the Bible. However, it's not hard to believe that the God who intentionally confused human language 
+                would allow His word to be translated so that all nations could receive the message and come to repentance.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-primary-soft rounded-lg">
+                  <h4 className="font-semibold mb-2 text-primary">Archaeological Evidence</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Studies in textual criticism and the preservation of ancient scriptures, such as the Dead Sea 
+                    Scrolls, demonstrate a remarkable consistency in the Hebrew Bible. The transmission of the Hebrew 
+                    Bible is one of the most extraordinary phenomena in the history of literature.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg">
+                  <h4 className="font-semibold mb-2">Translation Purpose</h4>
+                  <p className="text-sm text-muted-foreground">
+                    The variety of translations exists mainly to bridge linguistic and cultural gaps across generations. 
+                    For example, I understand the NIV better than the KJV, and I understand the Ethiopian Coptic Bible 
+                    better than both, simply because of the time and place I was born.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Contradictory Logic</h4>
+                <p className="text-sm text-muted-foreground">
+                  Interestingly, many Muslims attempt to find prophecies about Muhammad in the Bible, despite their 
+                  belief that it is corrupted. If they were to find one, it would be intriguing to see how they would 
+                  justify the authenticity of that specific passage while dismissing the rest of the Bible.
+                </p>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg">
+                <h4 className="font-semibold mb-3">Unanswered Questions</h4>
+                <p className="text-sm text-muted-foreground">
+                  Another reason I question Islamic theology is its failure to clarify the extent of the Bible's 
+                  supposed corruption, why God would allow this, and what plan exists to protect the Quran from 
+                  similar corruption. These are questions I have never seen adequately answered.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* The Kaaba and Abraham */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-6 h-6 text-primary" />
+                The Kaaba and Pre-Islamic Arabia
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                Furthermore, the Quran claims that Abraham was involved in building the Kaaba, yet there is no 
+                historical evidence to support this. The history of that location is filled with pagan gods and 
+                goddesses, and pre-Islamic Arabia shows no connection with the God of Israel. There is no indication 
+                that Abraham was ever in that region, let alone building a house for God.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500">
+                  <h4 className="font-semibold mb-2">Archaeological Reality</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Archaeological findings indicate that the Kaaba was a central shrine for pre-Islamic Arabian 
+                    polytheism, housing idols representing multiple deities, including Hubal, Al-Lat, Al-Uzza, and Manat.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-blue-500">
+                  <h4 className="font-semibold mb-2">Historical Analysis</h4>
+                  <p className="text-sm text-muted-foreground">
+                    There is little archaeological or textual evidence that ties Abraham to the Kaaba. The association 
+                    may have been introduced to give the shrine more profound religious legitimacy in the face of 
+                    emerging monotheistic movements.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Theological vs. Historical</h4>
+                <p className="text-sm text-muted-foreground">
+                  The idea that Abraham built the Kaaba is more of a theological justification than a historical fact. 
+                  The archaeological findings surrounding the Kaaba strongly point to its roots in Arabian polytheism, 
+                  with its association with Islam being a later theological reinterpretation.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Allah and Pre-Islamic Deities */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="w-6 h-6 text-primary" />
+                Allah and Pre-Islamic Moon Worship
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                When exploring the evolution of religious practices from pre-Islamic Arabia to the rise of Islam, 
+                it's important to understand the theological changes that took place. One key aspect involves the 
+                deity Hubal, a moon god worshipped at the Kaaba in Mecca, and how his worship might have influenced 
+                the later reverence for Allah in Islam.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="p-3 bg-muted/30 rounded-lg text-center border-l-4 border-orange-500">
+                  <h4 className="font-semibold mb-2 text-sm">Hubal</h4>
+                  <p className="text-xs text-muted-foreground">Chief moon god among 360 idols at the Kaaba</p>
+                </div>
+                <div className="p-3 bg-muted/30 rounded-lg text-center border-l-4 border-pink-500">
+                  <h4 className="font-semibold mb-2 text-sm">Al-Lat, Al-Uzza, Manat</h4>
+                  <p className="text-xs text-muted-foreground">The "daughters of Allah" in pre-Islamic tradition</p>
+                </div>
+                <div className="p-3 bg-muted/30 rounded-lg text-center border-l-4 border-blue-500">
+                  <h4 className="font-semibold mb-2 text-sm">Circumambulation</h4>
+                  <p className="text-xs text-muted-foreground">Ritual continued from pagan times into Islamic practice</p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg">
+                <h4 className="font-semibold mb-3 text-primary">Theological Continuity</h4>
+                <p className="text-sm text-muted-foreground">
+                  The connection between Hubal and Allah suggests that the shift to monotheism under Prophet Muhammad 
+                  didn't introduce an entirely new god, but instead redefined the concept of the divine within a 
+                  monotheistic framework. This view emphasizes continuity rather than a complete break, arguing that 
+                  pre-Islamic moon worship influenced the development of Islamic theology.
+                </p>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg">
+                <h4 className="font-semibold mb-3">The Crescent Moon Symbol</h4>
+                <p className="text-sm text-muted-foreground">
+                  The crescent moon, now widely associated with Islam, has deep historical ties to pre-Islamic Arabian 
+                  and Mesopotamian paganism. The use of the crescent as a symbol of the divine is linked to the worship 
+                  of moon deities like Hubal in Mecca, Sin in Mesopotamia, and Artemis in Greek tradition. The early 
+                  Muslims retained the crescent moon symbol atop the Kaaba and later mosques.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* The Satanic Verses */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
+                The Satanic Verses Incident
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                The incident of the Satanic Verses, also known as the Gharaniq incident, refers to an episode in the 
+                life of Prophet Muhammad when he seemingly acknowledged the existence and intercessory power of three 
+                Meccan deities: Al-Lat, Al-Uzza, and Manat. This occurred around 613 CE, during a time when Muhammad 
+                was trying to gain the acceptance of the Quraysh tribe in Mecca.
+              </p>
+              
+              <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500 mb-4">
+                <h4 className="font-semibold mb-2">The Incident</h4>
+                <p className="text-sm text-muted-foreground">
+                  According to various early Islamic sources, Muhammad was reciting Sura An-Najm (Chapter 53) when he 
+                  reached verses 19 and 20: "Have you considered Al-Lat and Al-Uzza and Manat, the third, the other?" 
+                  It is said that Satan influenced Muhammad to continue with the words: "These are the exalted cranes 
+                  (gharaniq), whose intercession is hoped for."
+                </p>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg mb-4">
+                <h4 className="font-semibold mb-2 text-primary">Immediate Reaction</h4>
+                <p className="text-sm text-muted-foreground">
+                  This statement pleased the Quraysh, as it appeared to recognize the divinity and intercessory power 
+                  of their traditional deities. The Quraysh, who had been hostile to Muhammad's teachings, were reportedly 
+                  pleased and accepted the proclamation. This led to a momentary reconciliation between Muhammad and the 
+                  Quraysh, with reports stating that both Muslims and pagans prostrated together.
+                </p>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Theological Implications</h4>
+                <p className="text-sm text-muted-foreground">
+                  This same individual nearly corrupted the supposedly uncorrupted word of God and later blamed Satan 
+                  for deceiving him into writing a verse about the daughters of Allah. The incident has been widely 
+                  documented by early Islamic historians and biographers, including Ibn Ishaq, Ibn Hisham, and Al-Tabari.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Jesus in Islamic vs Christian Theology */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Book className="w-6 h-6 text-sacred" />
+                Jesus Christ in Islamic Theology
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                The theological inconsistencies between Islam and the Judeo-Christian traditions become even clearer 
+                when comparing their views on Jesus. Islamic theology portrays Jesus (Isa) as a prophet, but denies 
+                his divinity and crucifixion—central tenets of Christianity.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">Islamic View of Jesus</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Born to Virgin Mary through miraculous birth
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Performed miracles: healing blind, raising dead, creating birds from clay
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Sinless and righteous prophet
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Will return for judgment of the world
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">Key Differences</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Denies divinity of Jesus
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Rejects crucifixion as historical fact
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      No salvation through Jesus' sacrifice
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Muhammad positioned as final, most significant prophet
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Theological Contradiction</h4>
+                <p className="text-sm text-muted-foreground">
+                  Muslims often defend Jesus' virgin birth by comparing it to Adam's creation, arguing that just as 
+                  Adam was created without parents, Jesus was born without a father. However, this comparison has 
+                  limitations. If Jesus is considered to have a divine aspect due to his virgin birth, it contradicts 
+                  the characteristics of a normal prophet, positioning Jesus as a demigod, which challenges the strict 
+                  monotheism of Islam.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Is Islam Abrahamic? */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
+                Is Islam Truly Abrahamic?
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                I don't believe Islam can be classified as an Abrahamic religion, especially when considering its 
+                rendition of the story of Adam and Eve, the prophets, Israel, characteristics of God and Jesus. 
+                In the Quran, the tale of Adam and Eve diverges significantly from the Biblical account.
+              </p>
+              
+              <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500 mb-4">
+                <h4 className="font-semibold mb-2">The Adam and Iblis Narrative</h4>
+                <p className="text-sm text-muted-foreground">
+                  According to Islamic tradition, after creating Adam from clay, God commanded all the angels to bow 
+                  down to him. However, Iblis (Satan), out of pride and arrogance, refused to comply, asserting his 
+                  superiority as a being created from fire. This act of defiance led to his expulsion from Heaven 
+                  and his subsequent enmity towards humanity.
+                </p>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20 mb-4">
+                <h4 className="font-semibold mb-3 text-destructive">Contradictory Character of God</h4>
+                <p className="text-sm text-muted-foreground">
+                  This narrative, from the outset, contradicts the established character of God, who has declared that 
+                  He never shares His glory with another and has never punished any creature for refusing to bow down 
+                  to a man. The distinct elements in this narrative highlight theological differences that set Islam 
+                  apart from its supposed Abrahamic counterparts.
+                </p>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg">
+                <h4 className="font-semibold mb-3">The "Last Prophet" Concept</h4>
+                <p className="text-sm text-muted-foreground">
+                  I also question the concept of a "last prophet" as presented in Islam, especially given the ongoing 
+                  need for prophetic voices to address the sins of nations and guide people towards repentance. I believe 
+                  he declared himself, or was declared by his followers, as the last prophet to preempt future claims 
+                  of prophethood. This precaution was necessary to prevent confusion and contradictions within Islamic belief.
+                </p>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg">
+                <h4 className="font-semibold mb-3 text-primary">Alternative Perspective</h4>
+                <p className="text-sm text-muted-foreground">
+                  From my perspective, Muhammad can be seen as the first and last prophet of Islam. His narrative in 
+                  the Quran, while drawing inspiration from Judeo-Christian stories, appears to be rebranded in a manner 
+                  that serves the interests of the deity he represented, which I believe could be Hubal or another major 
+                  deity previously worshipped in Mecca.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Islamic Art and Hindu Mandalas */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-6 h-6 text-primary" />
+                Islamic Art and Hindu Mandalas: Shared Symbolism
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                Islamic art is renowned for its intricate geometric patterns, which serve both an aesthetic and spiritual 
+                function. These patterns, often found adorning mosques and other Islamic architecture, are deeply symbolic, 
+                reflecting the Islamic principle of Tawhid—the unity and oneness of God. This emphasis on geometry as a 
+                gateway to the divine bears striking similarities to the Hindu practice of creating mandalas.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-green-500">
+                  <h4 className="font-semibold mb-2">Islamic Geometric Patterns</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Abstract patterns featuring stars, circles, and polygons designed to lead the observer to 
+                    contemplation of the infinite. The eight-pointed star (Rub el Hizb) represents balance and unity.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-purple-500">
+                  <h4 className="font-semibold mb-2">Hindu Mandalas</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Geometric symbols representing cosmic unity and the spiritual journey towards enlightenment. 
+                    The eight points also appear, representing balance and the cyclical nature of existence.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg mb-4">
+                <h4 className="font-semibold mb-3">Shared Practices</h4>
+                <p className="text-sm text-muted-foreground">
+                  One of the shared rituals that highlight the connection between these traditions is the circumambulation 
+                  of sacred structures. In Islam, circumambulation around the Kaaba in Mecca is a central ritual, symbolizing 
+                  the unity of believers in worship of the one God. In Hinduism, similar practices are observed around 
+                  temples or sacred fires, symbolizing devotion and the cyclical nature of life.
+                </p>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Psychedelic Connection</h4>
+                <p className="text-sm text-muted-foreground">
+                  It's notable that many individuals who experience psychedelic drugs often report that their visions 
+                  include patterns resembling these geometric designs. Many of these individuals, particularly those from 
+                  atheist backgrounds, tend to shift toward spiritualism after such experiences. This shift frequently 
+                  leads them to practices like tarot reading and other forms of pagan rituals, often in an attempt to 
+                  reconnect with the sensations they encountered during their drug-induced state.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Personal Reflection on Islam */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Eye className="w-6 h-6 text-primary" />
+                Personal Reflection on Islam
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                While I acknowledge that a sincere commitment to Allah can lead to excellent discipline in prayer and 
+                practices, and it can foster a sense of personal well-being and community improvement, I'm concerned 
+                that these efforts may ultimately be in vain—especially if one believes they're serving the true God of Israel.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold">The Knowledge Problem</h4>
+                  <p className="text-sm text-muted-foreground">
+                    I believe it's possible that Muslims, in their strong commitment to good works and prayers, may 
+                    overlook a deeper examination of the characteristics of the God they serve. This makes me wonder 
+                    if this was intentional when Islam was established—focusing on actions that earn rewards for heaven 
+                    is easier than fully analyzing the nature of God.
+                  </p>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold">Historical Examination</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Islam itself claims to be part of a tradition that predates the religion, but how can one be sure 
+                    of this if they have no knowledge of the God worshiped before Islam? It is crucial for Muslims to 
+                    examine the scriptures that predate Islam—the Hebrew Bible and the Christian New Testament—and 
+                    compare them with the Quran.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg mb-4">
+                <h4 className="font-semibold mb-3 text-primary">The Name Issue</h4>
+                <p className="text-sm text-muted-foreground">
+                  The God of Israel and Allah are not the same. First of all, "Allah" isn't even a personal name—it's 
+                  just a title that means "The God." The God of Israel has personal names, like YHWH, and He introduced 
+                  Himself to Moses as "I AM THAT I AM," a name both Jews and Christians agree on. Muslims reject these 
+                  names and claim they have a better, uncorrupted version of the truth, settling on the title Allah instead.
+                </p>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg mb-4">
+                <h4 className="font-semibold mb-3">Character Differences</h4>
+                <p className="text-sm text-muted-foreground">
+                  The God of Israel is portrayed as a loving Father who desires a personal relationship with His people. 
+                  In contrast, Allah is more distant, hidden behind veils, and imposes strict demands on his followers. 
+                  The God of Israel knows that no one can live a perfect life to earn salvation, which is why salvation 
+                  is a gift. He came to earth in the form of Jesus, living a perfect life for humanity.
+                </p>
+              </div>
+
+              <div className="p-4 bg-destructive-soft rounded-lg border border-destructive/20">
+                <h4 className="font-semibold mb-3 text-destructive">Symbolic Concerns</h4>
+                <p className="text-sm text-muted-foreground">
+                  Additionally, the crescent moon and star found on top of mosques remind me of pre-Islamic Arabian 
+                  traditions. The moon symbol was significant in ancient Arab cultures, where moon gods and goddesses, 
+                  like Hubal, were worshiped. The number of idols around the Kaaba once numbered 360—coincidentally, 
+                  the same number of degrees in a circle, which Muslims reenact when they circumambulate the Kaaba.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Conclusion on Islam */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
+                Conclusion on Islam
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                Based on the arguments presented, it becomes clear that Islam, while claiming to be a continuation of 
+                the Abrahamic faiths, shares significant structural and ritualistic elements with pre-existing religious 
+                traditions, including Hinduism and Arabian polytheism.
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">Concerning Elements</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Incorporation of pagan practices (Kaaba circumambulation)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Use of pre-Islamic moon and star symbolism
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Rewriting of biblical narratives without evidence
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Claims of biblical corruption without proof
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">Historical Analysis</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Adaptation of existing cultural practices
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Strategic reinterpretation of Abrahamic figures
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Theological divergence from Judeo-Christian understanding
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Lack of archaeological support for key claims
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg border-l-4 border-primary">
+                <p className="text-sm font-medium text-primary mb-2">Final Assessment:</p>
+                <p className="text-sm text-muted-foreground">
+                  The incorporation of pagan practices, such as the circumambulation of the Kaaba and the use of moon 
+                  symbolism, suggests that Islam, like many religious movements, adapted and reinterpreted existing 
+                  cultural practices to create a unified theological framework. By integrating aspects of pre-Islamic 
+                  paganism, Islam forms a distinct identity, which challenges its claim to be the pure continuation of 
+                  Abrahamic faith.
+                </p>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-destructive">
+                <p className="text-sm font-medium text-destructive mb-2">Personal Decision:</p>
+                <p className="text-sm text-muted-foreground">
+                  In crafting this analysis, my intention is to present a reasoned examination of why I do not adhere 
+                  to Islamic theology. By highlighting historical inconsistencies, theological ambiguities, and similarities 
+                  with other religious practices, I aim to provide a perspective that encourages critical thinking. While 
+                  I respect the faith of others, my analysis leads me to conclude that Islam, as it stands, does not align 
+                  with the traditional Abrahamic framework and lacks the foundational strength to be considered a pure 
+                  continuation of those ancient traditions.
+                </p>
+              </div>
+
+              <div className="text-center p-4 bg-primary-soft rounded-lg">
+                <p className="text-sm font-medium text-primary">
+                  This concludes Parts 1-3 of our examination of world religions. Part 4 will complete our study.
                 </p>
               </div>
             </CardContent>
