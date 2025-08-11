@@ -20,9 +20,7 @@ import {
   Crown
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import sacredGeometryImage from "@/assets/sacred-geometry-science.jpg";
-import watchersIndustrialImage from "@/assets/watchers-industrial.jpg";
-import scientificPatriarchsImage from "@/assets/scientific-patriarchs.jpg";
+// Using uploaded images for Science & Theology content
 
 export const ScienceTheologyPage = () => {
   const navigate = useNavigate();
@@ -437,8 +435,8 @@ export const ScienceTheologyPage = () => {
               <CardContent className="space-y-6">
                 <div className="mb-6">
                   <img 
-                    src={scientificPatriarchsImage} 
-                    alt="Scientific Patriarchs and Spiritual Symbols" 
+                    src="/lovable-uploads/5961ca24-5155-4b0b-850b-c2403ddd68a4.png" 
+                    alt="Ancient alchemical illustration showing spiritual and celestial symbolism" 
                     className="w-full h-64 object-cover rounded-lg"
                   />
                 </div>
@@ -519,8 +517,8 @@ export const ScienceTheologyPage = () => {
               <CardContent className="space-y-6">
                 <div className="mb-6">
                   <img 
-                    src={sacredGeometryImage} 
-                    alt="Sacred Geometry and Scientific Instruments" 
+                    src="/lovable-uploads/ff9a3636-2bc8-42f0-9a5f-477f0604261d.png" 
+                    alt="Masonic symbolism featuring George Washington and sacred geometry" 
                     className="w-full h-64 object-cover rounded-lg"
                   />
                 </div>
@@ -571,8 +569,8 @@ export const ScienceTheologyPage = () => {
               <CardContent className="space-y-6">
                 <div className="mb-6">
                   <img 
-                    src={watchersIndustrialImage} 
-                    alt="Watchers and Industrial Revolution" 
+                    src="/lovable-uploads/575dd935-8a89-4e74-b084-a3b844ed070b.png" 
+                    alt="Occult symbolism and esoteric traditions" 
                     className="w-full h-64 object-cover rounded-lg"
                   />
                 </div>
@@ -947,6 +945,13 @@ export const ScienceTheologyPage = () => {
                   <h3 className="text-2xl font-serif font-bold text-primary mb-4">
                     The Apollo Program: More Than Just a Moon Landing
                   </h3>
+                  <div className="mb-6">
+                    <img 
+                      src="/lovable-uploads/4cbb9380-12d6-4a38-9555-0d60e5c1e658.png" 
+                      alt="NASA Apollo mission logo featuring celestial imagery" 
+                      className="w-full h-64 object-cover rounded-lg"
+                    />
+                  </div>
                   <div className="space-y-4">
                     <p>
                       NASA's Apollo Program is celebrated for landing humans on the Moon, with Apollo 11's success on July 20, 1969, as its crowning achievement. While this monumental event captured the world's imagination, there is a deeper, symbolic layer to the mission that goes beyond science. The name "Apollo" itself is a reference to the Greek god of the sun, prophecy, and knowledge—a deity historically associated with enlightenment and divine insight. In occult and esoteric traditions, invoking the name of a deity such as Apollo is not accidental; it represents a quest for hidden knowledge and enlightenment.
@@ -990,6 +995,13 @@ export const ScienceTheologyPage = () => {
                   <h3 className="text-2xl font-serif font-bold text-primary mb-4">
                     Wernher von Braun
                   </h3>
+                  <div className="mb-6">
+                    <img 
+                      src="/lovable-uploads/92d8c40f-6d72-48a1-8323-4365902a7b04.png" 
+                      alt="Portrait of Wernher von Braun" 
+                      className="w-full h-64 object-cover rounded-lg"
+                    />
+                  </div>
                   <div className="space-y-4">
                     <p>
                       Wernher von Braun, one of NASA's key figures, also highlights the intersection of science and spirituality within the agency. Known for developing the Saturn V rocket, von Braun was deeply religious. His gravestone, inscribed with Psalm 19:1—"The heavens declare the glory of God; the skies proclaim the work of his hands"—speaks to this belief.
@@ -1014,6 +1026,22 @@ export const ScienceTheologyPage = () => {
                   <h3 className="text-2xl font-serif font-bold text-primary mb-4">
                     NASA's Occult Symbolism and Hidden Agendas
                   </h3>
+                  <div className="mb-6 flex gap-4">
+                    <div className="flex-1">
+                      <img 
+                        src="/lovable-uploads/f5400c47-f4b3-495d-a8c2-4988f868bb26.png" 
+                        alt="NASA Artemis program logo" 
+                        className="w-full h-32 object-contain rounded-lg"
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <img 
+                        src="/lovable-uploads/fb04c4f4-c6d7-4c1c-b125-be538c4f9caa.png" 
+                        alt="Masonic symbolism and Freemasonry traditions" 
+                        className="w-full h-32 object-cover rounded-lg"
+                      />
+                    </div>
+                  </div>
                   <div className="space-y-4">
                     <p>
                       NASA's occult symbolism extends to its logos and names, reinforcing the idea that its missions may carry deeper, esoteric meanings. For instance, the NASA logo has often been compared to a serpent's tongue, a symbol historically associated with deception and esoteric knowledge. Interestingly, the Hebrew word נָשָׂא ("nasa") has two potential meanings depending on the placement of the dot (called a dagesh). When the dot is on the left, it reads "nasa" (נָשָׂא), meaning "to carry" or "to lift up," which aligns with NASA's role in space exploration. However, when the dot is on the right, it reads "nasha" (נָשָׁא), meaning "to deceive" or "to lead astray."
@@ -1109,6 +1137,22 @@ export const ScienceTheologyPage = () => {
                   <h3 className="text-2xl font-serif font-bold text-primary mb-4">
                     Large Hadron Collider (LHC)
                   </h3>
+                  <div className="mb-6 flex gap-4">
+                    <div className="flex-1">
+                      <img 
+                        src="/lovable-uploads/024ebae5-63fe-4e63-807b-4b3ba1e2fbb2.png" 
+                        alt="CERN logo on blue background" 
+                        className="w-full h-32 object-contain rounded-lg bg-blue-100"
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <img 
+                        src="/lovable-uploads/80d3fffe-17a9-4271-9e2a-d1083cec870e.png" 
+                        alt="Large Hadron Collider interior view showing circular design resembling mandala patterns" 
+                        className="w-full h-32 object-cover rounded-lg"
+                      />
+                    </div>
+                  </div>
                   <div className="space-y-4">
                     <p>
                       The Large Hadron Collider (LHC) at CERN is the largest machine ever built by humanity, and it holds the record for the highest energy particle collisions ever achieved. Many have likened CERN's ambitious scientific pursuit to the story of the Tower of Babel in Genesis 11:4, where humanity sought to reach the heavens through their combined efforts and knowledge. The LHC, in its quest to uncover the "God particle" (the Higgs boson) and potentially unlock the secrets of the universe, reflects a modern version of this ambition.
