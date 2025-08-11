@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import { ScienceTheologyPage } from "./pages/ScienceTheologyPage";
-import { WorldReligionsStudyPage } from "./pages/WorldReligionsStudyPage";
+import WorldReligionsStudyPage from "./pages/WorldReligionsStudyPage";
 import ScriptureExplorerPage from "./pages/ScriptureExplorerPage";
 import { AuthPage } from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
