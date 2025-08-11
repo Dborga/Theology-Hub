@@ -42,11 +42,11 @@ export const Navigation = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" className="hidden sm:flex">
-              Sign In
+            <Button variant="ghost" size="sm" className="hidden sm:flex" asChild>
+              <a href="/auth">Sign In</a>
             </Button>
-            <Button size="sm" className="sacred-button">
-              Get Started
+            <Button size="sm" className="sacred-button" asChild>
+              <a href="/auth">Sign Up</a>
             </Button>
             
             {/* Mobile Menu Button */}
@@ -76,9 +76,11 @@ export const Navigation = () => {
                 </a>
               ))}
               <hr className="border-border my-2" />
-              <Button variant="ghost" size="sm" className="justify-start">
-                <User className="w-4 h-4 mr-2" />
-                Sign In
+              <Button variant="ghost" size="sm" className="justify-start" asChild>
+                <a href="/auth">
+                  <User className="w-4 h-4 mr-2" />
+                  Sign In
+                </a>
               </Button>
             </div>
           </div>
