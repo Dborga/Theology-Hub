@@ -91,7 +91,7 @@ export const WorldReligionsStudyPage = () => {
               Understanding World Religions
             </h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto mb-8">
-              Parts 1-2 of 4: An examination of Hindu and Buddhist traditions through the lens of Scripture
+              Parts 1-3 of 4: An examination of Hindu, Buddhist, and Islamic traditions through the lens of Scripture
             </p>
             
             <div className="p-4 bg-white/10 rounded-lg border border-white/20 max-w-2xl mx-auto">
