@@ -12,9 +12,17 @@ import {
   Globe, 
   Calculator,
   BookOpen,
-  Quote
+  Quote,
+  Clock,
+  Zap,
+  Users,
+  Eye,
+  Crown
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import sacredGeometryImage from "@/assets/sacred-geometry-science.jpg";
+import watchersIndustrialImage from "@/assets/watchers-industrial.jpg";
+import scientificPatriarchsImage from "@/assets/scientific-patriarchs.jpg";
 
 export const ScienceTheologyPage = () => {
   const navigate = useNavigate();
@@ -93,6 +101,21 @@ export const ScienceTheologyPage = () => {
           <CardContent className="text-center">
             <p className="text-lg italic text-muted-foreground">
               "The fear of the LORD is the beginning of wisdom, and knowledge of the Holy One is understanding."
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Introduction */}
+        <Card className="divine-card">
+          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4 pt-6">
+            <p>
+              Throughout history, science has sought to illuminate the mysteries of the natural world, uncovering truths through observation, experimentation, and logical reasoning. However, the origins of science are intricately woven with spiritual and philosophical pursuits, a blend largely forgotten or dismissed in modern discourse.
+            </p>
+            <p>
+              From the early insights of the Sumerians and Egyptians to the mathematical mysticism of Pythagoras and the profound theories of Kepler, Newton, and Einstein, science has often straddled a line between empirical discovery and spiritual exploration. Secret societies like Freemasonry have also played a significant role in the scientific advancement of the West, emphasizing hidden knowledge and sacred geometry.
+            </p>
+            <p className="font-medium text-primary">
+              By revisiting this historical perspective, we aim to uncover how science, both past and present, may still be guided by forces beyond human understanding.
             </p>
           </CardContent>
         </Card>
@@ -403,42 +426,264 @@ export const ScienceTheologyPage = () => {
                 </CardContent>
               </Card>
             ))}
+            {/* The Patriarchs Section */}
+            <Card className="divine-card">
+              <CardHeader>
+                <CardTitle className="text-2xl font-serif">The Patriarchs</CardTitle>
+                <p className="text-muted-foreground">
+                  Scientific minds who saw their work as divine revelation
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="mb-6">
+                  <img 
+                    src={scientificPatriarchsImage} 
+                    alt="Scientific Patriarchs and Spiritual Symbols" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+                
+                <p className="prose prose-lg max-w-none text-foreground">
+                  Some of the greatest scientific minds throughout history believed that their discoveries were not just about facts and equations, but also about uncovering spiritual truths. These scientists—like Pythagoras, Kepler, and Newton—saw their work as a way to connect with the divine, and their beliefs about God, the universe, and the natural order shaped their ideas.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="p-4 bg-primary-soft/50 rounded-lg border border-primary/20">
+                    <h4 className="font-serif font-bold text-primary mb-2 flex items-center gap-2">
+                      <Calculator className="w-5 h-5" />
+                      Pythagoras
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      Believed in the harmony of the spheres, suggesting celestial bodies moved according to mathematical equations, producing divine music. His concept tied mathematical principles to Apollo, the Greek god of music and prophecy.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-sacred-soft/50 rounded-lg border border-sacred/20">
+                    <h4 className="font-serif font-bold text-sacred mb-2 flex items-center gap-2">
+                      <Globe className="w-5 h-5" />
+                      Ptolemy & Aristotle
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      Ptolemy's geocentric model bridged Greek and Egyptian knowledge in Alexandria, connected to Thoth, the Egyptian god of wisdom. Aristotle's cosmic order reflected Zeus, the ruler of natural law.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-primary-soft/50 rounded-lg border border-primary/20">
+                    <h4 className="font-serif font-bold text-primary mb-2 flex items-center gap-2">
+                      <Rocket className="w-5 h-5" />
+                      Copernicus
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      The heliocentric model places the Sun at the center, derived from Helios, the ancient Greek sun god. This revolutionary shift connected cosmic order to solar divinity.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-sacred-soft/50 rounded-lg border border-sacred/20">
+                    <h4 className="font-serif font-bold text-sacred mb-2 flex items-center gap-2">
+                      <Eye className="w-5 h-5" />
+                      Kepler
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      His laws of planetary motion sought celestial harmony, resonating with the ancient Greek concept of the Music of the Spheres, rooted in Apollo's divine order.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-primary-soft/50 rounded-lg border border-primary/20">
+                    <h4 className="font-serif font-bold text-primary mb-2 flex items-center gap-2">
+                      <Apple className="w-5 h-5" />
+                      Newton
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      His gravity insight sparked by an apple in 1666 can be symbolically linked to the biblical story of the Tree of Knowledge and the number 666 associated with forbidden knowledge.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-sacred-soft/50 rounded-lg border border-sacred/20">
+                    <h4 className="font-serif font-bold text-sacred mb-2 flex items-center gap-2">
+                      <Zap className="w-5 h-5" />
+                      Einstein
+                    </h4>
+                    <p className="text-sm text-foreground">
+                      His theory of relativity can be connected to the Hindu god Vishnu, depicted reclining on the serpent Ananta in a cosmic ocean, representing the timeless nature of spacetime.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Secret Societies and Science */}
+            <Card className="divine-card">
+              <CardHeader>
+                <CardTitle className="text-2xl font-serif">The Hidden Influence: Secret Societies and Science</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="mb-6">
+                  <img 
+                    src={sacredGeometryImage} 
+                    alt="Sacred Geometry and Scientific Instruments" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+
+                <p className="prose prose-lg max-w-none text-foreground">
+                  Secret societies like Freemasonry have played a mysterious yet significant role in the history of science. Many of the ideas and discoveries that shaped modern science were influenced by spiritual and mystical beliefs passed down through these societies.
+                </p>
+
+                <div className="p-6 bg-primary-soft/50 rounded-lg border border-primary/20">
+                  <h4 className="font-serif font-bold text-primary mb-3 flex items-center gap-2">
+                    <Users className="w-5 h-5" />
+                    Freemasonry and the Royal Society
+                  </h4>
+                  <p className="mb-3">
+                    Founded in 1660, the Royal Society's mission was to promote scientific knowledge. Many early members were Freemasons, including Sir Christopher Wren (architect and scientist) and Robert Boyle (pioneer of modern chemistry).
+                  </p>
+                  <p>
+                    As Freemasons, both Wren and Boyle sought to reconcile science with spiritual belief, using their Masonic frameworks of sacred geometry and the pursuit of hidden knowledge. They viewed scientific inquiry as a form of divine work.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="p-4 bg-background/60 rounded-lg border border-sacred/20">
+                    <h4 className="font-serif font-bold text-sacred mb-3">Benjamin Franklin</h4>
+                    <p className="text-sm">
+                      An active Freemason who conducted groundbreaking electricity experiments. As a Founding Father, he spread Freemasonry's ideals of intellectual inquiry to the American colonies, establishing it as a force in both political and scientific arenas.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-background/60 rounded-lg border border-primary/20">
+                    <h4 className="font-serif font-bold text-primary mb-3">NASA Connections</h4>
+                    <p className="text-sm">
+                      Many early astronauts and engineers were Freemasons, including Buzz Aldrin. The spiritual aspects of space exploration—sacred geometry in spacecraft designs and Masonic symbols carried to the moon—point to continued intertwining of these traditions.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Industrial Revolution and the Watchers */}
+            <Card className="divine-card bg-gradient-peaceful">
+              <CardHeader>
+                <CardTitle className="text-2xl font-serif">The Industrial Revolution and the Watchers</CardTitle>
+                <p className="text-muted-foreground">
+                  Ancient prophecy meets modern technology
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="mb-6">
+                  <img 
+                    src={watchersIndustrialImage} 
+                    alt="Watchers and Industrial Revolution" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+
+                <div className="p-6 bg-destructive/10 rounded-lg border border-destructive/20">
+                  <h4 className="font-serif font-bold text-destructive mb-3 flex items-center gap-2">
+                    <Clock className="w-5 h-5" />
+                    The Calculation
+                  </h4>
+                  <p className="mb-3">
+                    According to the Book of Enoch, the Watchers were imprisoned for 70 generations. In Psalms 90:10, a generation is about 70 years. Multiplying 70 years by 70 generations equals 4,900 years.
+                  </p>
+                  <p className="font-medium">
+                    Starting from the time of Enoch (around 3182-3082 BC), adding 4,900 years lands us in the late 1800s to early 1900s—precisely when the Industrial Revolution occurred.
+                  </p>
+                </div>
+
+                <p className="prose prose-lg max-w-none text-foreground">
+                  For thousands of years, humanity progressed with relatively simple tools. Then, seemingly out of nowhere, we leaped into an era of machines, trains, cars, computers, and space travel. Was this sudden burst of progress purely human achievement, or could the Watchers, after serving their sentence, have resumed their influence on mankind?
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="p-4 bg-background/60 rounded-lg border border-primary/20">
+                    <h4 className="font-serif font-bold text-primary mb-3">Forbidden Knowledge</h4>
+                    <p className="text-sm">
+                      The Watchers taught humanity astrology, medicine, enchantments, and various scientific skills. Their release could explain the unprecedented technological advancement alongside moral decline during the Industrial Revolution.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-background/60 rounded-lg border border-sacred/20">
+                    <h4 className="font-serif font-bold text-sacred mb-3">Moral Implications</h4>
+                    <p className="text-sm">
+                      The 19th century saw scientific endeavors challenging religious beliefs (Darwin's Origin of Species) and the rise of secret societies like the Hermetic Order of the Golden Dawn, merging occult knowledge with scientific exploration.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Modern Scientific Reflection */}
+            <Card className="divine-card">
+              <CardHeader>
+                <CardTitle className="text-2xl font-serif">Reflection on Modern Science</CardTitle>
+              </CardHeader>
+              <CardContent className="prose prose-lg max-w-none text-foreground space-y-6">
+                <p>
+                  My perspective on the patriarchs of science, whether modern or ancient, is similar to how I view religious individuals. The key difference is that those committed to religious work glorify their god through their discoveries and theories, while scientists glorify themselves and "The Universe," as if they claim ownership of the part they unravel for mankind.
+                </p>
+
+                <div className="p-6 bg-primary/10 rounded-lg border border-primary/20">
+                  <h4 className="font-serif font-bold text-primary mb-3">The Needle in the Haystack</h4>
+                  <p className="mb-3">
+                    Imagine hiding a needle in a haystack covering Texas (268,597 square miles). While finding it in 6 months would be extraordinary, it doesn't mean the needle belongs to the finder—they merely uncovered what was always there.
+                  </p>
+                  <p>
+                    Similarly, scientific discoveries don't belong to scientists. They uncover truths that already exist, facilitating the universe's operation as intended by its Creator.
+                  </p>
+                </div>
+
+                <p>
+                  I see a parallel between scientists working through equations to prove theories about the universe and religious individuals poring over scripture to gain divine revelation. Pythagoreans, for example, sought knowledge from their god, Apollo, through mathematical equations. While modern science dismisses such spiritual ideas, I believe these influences persist.
+                </p>
+
+                <p>
+                  The same forces that impacted ancient scholars continue to affect modern scientists. Those who delve deeply into these matters might attract spirits or entities with the knowledge they seek, and depending on whom they please, these beings reveal secrets to them.
+                </p>
+
+                <div className="p-6 bg-sacred/10 rounded-lg border border-sacred/20">
+                  <h4 className="font-serif font-bold text-sacred mb-3">The Ultimate Questions</h4>
+                  <p>
+                    While discovering theories that explain how our universe operates is impressive, they still do not answer the deeper questions of who or what put these systems in place and why they function as they do. My true interest lies in understanding who is responsible for the existence of these planets and who governs their movements.
+                  </p>
+                </div>
+
+                <p className="font-medium text-primary">
+                  I believe God holds all knowledge of the cosmos, and acknowledging Him humbles even the most accomplished experts. God made these truths difficult to discover because understanding them isn't our primary purpose. Humanity's insatiable lust for knowledge, as history has shown, will ultimately lead to its downfall.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </ContentGate>
 
-        {/* Testing Scripture */}
-        <ContentGate previewLength={150}>
-          <Card className="divine-card bg-gradient-peaceful">
-            <CardHeader>
-              <CardTitle className="text-2xl font-serif text-center">Testing the Scriptures</CardTitle>
-            </CardHeader>
-            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
-              <p>
-                Reading the Holy Scriptures parallels the concept of the red pill and blue pill from The Matrix. 
-                The Scriptures claim to speak about the very world we live in, so it's only logical to view 
-                this world through the lens they provide.
+        {/* Final Conclusion */}
+        <Card className="divine-card bg-gradient-sacred">
+          <CardHeader>
+            <CardTitle className="text-2xl font-serif text-center text-white">Conclusion</CardTitle>
+          </CardHeader>
+          <CardContent className="prose prose-lg max-w-none text-white space-y-4">
+            <p>
+              It's unfortunate how the modern scientific community remains ignorant of the profound impact spirituality had on the very knowledge they so love and cherish today. They refuse to entertain the idea, convinced they hold the intellectual high ground, fearing that engaging in anything supernatural would ruin their reputation.
+            </p>
+            
+            <p>
+              Modern science has shifted from what it once was for many of its ancient patriarchs—a means to understand the work of the divine—to a tool that mankind utilizes to gain fame, money, and glory for himself, from the government and from the people.
+            </p>
+            
+            <div className="p-6 bg-white/10 rounded-lg border border-white/20">
+              <p className="font-medium text-center">
+                "After all, why should I listen to someone explaining what Orion's Belt is when I know the One who can loosen it?"
               </p>
-              
-              <p>
-                Many people dismiss religion as illogical, often because they claim it's "untestable" or 
-                because they attempt to test it using a framework they've constructed themselves. However, 
-                if you approach the Holy Scriptures on their own terms, you'll find that they often challenge 
-                many of the things humanity has normalized and labeled as good.
-              </p>
-              
-              <div className="p-6 bg-background/60 rounded-lg border border-primary/20">
-                <p className="font-medium text-primary text-center mb-4">
-                  The Key to Understanding
-                </p>
-                <p className="text-center italic">
-                  "If you genuinely want to test the Scriptures, it's important to do so according to their 
-                  own teachings—without any preconceived biases. Let the Scriptures speak for themselves, 
-                  and you may be surprised by what you discover."
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </ContentGate>
+            </div>
+            
+            <p>
+              As mentioned above, spirituality laid the foundation of science, bringing forth brilliant individuals who shaped our understanding of the universe. Although I am not pleased that mankind is contacting these spirits for scientific revelation, I believe acknowledging their influence presents an opportunity to open up discussions on the topic.
+            </p>
+            
+            <p className="font-medium">
+              These spirits, I believe, take far more in return for the small knowledge they share with mankind. Their involvement in inspiring humanity doesn't end with science but extends into almost every aspect of our existence.
+            </p>
+          </CardContent>
+        </Card>
 
         {/* Study Actions */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
