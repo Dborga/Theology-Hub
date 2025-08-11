@@ -1317,7 +1317,403 @@ export const WorldReligionsStudyPage = () => {
 
               <div className="text-center p-4 bg-primary-soft rounded-lg">
                 <p className="text-sm font-medium text-primary">
-                  This concludes Parts 1-3 of our examination of world religions. Part 4 will complete our study.
+                  Part 3 continues below with an analysis of common Islamic apologetic arguments.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Islamic Apologetic Arguments Analysis */}
+          <Card className="divine-card mt-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-6 h-6 text-primary" />
+                Top 10 Islamic Apologetic Arguments: A Critical Analysis
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                Below is an examination of the most common questions used by Muslim apologists to criticize 
+                the Judeo-Christian tradition and support Islam, along with analysis of how these arguments 
+                actually fail to strengthen Islamic theology in both best and worst case scenarios.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Argument 1: Bible Corruption */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Book className="w-6 h-6 text-sacred" />
+                1. Claim: The Bible is Corrupted, but the Quran is Perfectly Preserved
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">If I Agree (For Argument's Sake)</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Even if the Bible is corrupted, that opens the door for the Quran to be corrupted too
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Preservation methods (memorization, copying) could have been used for Torah/Gospel
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Preservation doesn't prove divine origin (Book of Mormon, Vedas are also preserved)
+                    </li>
+                  </ul>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">If I Disagree</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Muhammad didn't write the Quran - compiled years after his death
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      If illiterate, how could he verify what the angel showed him?
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Satanic Verses incident proves Muhammad could be deceived
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500">
+                <h4 className="font-semibold mb-2">Compilation Timeline</h4>
+                <p className="text-sm text-muted-foreground">
+                  Muhammad died in 632 AD. First collection under Abu Bakr (632-634 AD) after mass deaths 
+                  of reciters at Battle of Yamama. Standardized version under Uthman (644-656 AD) - 
+                  approximately 18-24 years after Muhammad's death. Multiple versions existed, and Uthman 
+                  ordered all differing manuscripts burned.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Argument 2: Jesus Never Claimed Divinity */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Book className="w-6 h-6 text-sacred" />
+                2. Claim: Jesus Never Claimed to Be God
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">If I Agree (For Argument's Sake)</h4>
+                  <div className="p-3 bg-primary-soft rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      He didn't need to - he was speaking to people who already knew the traits of God. 
+                      The Jews were trained in identifying divine characteristics from the Tanakh.
+                    </p>
+                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Moses struck rock, acted like source of water - punished
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      David numbered Israel, acting like they were his - punished
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Jesus forgave sin, called Israel his sheep, claimed sinless perfection - glorified
+                    </li>
+                  </ul>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">If I Disagree</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      John 8:58 - "Before Abraham was, I AM" (direct invocation of Exodus 3:14)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      John 10:30 - "I and the Father are one" (Jews picked up stones for blasphemy)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Worship of Jesus was accepted, never rejected by him
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg">
+                <h4 className="font-semibold mb-2 text-primary">The Legal Restoration</h4>
+                <p className="text-sm text-muted-foreground">
+                  Jesus came to die for Israel, who God had divorced. According to His law, a divorced husband 
+                  cannot remarry unless the husband dies - and Jesus died to restore the covenant. This legal 
+                  restoration requires divinity - only God is the bridegroom of Israel.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Argument 3: Trinity Not Clearly Taught */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="w-6 h-6 text-primary" />
+                3. Claim: The Trinity Is Not Clearly Taught by Jesus
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">If I Agree (For Argument's Sake)</h4>
+                  <div className="p-3 bg-primary-soft rounded-lg">
+                    <p className="text-sm text-muted-foreground">
+                      You don't get to reject God's mystery just because you can't comprehend it. If clarity 
+                      equals truth, Islam fails too - because more people reject Allah than accept him.
+                    </p>
+                  </div>
+                  <div className="p-3 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold mb-2 text-sm">Human Analogy</h4>
+                    <p className="text-xs text-muted-foreground">
+                      Even weak human beings are two-in-one: body and soul. A dead man's body is here - 
+                      his soul is in heaven. If humans reflect two-in-one reality, then God being three-in-one 
+                      is not only possible, it's fitting since we are made in His image.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">If I Disagree</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Old Testament already reveals multi-personal God (Genesis 1:26 - "Let us make")
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Angel of the Lord speaks as God, receives worship, performs divine acts
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Trinity wasn't invented at Nicaea - it was defended against heretics
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Arguments 4-6 Combined */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="w-6 h-6 text-destructive" />
+                4-6. Law, Quran Corrections, and Muhammad in Bible
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-muted/30 rounded-lg">
+                  <h4 className="font-semibold mb-2 text-sm">4. Christians Abandoned Law</h4>
+                  <p className="text-xs text-muted-foreground">
+                    Christians obey out of love for Jesus, not fear of punishment. The law is no longer 
+                    about staying alive - it's how we show love for the one who already died for us.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg">
+                  <h4 className="font-semibold mb-2 text-sm">5. Quran Corrects Errors</h4>
+                  <p className="text-xs text-muted-foreground">
+                    Muslims misdiagnosed the error. The issue wasn't nationalism, it was idolatry and 
+                    spiritual adultery. Islam didn't correct anything - it invented new problems.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg">
+                  <h4 className="font-semibold mb-2 text-sm">6. Muhammad in Bible</h4>
+                  <p className="text-xs text-muted-foreground">
+                    If the Bible is corrupted, you can't quote it to prove Muhammad. If it isn't 
+                    corrupted, the Bible proves Muhammad false. Inconsistent logic.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Arguments 7-10 Combined */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-6 h-6 text-primary" />
+                7-10. Jesus Honor, Linguistic Miracle, Original Religion, Illiteracy
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="p-3 bg-destructive-soft rounded-lg border border-destructive/20">
+                    <h4 className="font-semibold mb-2 text-sm">7. Quran Honors Jesus More</h4>
+                    <p className="text-xs text-muted-foreground">
+                      The Quran removes Jesus's greatest work - his atoning death - and reduces him to a 
+                      failed prophet who will come back just to correct others. That's not honor.
+                    </p>
+                  </div>
+                  
+                  <div className="p-3 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold mb-2 text-sm">8. Linguistic Miracle</h4>
+                    <p className="text-xs text-muted-foreground">
+                      Literary beauty doesn't prove truth. The Quran's challenge is vague and circular: 
+                      "Produce a surah like it" - but "like it" is never defined.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="p-3 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold mb-2 text-sm">9. Original Religion</h4>
+                    <p className="text-xs text-muted-foreground">
+                      Islam's claim is a desire, not historical fact. No pre-Muhammad Arabia shows 
+                      evidence of "Islam." The Torah already included foreigners under God's covenant.
+                    </p>
+                  </div>
+                  
+                  <div className="p-3 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold mb-2 text-sm">10. Muhammad's Illiteracy</h4>
+                    <p className="text-xs text-muted-foreground">
+                      Illiteracy makes him more vulnerable to deception, not more trustworthy. He was 
+                      alone when the angel came - no witnesses, no verification.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Islam Assessment */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Eye className="w-6 h-6 text-primary" />
+                Overall Assessment of Islam
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-primary">Strengths</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Preservation (though not unique)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                      Tawhid - Absolute Monotheism
+                    </li>
+                  </ul>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-destructive">Weaknesses</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Lacks originality (borrows from earlier traditions)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Internal inconsistencies and contradictions
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Theological problems with Jesus's status
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Late compilation and reliance on oral tradition
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full bg-destructive mt-2 flex-shrink-0"></span>
+                      Circular reasoning in authenticity claims
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Suggestions for Improvement */}
+          <Card className="divine-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="w-6 h-6 text-primary" />
+                How Islam Could Have Been Made More Consistent
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <p className="text-muted-foreground leading-relaxed">
+                From a purely theological consistency perspective, here are changes that could have 
+                strengthened Islam's claims:
+              </p>
+              
+              <div className="space-y-4">
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-blue-500">
+                  <h4 className="font-semibold mb-2">1. Consistent Divine Warning Pattern</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Add history of Muhammad traveling to Canaan to preach the final revelation and warn 
+                    God's people, being rejected, forcing God to start again in Mecca. This would show 
+                    consistency in God's character as He always warns His people first.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-green-500">
+                  <h4 className="font-semibold mb-2">2. Remove Jesus's Virgin Birth</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Acknowledge Joseph as Jesus's father to avoid the theological problem of Jesus 
+                    appearing as a demi-god, which contradicts strict monotheism.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-purple-500">
+                  <h4 className="font-semibold mb-2">3. Direct Divine Revelation</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Have Muhammad directly receive a completed book from God, or at least have the book 
+                    completed during his lifetime with his verification, avoiding the compilation problems.
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-muted/30 rounded-lg border-l-4 border-orange-500">
+                  <h4 className="font-semibold mb-2">4. Specific Corruption Claims</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Read every book in the Bible and identify specific books as corrupted, explaining why. 
+                    This would allow utilization of pre-Muhammad prophets without contradicting the 
+                    corruption claim.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 bg-primary-soft rounded-lg border-l-4 border-primary">
+                <p className="text-sm font-medium text-primary mb-2">Note on Analysis:</p>
+                <p className="text-sm text-muted-foreground">
+                  This analysis is provided from a purely academic perspective to examine theological 
+                  consistency. It does not endorse any particular religious viewpoint but rather 
+                  demonstrates how religious systems could be more internally coherent if different 
+                  choices had been made in their development.
+                </p>
+              </div>
+
+              <div className="text-center p-4 bg-primary-soft rounded-lg">
+                <p className="text-sm font-medium text-primary">
+                  This concludes Part 3 of our examination of world religions through a biblical lens.
                 </p>
               </div>
             </CardContent>
