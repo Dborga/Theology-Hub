@@ -683,9 +683,247 @@ export const ScienceTheologyPage = () => {
               These spirits, I believe, take far more in return for the small knowledge they share with mankind. Their involvement in inspiring humanity doesn't end with science but extends into almost every aspect of our existence.
             </p>
           </CardContent>
-        </Card>
+         </Card>
 
-        {/* Study Actions */}
+         {/* Cosmos Section */}
+         <Card className="divine-card">
+           <CardHeader>
+             <CardTitle className="text-3xl font-serif text-center">Cosmos</CardTitle>
+             <p className="text-center text-muted-foreground">
+               The wandering stars and their spiritual significance
+             </p>
+           </CardHeader>
+           <CardContent className="prose prose-lg max-w-none text-foreground space-y-6">
+             <p>
+               The word "planet" originates from the Greek term "πλανήτης" (planētēs), meaning "wanderer" or "wandering star." This concept has intriguing connections to Christian theology, where stars are often referred to interchangeably as angels. If we consider stars as angels, then who are the wandering stars?
+             </p>
+             
+             <p>
+               According to the Book of Enoch, just as humans have responsibilities on Earth, angels have their own duties, including managing the movement of celestial bodies. However, angels possess free will and can choose to neglect these heavenly chores. Nonetheless, they must face the consequences of their disobedience.
+             </p>
+             
+             <div className="p-6 bg-primary-soft/50 rounded-lg border border-primary/20">
+               <p className="font-medium">
+                 I believe that these wandering stars are those angels who refused to fulfill their purpose. As a result, they are revered as gods by humanity for the knowledge they impart about the heavens. I interpret these wandering stars as the angels mentioned in 2 Peter 2:4, who sinned and fell from grace.
+               </p>
+             </div>
+
+             <p>
+               To make the connections between theology, esoteric traditions, and planetary symbolism clearer, it is important to understand that in both ancient and modern thought, celestial objects have been perceived not only as physical entities but also as spiritual messengers. Just as stars in biblical texts are frequently associated with angels, so too did various ancient cultures view the planets as divine agents governing different aspects of life on Earth.
+             </p>
+           </CardContent>
+         </Card>
+
+         {/* Planets Section */}
+         <Card className="divine-card">
+           <CardHeader>
+             <CardTitle className="text-2xl font-serif">Planets: Celestial Bodies and Their Esoteric Connections</CardTitle>
+           </CardHeader>
+           <CardContent className="space-y-8">
+             <div className="prose prose-lg max-w-none text-foreground space-y-6">
+               <h3 className="text-xl font-serif font-bold text-primary">Scientific Perspective</h3>
+               <p>
+                 While modern science examines celestial bodies through the lens of physics and mathematics, ancient traditions saw deeper spiritual significance in these same phenomena. These two perspectives are not necessarily at odds but rather reflect different layers of understanding the cosmos.
+               </p>
+               
+               <p>
+                 In modern astronomy, the eight planets in our solar system are understood in terms of their orbits, masses, and interactions with each other through gravity. However, recent studies in astrophysics have shown that the geometry of planetary systems reflects deeper mathematical principles, echoing ideas from ancient philosophies.
+               </p>
+
+               <div className="p-6 bg-sacred-soft/50 rounded-lg border border-sacred/20">
+                 <p>
+                   Researchers have found that the arrangement of planets can create orbital resonances—mathematical relationships where the gravitational pull between planets stabilizes their orbits. These discoveries show that the ancient belief in cosmic harmony is not entirely at odds with contemporary science.
+                 </p>
+               </div>
+
+               <h3 className="text-xl font-serif font-bold text-primary mt-8">Esoteric and Mythological Associations</h3>
+               
+               <p>
+                 In many ancient cultures, planets were not just physical objects but were imbued with spiritual significance. In ancient Mesopotamia, the movement of planets like Jupiter (Marduk) and Venus (Ishtar) were seen as direct messages from the gods.
+               </p>
+
+               <div className="grid md:grid-cols-2 gap-6 my-8">
+                 <div className="space-y-4">
+                   <h4 className="font-serif font-bold text-foreground">Greek & Roman Pantheon</h4>
+                   <div className="space-y-2">
+                     <div className="flex items-center gap-3">
+                       <div className="w-3 h-3 bg-gradient-divine rounded-full"></div>
+                       <span><strong>Mercury (Hermes)</strong> - Communication and travel</span>
+                     </div>
+                     <div className="flex items-center gap-3">
+                       <div className="w-3 h-3 bg-gradient-divine rounded-full"></div>
+                       <span><strong>Venus (Aphrodite)</strong> - Love and beauty</span>
+                     </div>
+                     <div className="flex items-center gap-3">
+                       <div className="w-3 h-3 bg-gradient-divine rounded-full"></div>
+                       <span><strong>Mars (Ares)</strong> - War and conflict</span>
+                     </div>
+                     <div className="flex items-center gap-3">
+                       <div className="w-3 h-3 bg-gradient-divine rounded-full"></div>
+                       <span><strong>Jupiter (Zeus)</strong> - King of the gods</span>
+                     </div>
+                     <div className="flex items-center gap-3">
+                       <div className="w-3 h-3 bg-gradient-divine rounded-full"></div>
+                       <span><strong>Saturn (Cronus)</strong> - Time and harvest</span>
+                     </div>
+                   </div>
+                 </div>
+                 
+                 <div className="space-y-4">
+                   <h4 className="font-serif font-bold text-foreground">Hindu Navagraha</h4>
+                   <p className="text-sm text-muted-foreground">
+                     In Hinduism, the Navagraha are nine celestial deities linked to planets, each influencing different aspects of human destiny. Mars (Mangala) is the god of war and celibacy, while Venus (Shukra) is associated with wealth and pleasure.
+                   </p>
+                 </div>
+               </div>
+
+               <h3 className="text-xl font-serif font-bold text-primary mt-8">Astrological and Spiritual Influences</h3>
+               
+               <p>
+                 For readers unfamiliar with astrology or Hermeticism, it is important to understand that in these systems, planets are not just symbols, but actual forces believed to influence human life. Each planet's movements and positions within the zodiac are said to affect different aspects of an individual's personality, behavior, and fate.
+               </p>
+
+               <div className="grid md:grid-cols-3 gap-4 my-6">
+                 <div className="p-4 bg-background/60 rounded-lg border border-primary/20">
+                   <h4 className="font-bold text-primary mb-2">Astrology</h4>
+                   <p className="text-sm">Planets rule zodiac signs and influence personality traits and life events through their positions and movements.</p>
+                 </div>
+                 <div className="p-4 bg-background/60 rounded-lg border border-sacred/20">
+                   <h4 className="font-bold text-sacred mb-2">Hermeticism</h4>
+                   <p className="text-sm">Planets serve as intermediaries between the divine and human realms, following the principle "As above, so below."</p>
+                 </div>
+                 <div className="p-4 bg-background/60 rounded-lg border border-primary/20">
+                   <h4 className="font-bold text-primary mb-2">Kabbalah</h4>
+                   <p className="text-sm">Planets are linked to the Sephirot, representing different aspects of God's interaction with the universe.</p>
+                 </div>
+               </div>
+
+               <h3 className="text-xl font-serif font-bold text-primary mt-8">Spiritual Connections and Cosmic Symbols</h3>
+               
+               <p>
+                 The spiritual significance of celestial bodies is further emphasized in esoteric and occult traditions. The Testament of Solomon, the Lesser Key of Solomon, and Enochian magic provide detailed accounts of how planets are linked to spiritual and mystical influences.
+               </p>
+
+               <div className="space-y-6 mt-6">
+                 <div className="p-6 bg-gradient-peaceful rounded-lg border border-primary/20">
+                   <h4 className="font-serif font-bold text-primary mb-3">
+                     <Crown className="w-5 h-5 inline mr-2" />
+                     Pentagram and Venus
+                   </h4>
+                   <p>
+                     The pentagram, often associated with occult practices, has connections to the planet Venus. The planet's orbit, when plotted over time, creates a nearly perfect pentagram shape in the sky. This geometric pattern has been revered in various esoteric traditions, symbolizing the goddess Venus and embodying the principles of love, beauty, and harmony.
+                   </p>
+                 </div>
+
+                 <div className="p-6 bg-gradient-sacred rounded-lg border border-sacred/20 text-white">
+                   <h4 className="font-serif font-bold mb-3">
+                     <Eye className="w-5 h-5 inline mr-2" />
+                     Hexagram and Saturn
+                   </h4>
+                   <p>
+                     The hexagram, commonly known as the Star of David, also appears in various occult traditions as the Seal of Solomon. This symbol has connections to Saturn, a planet associated with time, limitation, and discipline in astrology. The hexagram, with its interlocking triangles, symbolizes the union of opposites—spirit and matter.
+                   </p>
+                 </div>
+
+                 <div className="p-6 bg-primary-soft/50 rounded-lg border border-primary/20">
+                   <h4 className="font-serif font-bold text-primary mb-3">
+                     <Zap className="w-5 h-5 inline mr-2" />
+                     Lucifer's Sigil and Cosmic Entities
+                   </h4>
+                   <p>
+                     The sigil of Lucifer, a well-known symbol in demonology, bears a striking resemblance to certain astronomical diagrams, such as the paths of planetary conjunctions. This connection between cosmic patterns and demonic symbols suggests that ancient observers saw the movements of the heavens as reflections of spiritual battles and cosmic order.
+                   </p>
+                 </div>
+               </div>
+
+               <div className="p-6 bg-background/60 rounded-lg border border-primary/20 mt-6">
+                 <h4 className="font-serif font-bold text-primary mb-3">Sacred Geometry and Cosmic Patterns</h4>
+                 <p>
+                   Sacred geometry, which underlies much of modern architecture and design, is deeply rooted in both Masonic tradition and ancient spiritual beliefs. The shapes found in the natural world, such as the spiral of galaxies or the hexagonal storms on Saturn, are seen as manifestations of divine order. These cosmic patterns are reflected in spiritual symbols used in rituals, reinforcing the idea that the universe itself is a sacred, living entity.
+                 </p>
+               </div>
+             </div>
+           </CardContent>
+         </Card>
+
+         {/* Reflection Section */}
+         <Card className="divine-card">
+           <CardHeader>
+             <CardTitle className="text-2xl font-serif">Reflection</CardTitle>
+           </CardHeader>
+           <CardContent className="prose prose-lg max-w-none text-foreground space-y-6">
+             <p>
+               It's pretty amazing what we've achieved by exploring the cosmos so far, and how it benefits us in ways that go way beyond just our daily routines. We've proven theories that once seemed like wild ideas—black holes, the expansion of the universe, the makeup of distant planets—and they've completely changed how we live.
+             </p>
+             
+             <p>
+               Technologies we use all the time, like GPS, satellite communication, better weather forecasting, and even more efficient solar energy, all came from our quest to understand space. Plus, medical imaging techniques like MRIs and CT scans? Those came from space-based technology too.
+             </p>
+
+             <div className="p-6 bg-primary-soft/50 rounded-lg border border-primary/20">
+               <h4 className="font-serif font-bold text-primary mb-3">The Cost of Knowledge</h4>
+               <p>
+                 But these advancements come at a great cost. As of today, the world has spent an estimated <strong>$1.35 to $1.4 trillion</strong> exploring space. This colossal figure includes the efforts of NASA, the European Space Agency, Roscosmos, China's CNSA, India's ISRO, and contributions from private companies like SpaceX and Blue Origin.
+               </p>
+             </div>
+
+             <p>
+               Now, if you put that number next to what it would take to end world hunger, it's hard not to notice the difference. It's estimated that solving world hunger would cost around <strong>$330 billion to $450 billion over 10 years</strong>. That includes immediate food aid, building sustainable farming systems, and tackling poverty and climate change, which are big drivers of hunger.
+             </p>
+
+             <p>
+               And the same could be said about another humanitarian crisis: modern slavery. Right now, an estimated 50 million people are living in some form of slavery, with 4.9 million trapped in sexual exploitation. Experts estimate that ending slavery globally would cost around <strong>$150 billion</strong>, a much smaller figure compared to what we've spent on space.
+             </p>
+
+             <div className="p-6 bg-background/60 rounded-lg border border-primary/20">
+               <p className="font-medium text-primary">
+                 When you put these numbers side by side, it really highlights the choices we face as a global society. We've made incredible progress in understanding the universe, but it's worth asking—are we investing enough in solving the urgent problems right here on Earth?
+               </p>
+             </div>
+
+             <p>
+               This is not because I consider myself a saint or a morally superior individual, more concerned with these issues than anyone else. It is simply an observation of where we stand as a society. Science, in its current form, often leaves no room for the notion of a divine being.
+             </p>
+
+             <p>
+               Although I understand that morality and science are unrelated subjects, I believe it would be far more beneficial to humanity to use the brilliance and resources of these individuals to improve life on the planet we currently inhabit, rather than seeking other habitable worlds only to potentially corrupt them as well.
+             </p>
+
+             <div className="p-6 bg-sacred-soft/50 rounded-lg border border-sacred/20">
+               <h4 className="font-serif font-bold text-sacred mb-3">A Biblical Perspective</h4>
+               <p>
+                 From a biblical perspective, the pursuit of knowledge often leads to destruction and greed. If we are, in fact, created beings, it seems clear that our purpose is not to unravel the mysteries of the universe, but something much simpler: to worship and care for one another.
+               </p>
+             </div>
+
+             <p>
+               I believe our theories are influenced by these fallen angels, who were once tasked with overseeing the cosmos but no longer hold that position due to their disobedience. Many cosmic theories and names seem to trace back to these "wandering stars," whether through word translations, as demonstrated with the word 'planet,' or through direct references, such as the name of our solar system, which is heliocentric.
+             </p>
+           </CardContent>
+         </Card>
+
+         {/* Updated Conclusion */}
+         <Card className="divine-card bg-gradient-sacred">
+           <CardHeader>
+             <CardTitle className="text-2xl font-serif text-white">Conclusion</CardTitle>
+           </CardHeader>
+           <CardContent className="prose prose-lg max-w-none text-white space-y-4">
+             <p>
+               While modern science has made remarkable discoveries about the universe, the concept of wandering stars—those celestial beings who abandoned their divine responsibilities—serves as a cautionary tale. These rebellious forces continue to influence humanity's pursuit of knowledge, often driving us toward endless curiosity that is never truly satisfied.
+             </p>
+             <p>
+               With each new discovery or accomplishment, humanity's hunger for more grows, leading to an ever-expanding quest that consumes vast resources. Billions are spent on advanced technologies and equipment aimed at detecting life or proving scientific theories, while much of the world still struggles with basic survival, facing starvation and suffering.
+             </p>
+             <p>
+               The influence of these wandering stars is not merely intellectual; it leads to a gradual decline in moral values. Mankind, driven by curiosity, is enslaved by its own desires, lusts, and the idols it creates—whether in the form of leaders, technology, or false ideologies.
+             </p>
+             <p className="font-bold">
+               Yet, this relentless pursuit only deepens the chains that bind humanity, as the gap between technological advancement and moral integrity widens. The wandering stars, in their rebellion, continue to exert their influence, leading humanity astray in the name of knowledge and progress, while true wisdom and moral clarity are left behind.
+             </p>
+           </CardContent>
+         </Card>
+
+         {/* Study Actions */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" className="sacred-button">
             <BookOpen className="w-5 h-5 mr-2" />
