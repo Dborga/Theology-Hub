@@ -17,20 +17,6 @@ export const Features = () => {
       color: "primary"
     },
     {
-      icon: PenTool,
-      title: "Study Notes",
-      description: "Capture insights and build your personal theology library.",
-      image: notesIcon,
-      color: "sacred"
-    },
-    {
-      icon: Library,
-      title: "Theology Library",
-      description: "Access commentaries, historical texts, and modern interpretations.",
-      image: null,
-      color: "primary"
-    },
-    {
       icon: Calendar,
       title: "Study Plans",
       description: "Structured learning paths for systematic theological study.",
@@ -43,13 +29,6 @@ export const Features = () => {
       description: "Document your spiritual journey and prayer reflections.",
       image: prayerIcon,
       color: "primary"
-    },
-    {
-      icon: Search,
-      title: "Advanced Search",
-      description: "Find passages, topics, and connections across all resources.",
-      image: null,
-      color: "sacred"
     }
   ];
 
@@ -106,6 +85,8 @@ export const Features = () => {
                   onClick={() => {
                     if (feature.title === 'Scripture Explorer') {
                       navigate('/scripture-explorer');
+                    } else if (feature.title === 'Prayer Journal') {
+                      navigate('/prayer-journal');
                     }
                     // Add other feature navigations here
                   }}
