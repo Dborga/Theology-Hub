@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { CommentSection } from "@/components/CommentSection";
+import { ContentGate } from "@/components/ContentGate";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Eye, Building2, Users, Heart } from "lucide-react";
@@ -658,7 +659,6 @@ const SymbolismSocietyPage = () => {
         </div>
       </section>
 
-      {/* Comments Section */}
       <div className="max-w-6xl mx-auto px-6 py-12">
         <CommentSection 
           pageSlug="symbolism-society" 
