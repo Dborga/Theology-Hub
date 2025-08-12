@@ -225,9 +225,9 @@ export default function WorldReligionsStudyPage() {
                 <MessageSquare className="w-4 h-4" />
                 Islam Analysis
               </TabsTrigger>
-              <TabsTrigger value="islam-critique" className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" />
-                Critical Review
+              <TabsTrigger value="spirituality" className="flex items-center gap-2">
+                <Eye className="w-4 h-4" />
+                Spirituality
               </TabsTrigger>
             </TabsList>
 
