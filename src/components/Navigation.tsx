@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { BookOpen, Menu, User, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { User as SupabaseUser } from "@supabase/supabase-js";
 import { useToast } from "@/hooks/use-toast";
@@ -8,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState<SupabaseUser | null>(null);
+  const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -47,9 +49,9 @@ export const Navigation = () => {
 
   const navItems = [
     { name: "Study", href: "#study" },
-    { name: "Library", href: "#library" },
-    { name: "Notes", href: "#notes" },
-    { name: "Prayer", href: "#prayer" },
+    { name: "Scripture", href: "/scripture-explorer" },
+    { name: "Prayer", href: "/prayer-journal" },
+    { name: "Why Christianity?", href: "/why-christianity" },
     { name: "About", href: "#about" }
   ];
 
@@ -70,13 +72,23 @@ export const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors font-medium"
-              >
-                {item.name}
-              </a>
+              item.href.startsWith('#') ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors font-medium"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-muted-foreground hover:text-primary transition-colors font-medium"
+                >
+                  {item.name}
+                </Link>
+              )
             ))}
           </div>
 
@@ -104,10 +116,10 @@ export const Navigation = () => {
               // Non-authenticated user actions
               <>
                 <Button variant="ghost" size="sm" className="hidden sm:flex" asChild>
-                  <a href="/auth">Sign In</a>
+                  <Link to="/auth">Sign In</Link>
                 </Button>
                 <Button size="sm" className="sacred-button" asChild>
-                  <a href="/auth">Sign Up</a>
+                  <Link to="/auth">Sign Up</Link>
                 </Button>
               </>
             )}
@@ -129,14 +141,25 @@ export const Navigation = () => {
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col space-y-3">
               {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-muted-foreground hover:text-primary transition-colors py-2"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </a>
+                item.href.startsWith('#') ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors py-2"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors py-2"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
               <hr className="border-border my-2" />
               {user ? (
@@ -154,10 +177,10 @@ export const Navigation = () => {
                 </Button>
               ) : (
                 <Button variant="ghost" size="sm" className="justify-start" asChild>
-                  <a href="/auth">
+                  <Link to="/auth">
                     <User className="w-4 h-4 mr-2" />
                     Sign In
-                  </a>
+                  </Link>
                 </Button>
               )}
             </div>

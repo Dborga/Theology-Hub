@@ -143,8 +143,9 @@ export const StudyCategories = () => {
                       navigate('/world-religions-study');
                     } else if (category.id === 'symbolism') {
                       navigate('/symbolism-society');
+                    } else if (category.id === 'why-christianity') {
+                      navigate('/why-christianity');
                     }
-                    // Add other category navigations here
                   }}
                 >
                   <BookOpen className="w-4 h-4 mr-2" />
