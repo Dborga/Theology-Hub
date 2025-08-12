@@ -1,10 +1,6 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const openAIApiKey = Deno.env.get('OPENAI_API_KEY');
-
-console.log('Environment check - OpenAI key exists:', !!openAIApiKey);
-
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -16,65 +12,59 @@ serve(async (req) => {
   }
 
   try {
-    console.log('Received request:', { category: req.method });
+    const openAIApiKey = Deno.env.get('OPENAI_API_KEY');
     
     if (!openAIApiKey) {
-      console.error('OpenAI API key not found in environment');
-      return new Response(JSON.stringify({ error: 'OpenAI API key not configured' }), {
+      console.error('OpenAI API key not found');
+      return new Response(JSON.stringify({ error: 'API key not configured' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
     const { category, excludeVerses = [] } = await req.json();
-    console.log('Request data:', { category, excludeVersesCount: excludeVerses.length });
+    console.log('Generating verses for category:', category);
 
-    const categoryPrompts = {
-      'adoration': 'verses that declare who God is, His attributes, majesty, and glory',
-      'thanksgiving': 'verses expressing gratitude for God\'s works, blessings, and goodness',
-      'confession': 'verses about confessing sin, seeking mercy, and repentance',
-      'petition': 'verses about asking God for personal needs and requests',
-      'intercession': 'verses about praying for others and interceding on their behalf',
-      'lament': 'verses expressing honest sorrow, grief, and pleading to God',
-      'imprecatory': 'verses appealing for God\'s justice against evil and wrongdoing',
-      'guidance': 'verses asking for God\'s direction, wisdom, and guidance in decisions',
-      'deliverance': 'verses seeking rescue, protection, and deliverance from danger or evil',
-      'healing': 'verses requesting physical, emotional, or spiritual healing and restoration',
-      'dedication': 'verses about dedicating one\'s life, service, or commitment to God',
-      'vow': 'verses about making solemn promises or vows before God',
-      'blessing': 'verses asking God\'s favor, blessing, and benediction over people',
-      'doxology': 'verses of pure praise giving glory to God',
-      'worship-song': 'verses meant for sung worship and musical praise',
-      'watching': 'verses about waiting quietly before God, listening, and being still',
-      'spiritual-warfare': 'verses about standing firm in prayer against spiritual opposition',
-      'fasting': 'verses combining fasting with prayer for intensified dependence on God',
-      'corporate': 'verses for shared, communal, or liturgical prayer',
-      'household': 'verses for family and household prayer'
+    const categoryDescriptions = {
+      'adoration': 'declaring who God is, His attributes and glory',
+      'thanksgiving': 'expressing gratitude for God\'s works and blessings',
+      'confession': 'confessing sin and seeking mercy',
+      'petition': 'asking God for personal needs',
+      'intercession': 'praying for others',
+      'lament': 'expressing sorrow and pleading to God',
+      'imprecatory': 'appealing for God\'s justice',
+      'guidance': 'seeking God\'s direction and wisdom',
+      'deliverance': 'seeking protection and rescue',
+      'healing': 'requesting restoration and healing',
+      'dedication': 'dedicating life and service to God',
+      'vow': 'making promises before God',
+      'blessing': 'asking God\'s favor over others',
+      'doxology': 'giving pure praise and glory to God',
+      'worship-song': 'sung worship and praise',
+      'watching': 'waiting quietly before God',
+      'spiritual-warfare': 'standing firm against spiritual opposition',
+      'fasting': 'combining fasting with prayer',
+      'corporate': 'shared communal prayer',
+      'household': 'family and home prayer'
     };
 
-    const excludeList = excludeVerses.length > 0 ? 
-      `\n\nDo not include these verses that have already been shown: ${excludeVerses.join(', ')}` : '';
+    const prompt = `Generate 3 Bible verses about ${categoryDescriptions[category] || category} prayer.
 
-    const prompt = `Find 3 specific Bible verses related to ${categoryPrompts[category] || category} prayer. ${excludeList}
-
-Return the response in this exact JSON format:
+Return ONLY valid JSON in this exact format:
 {
   "verses": [
     {
       "reference": "Book Chapter:Verse",
-      "text": "The complete verse text",
-      "explanation": "Brief explanation of how this verse relates to ${category} prayer"
+      "text": "Complete verse text",
+      "explanation": "How this relates to ${category} prayer"
     }
   ]
 }
 
-Requirements:
-- Use actual Bible verses with exact references
-- Include the complete verse text
-- Provide diverse verses from different books when possible
-- Each verse should clearly relate to ${category} prayer
-- Do not repeat any verses from the exclude list`;
+Use real Bible verses with accurate references and text.`;
 
+    console.log('Making OpenAI API call...');
+    
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -84,58 +74,75 @@ Requirements:
       body: JSON.stringify({
         model: 'gpt-4o-mini',
         messages: [
-          { role: 'system', content: 'You are a Bible scholar expert in prayer and Scripture. Always return valid JSON responses.' },
-          { role: 'user', content: prompt }
+          { 
+            role: 'system', 
+            content: 'You are a biblical scholar. Always respond with valid JSON only.' 
+          },
+          { 
+            role: 'user', 
+            content: prompt 
+          }
         ],
-        temperature: 0.7,
+        temperature: 0.3,
+        max_tokens: 1000
       }),
     });
 
     if (!response.ok) {
-      console.error('OpenAI API error:', response.status, response.statusText);
-      throw new Error(`OpenAI API error: ${response.status}`);
+      const errorText = await response.text();
+      console.error('OpenAI API error:', response.status, errorText);
+      throw new Error(`OpenAI API failed: ${response.status}`);
     }
 
     const data = await response.json();
-    console.log('OpenAI response:', JSON.stringify(data, null, 2));
+    console.log('OpenAI response received');
 
-    if (!data.choices || !data.choices[0] || !data.choices[0].message) {
-      console.error('Unexpected OpenAI response structure:', data);
-      throw new Error('Invalid response from OpenAI API');
+    if (!data.choices?.[0]?.message?.content) {
+      console.error('Invalid OpenAI response structure');
+      throw new Error('Invalid API response');
     }
 
-    let generatedContent = data.choices[0].message.content;
-
-    // Clean up the response to ensure it's valid JSON
-    generatedContent = generatedContent.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-
+    let content = data.choices[0].message.content.trim();
+    
+    // Clean JSON markers
+    content = content.replace(/^```json\s*/, '').replace(/\s*```$/, '');
+    
+    let verses;
     try {
-      const parsedContent = JSON.parse(generatedContent);
-      return new Response(JSON.stringify(parsedContent), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      const parsed = JSON.parse(content);
+      verses = parsed.verses || [];
     } catch (parseError) {
-      console.error('JSON parse error:', parseError, 'Content:', generatedContent);
-      
-      // Fallback response
-      return new Response(JSON.stringify({
-        verses: [
-          {
-            reference: "Psalm 145:3",
-            text: "Great is the Lord and most worthy of praise; his greatness no one can fathom.",
-            explanation: "This verse expresses the foundational attitude of recognizing God's infinite greatness."
-          }
-        ]
-      }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      console.error('JSON parse failed:', parseError);
+      // Fallback verses
+      verses = [
+        {
+          reference: "Psalm 145:3",
+          text: "Great is the Lord and most worthy of praise; his greatness no one can fathom.",
+          explanation: `This verse relates to ${category} prayer by expressing reverence and worship.`
+        },
+        {
+          reference: "Philippians 4:6",
+          text: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+          explanation: `This verse guides us in ${category} prayer by teaching us the proper attitude and approach.`
+        }
+      ];
     }
 
-  } catch (error) {
-    console.error('Error in generate-prayer-verses function:', error);
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
+    return new Response(JSON.stringify({ verses }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
+
+  } catch (error) {
+    console.error('Function error:', error.message);
+    return new Response(
+      JSON.stringify({ 
+        error: 'Failed to generate verses',
+        details: error.message 
+      }), 
+      {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      }
+    );
   }
 });
