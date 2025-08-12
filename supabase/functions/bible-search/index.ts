@@ -21,6 +21,8 @@ serve(async (req) => {
 
     const API_BIBLE_KEY = Deno.env.get('API_BIBLE_KEY');
     const BIBLE_BRAIN_KEY = Deno.env.get('BIBLE_BRAIN_KEY');
+    const GOOGLE_SEARCH_API_KEY = Deno.env.get('GOOGLE_SEARCH_API_KEY');
+    const GOOGLE_SEARCH_ENGINE_ID = Deno.env.get('GOOGLE_SEARCH_ENGINE_ID');
 
     let results = [];
 
@@ -35,11 +37,17 @@ serve(async (req) => {
           results = await searchBibleBrain(query, BIBLE_BRAIN_KEY);
         }
         break;
+      case 'google':
+        if (GOOGLE_SEARCH_API_KEY && GOOGLE_SEARCH_ENGINE_ID) {
+          results = await searchGoogle(query, GOOGLE_SEARCH_API_KEY, GOOGLE_SEARCH_ENGINE_ID);
+        }
+        break;
       default:
         // Search multiple sources
-        const [apiBibleResults, bibleBrainResults] = await Promise.allSettled([
+        const [apiBibleResults, bibleBrainResults, googleResults] = await Promise.allSettled([
           API_BIBLE_KEY ? searchAPIBible(query, API_BIBLE_KEY) : Promise.resolve([]),
-          BIBLE_BRAIN_KEY ? searchBibleBrain(query, BIBLE_BRAIN_KEY) : Promise.resolve([])
+          BIBLE_BRAIN_KEY ? searchBibleBrain(query, BIBLE_BRAIN_KEY) : Promise.resolve([]),
+          GOOGLE_SEARCH_API_KEY && GOOGLE_SEARCH_ENGINE_ID ? searchGoogle(query, GOOGLE_SEARCH_API_KEY, GOOGLE_SEARCH_ENGINE_ID) : Promise.resolve([])
         ]);
 
         if (apiBibleResults.status === 'fulfilled') {
@@ -47,6 +55,9 @@ serve(async (req) => {
         }
         if (bibleBrainResults.status === 'fulfilled') {
           results.push(...bibleBrainResults.value);
+        }
+        if (googleResults.status === 'fulfilled') {
+          results.push(...googleResults.value);
         }
     }
 
@@ -145,6 +156,44 @@ async function searchBibleBrain(query: string, apiKey: string) {
     })) || [];
   } catch (error) {
     console.error('Bible Brain search error:', error);
+    return [];
+  }
+}
+
+async function searchGoogle(query: string, apiKey: string, searchEngineId: string) {
+  try {
+    console.log('Searching Google for:', query);
+    
+    // Add theological context to the search query
+    const enhancedQuery = `${query} theology biblical scripture Christianity`;
+    
+    const response = await fetch(
+      `https://www.googleapis.com/customsearch/v1?key=${apiKey}&cx=${searchEngineId}&q=${encodeURIComponent(enhancedQuery)}&num=5`,
+      {
+        headers: {
+          'Accept': 'application/json',
+        },
+      }
+    );
+
+    if (!response.ok) {
+      console.error('Google Search API error:', response.status, response.statusText);
+      return [];
+    }
+
+    const data = await response.json();
+    console.log('Google Search results count:', data.items?.length || 0);
+    
+    return data.items?.map((item: any) => ({
+      reference: item.title,
+      text: item.snippet || 'No preview available',
+      translation: 'External Source',
+      source: 'Google Search',
+      url: item.link,
+      displayUrl: item.displayLink || new URL(item.link).hostname
+    })) || [];
+  } catch (error) {
+    console.error('Google Search error:', error);
     return [];
   }
 }

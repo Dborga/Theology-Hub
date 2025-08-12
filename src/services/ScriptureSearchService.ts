@@ -278,15 +278,31 @@ export class ScriptureSearchService {
         return [];
       }
 
-      return data.results?.map((result: any, index: number) => ({
-        id: `supabase-${index}-${Date.now()}`,
-        title: result.reference,
-        type: 'verse' as const,
-        content: result.text,
-        reference: result.reference,
-        sources: [result.translation, result.source],
-        url: this.getBibleStudyUrl(result.reference)
-      })) || [];
+      return data.results?.map((result: any, index: number) => {
+        // Handle Google search results differently
+        if (result.source === 'Google Search') {
+          return {
+            id: `google-${index}-${Date.now()}`,
+            title: result.reference,
+            type: 'webpage' as const,
+            content: result.text,
+            reference: result.displayUrl || 'External Source',
+            sources: [result.translation, result.source],
+            url: result.url
+          };
+        }
+        
+        // Handle regular Bible API results
+        return {
+          id: `supabase-${index}-${Date.now()}`,
+          title: result.reference,
+          type: 'verse' as const,
+          content: result.text,
+          reference: result.reference,
+          sources: [result.translation, result.source],
+          url: result.url || this.getBibleStudyUrl(result.reference)
+        };
+      }) || [];
     } catch (error) {
       console.error('Supabase API search error:', error);
       return [];
