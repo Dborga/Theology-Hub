@@ -58,17 +58,18 @@ const SymbolismSocietyPage = () => {
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto space-y-12">
           
-          {/* Introduction */}
-          <Card className="divine-card">
-            <CardHeader>
-              <CardTitle className="text-2xl font-serif text-center">Introduction</CardTitle>
-            </CardHeader>
-            <CardContent className="prose prose-lg max-w-none text-foreground">
-              <p>
-                If you have reviewed my other pages on this website, this section serves as a recap to reiterate my previous points. I assert that idolatry impacts both religious and non-religious groups alike. In fact, the only groups seemingly immune to idolatry are those religions that accept it, such as Hinduism and Buddhism. The roots of idolatry are deeply embedded in human nature; even individuals who are explicitly instructed not to create idols often end up creating one. In the modern era, while individuals may no longer produce physical objects for worship, idolatry has transformed. Today, idols are frequently provided by third parties, including Hollywood, sports, politics, and even within various religious contexts.
-              </p>
-            </CardContent>
-          </Card>
+          <ContentGate previewLength={400}>
+            {/* Introduction */}
+            <Card className="divine-card">
+              <CardHeader>
+                <CardTitle className="text-2xl font-serif text-center">Introduction</CardTitle>
+              </CardHeader>
+              <CardContent className="prose prose-lg max-w-none text-foreground">
+                <p>
+                  If you have reviewed my other pages on this website, this section serves as a recap to reiterate my previous points. I assert that idolatry impacts both religious and non-religious groups alike. In fact, the only groups seemingly immune to idolatry are those religions that accept it, such as Hinduism and Buddhism. The roots of idolatry are deeply embedded in human nature; even individuals who are explicitly instructed not to create idols often end up creating one. In the modern era, while individuals may no longer produce physical objects for worship, idolatry has transformed. Today, idols are frequently provided by third parties, including Hollywood, sports, politics, and even within various religious contexts.
+                </p>
+              </CardContent>
+            </Card>
 
           {/* Idolatry: A Struggle for All */}
           <Card className="divine-card">

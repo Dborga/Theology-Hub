@@ -4,10 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, BookOpen, Users, MapPin, Tag, GitBranch, Languages, Clock, Globe, Home } from "lucide-react";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { SearchResults, SearchResult } from "@/components/SearchResults";
 import { ScriptureSearchService } from "@/services/ScriptureSearchService";
+import { ContentGate } from "@/components/ContentGate";
 
 const ScriptureExplorerPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -224,27 +225,28 @@ const ScriptureExplorerPage = () => {
         </section>
       )}
 
-      {/* Features Grid */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold font-serif text-center mb-12">Explorer Features</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, index) => (
-              <Card key={index} className="border-primary/20 hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                    {feature.icon}
-                    <CardTitle className="text-lg">{feature.title}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base">{feature.description}</CardDescription>
-                </CardContent>
-              </Card>
-            ))}
+      <ContentGate previewLength={400}>
+        {/* Features Grid */}
+        <section className="py-20">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-bold font-serif text-center mb-12">Explorer Features</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {features.map((feature, index) => (
+                <Card key={index} className="border-primary/20 hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex items-center gap-3 mb-2">
+                      {feature.icon}
+                      <CardTitle className="text-lg">{feature.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-base">{feature.description}</CardDescription>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Starter Queries */}
       <section className="py-20 bg-gradient-to-br from-sacred/5 to-background">
@@ -322,14 +324,15 @@ const ScriptureExplorerPage = () => {
         </div>
       </section>
 
-      {/* Footer Note */}
-      <section className="py-8 bg-muted/30">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            Text and cross-references show sources; disagreements are flagged with alternative readings so you can weigh the evidence.
-          </p>
-        </div>
-      </section>
+        {/* Footer Note */}
+        <section className="py-8 bg-muted/30">
+          <div className="container mx-auto px-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              Text and cross-references show sources; disagreements are flagged with alternative readings so you can weigh the evidence.
+            </p>
+          </div>
+        </section>
+      </ContentGate>
     </div>
   );
 };

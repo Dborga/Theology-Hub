@@ -104,19 +104,21 @@ export const ScienceTheologyPage = () => {
         </Card>
 
         {/* Introduction */}
-        <Card className="divine-card">
-          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4 pt-6">
-            <p>
-              Throughout history, science has sought to illuminate the mysteries of the natural world, uncovering truths through observation, experimentation, and logical reasoning. However, the origins of science are intricately woven with spiritual and philosophical pursuits, a blend largely forgotten or dismissed in modern discourse.
-            </p>
-            <p>
-              From the early insights of the Sumerians and Egyptians to the mathematical mysticism of Pythagoras and the profound theories of Kepler, Newton, and Einstein, science has often straddled a line between empirical discovery and spiritual exploration. Secret societies like Freemasonry have also played a significant role in the scientific advancement of the West, emphasizing hidden knowledge and sacred geometry.
-            </p>
-            <p className="font-medium text-primary">
-              By revisiting this historical perspective, we aim to uncover how science, both past and present, may still be guided by forces beyond human understanding.
-            </p>
-          </CardContent>
-        </Card>
+        <ContentGate previewLength={300}>
+          <Card className="divine-card">
+            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4 pt-6">
+              <p>
+                Throughout history, science has sought to illuminate the mysteries of the natural world, uncovering truths through observation, experimentation, and logical reasoning. However, the origins of science are intricately woven with spiritual and philosophical pursuits, a blend largely forgotten or dismissed in modern discourse.
+              </p>
+              <p>
+                From the early insights of the Sumerians and Egyptians to the mathematical mysticism of Pythagoras and the profound theories of Kepler, Newton, and Einstein, science has often straddled a line between empirical discovery and spiritual exploration. Secret societies like Freemasonry have also played a significant role in the scientific advancement of the West, emphasizing hidden knowledge and sacred geometry.
+              </p>
+              <p className="font-medium text-primary">
+                By revisiting this historical perspective, we aim to uncover how science, both past and present, may still be guided by forces beyond human understanding.
+              </p>
+            </CardContent>
+          </Card>
+        </ContentGate>
 
         {/* Core Philosophy */}
         <ContentGate>
