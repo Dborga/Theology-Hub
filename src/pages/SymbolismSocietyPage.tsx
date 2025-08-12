@@ -59,7 +59,7 @@ const SymbolismSocietyPage = () => {
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto space-y-12">
           
-          <ContentGate previewLength={400}>
+          
             {/* Introduction */}
             <Card className="divine-card">
               <CardHeader>
@@ -654,11 +654,10 @@ const SymbolismSocietyPage = () => {
                 The need for leaders and symbols is woven into human nature; we yearn for things to worship and ideals to uphold. But I believe we must be discerning about where we place that trust. As I examine the symbols and alliances shaping our world, I can't help but question if we're not being led toward something other than what we're promised—a unity not of truth and liberty but of ancient, hidden influences that quietly guide the course of nations.
               </p>
             </CardContent>
-          </Card>
-          </ContentGate>
+           </Card>
 
-        </div>
-      </section>
+         </div>
+       </section>
 
       <div className="max-w-6xl mx-auto px-6 py-12">
         <CommentSection 

@@ -14,11 +14,9 @@ const Index = () => {
       <Navigation />
       <Hero />
       <OpeningStatement />
-      <ContentGate previewLength={400}>
-        <StudyCategories />
-        <WorldReligions />
-        <Features />
-      </ContentGate>
+      <StudyCategories />
+      <WorldReligions />
+      <Features />
       <div className="max-w-6xl mx-auto px-6 py-12">
         <CommentSection 
           pageSlug="home" 

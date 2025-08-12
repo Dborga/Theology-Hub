@@ -225,7 +225,7 @@ const ScriptureExplorerPage = () => {
         </section>
       )}
 
-      <ContentGate previewLength={400}>
+      
         {/* Features Grid */}
         <section className="py-20">
           <div className="container mx-auto px-4">
@@ -332,7 +332,7 @@ const ScriptureExplorerPage = () => {
             </p>
           </div>
         </section>
-      </ContentGate>
+      
     </div>
   );
 };

@@ -104,51 +104,46 @@ export const ScienceTheologyPage = () => {
         </Card>
 
         {/* Introduction */}
-        <ContentGate previewLength={300}>
-          <Card className="divine-card">
-            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4 pt-6">
-              <p>
-                Throughout history, science has sought to illuminate the mysteries of the natural world, uncovering truths through observation, experimentation, and logical reasoning. However, the origins of science are intricately woven with spiritual and philosophical pursuits, a blend largely forgotten or dismissed in modern discourse.
-              </p>
-              <p>
-                From the early insights of the Sumerians and Egyptians to the mathematical mysticism of Pythagoras and the profound theories of Kepler, Newton, and Einstein, science has often straddled a line between empirical discovery and spiritual exploration. Secret societies like Freemasonry have also played a significant role in the scientific advancement of the West, emphasizing hidden knowledge and sacred geometry.
-              </p>
-              <p className="font-medium text-primary">
-                By revisiting this historical perspective, we aim to uncover how science, both past and present, may still be guided by forces beyond human understanding.
-              </p>
-            </CardContent>
-          </Card>
-        </ContentGate>
+        <Card className="divine-card">
+          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4 pt-6">
+            <p>
+              Throughout history, science has sought to illuminate the mysteries of the natural world, uncovering truths through observation, experimentation, and logical reasoning. However, the origins of science are intricately woven with spiritual and philosophical pursuits, a blend largely forgotten or dismissed in modern discourse.
+            </p>
+            <p>
+              From the early insights of the Sumerians and Egyptians to the mathematical mysticism of Pythagoras and the profound theories of Kepler, Newton, and Einstein, science has often straddled a line between empirical discovery and spiritual exploration. Secret societies like Freemasonry have also played a significant role in the scientific advancement of the West, emphasizing hidden knowledge and sacred geometry.
+            </p>
+            <p className="font-medium text-primary">
+              By revisiting this historical perspective, we aim to uncover how science, both past and present, may still be guided by forces beyond human understanding.
+            </p>
+          </CardContent>
+        </Card>
 
         {/* Core Philosophy */}
-        <ContentGate>
-          <Card className="divine-card">
-            <CardHeader>
-              <CardTitle className="text-2xl font-serif">The Unity of Truth</CardTitle>
-            </CardHeader>
-            <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
-              <p>
-                While it is commonly accepted that science and theology are inherently oppositional 
-                and contradictory, we firmly believe they have always been intertwined and will 
-                continue to be so, unless altered by those in control of the narrative.
-              </p>
-              <p>
-                Oftentimes, institutions or individuals may choose to elevate one field while 
-                undermining the other, driven by motives such as political, religious, or personal 
-                biases. Such actions are typically motivated by power, money, greed, or an 
-                unrestrained curiosity.
-              </p>
-              <p className="font-medium text-primary">
-                The Holy Scriptures serve as a user manual for this world, authored by the Creator. 
-                When viewed through this lens, many elements of our scientific understanding take 
-                on new significance.
-              </p>
-            </CardContent>
-          </Card>
-        </ContentGate>
+        <Card className="divine-card">
+          <CardHeader>
+            <CardTitle className="text-2xl font-serif">The Unity of Truth</CardTitle>
+          </CardHeader>
+          <CardContent className="prose prose-lg max-w-none text-foreground space-y-4">
+            <p>
+              While it is commonly accepted that science and theology are inherently oppositional 
+              and contradictory, we firmly believe they have always been intertwined and will 
+              continue to be so, unless altered by those in control of the narrative.
+            </p>
+            <p>
+              Oftentimes, institutions or individuals may choose to elevate one field while 
+              undermining the other, driven by motives such as political, religious, or personal 
+              biases. Such actions are typically motivated by power, money, greed, or an 
+              unrestrained curiosity.
+            </p>
+            <p className="font-medium text-primary">
+              The Holy Scriptures serve as a user manual for this world, authored by the Creator. 
+              When viewed through this lens, many elements of our scientific understanding take 
+              on new significance.
+            </p>
+          </CardContent>
+        </Card>
 
         {/* History of Science - Main Content */}
-        <ContentGate previewLength={500}>
           <div className="space-y-12">
             {/* History of Science Section */}
             <Card className="divine-card">
@@ -362,12 +357,10 @@ export const ScienceTheologyPage = () => {
                 </p>
               </CardContent>
             </Card>
-          </div>
-        </ContentGate>
+           </div>
 
         {/* Biblical Parallel Analysis */}
-        <ContentGate previewLength={300}>
-          <div className="space-y-8">
+        <div className="space-y-8">
             <div className="text-center">
               <h2 className="text-3xl font-serif font-bold text-foreground mb-4">
                 Parallel Revelations
@@ -694,8 +687,7 @@ export const ScienceTheologyPage = () => {
                 </p>
               </CardContent>
             </Card>
-          </div>
-        </ContentGate>
+         </div>
 
         {/* Final Conclusion */}
         <Card className="divine-card bg-gradient-sacred">
