@@ -123,6 +123,21 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
 
       const adminUserIds = new Set(adminData?.map(a => a.user_id) || []);
 
+      // Get like counts and user likes
+      const commentIds = commentsData?.map(c => c.id) || [];
+      const { data: likeCounts } = await supabase
+        .from('comment_like_counts')
+        .select('*')
+        .in('comment_id', commentIds);
+
+      const { data: userLikes } = user ? await supabase
+        .from('comment_likes')
+        .select('comment_id')
+        .eq('user_id', user.id)
+        .in('comment_id', commentIds) : { data: [] };
+
+      const userLikedIds = new Set(userLikes?.map(l => l.comment_id) || []);
+
       // Transform the data
       const transformedComments = commentsData
         ?.filter(comment => !comment.parent_id)
@@ -136,8 +151,8 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
               first_name: profile.first_name,
               last_name: profile.last_name
             } : undefined,
-            like_count: 0,
-            user_has_liked: false,
+            like_count: likeCounts?.find(l => l.comment_id === comment.id)?.like_count || 0,
+            user_has_liked: userLikedIds.has(comment.id),
             is_admin: isAdminUser,
             replies: commentsData
               ?.filter(reply => reply.parent_id === comment.id)
@@ -151,8 +166,8 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
                     first_name: replyProfile.first_name,
                     last_name: replyProfile.last_name
                   } : undefined,
-                  like_count: 0,
-                  user_has_liked: false,
+                  like_count: likeCounts?.find(l => l.comment_id === reply.id)?.like_count || 0,
+                  user_has_liked: userLikedIds.has(reply.id),
                   is_admin: isReplyAdminUser,
                 };
               })
@@ -183,8 +198,9 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
     }
   };
 
-  const handleSubmitComment = async () => {
-    if (!user || !newComment.trim()) {
+  const handleSubmitComment = async (isReply = false) => {
+    const text = isReply ? replyText : newComment;
+    if (!user || !text.trim()) {
       toast({
         title: "Error",
         description: "Please enter a comment.",
@@ -197,16 +213,21 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
       const { error } = await supabase
         .from('comments')
         .insert({
-          body: newComment.trim(),
+          body: text.trim(),
           user_id: user.id,
           page_slug: pageSlug,
-          parent_id: replyingTo
+          parent_id: isReply ? replyingTo : null
         });
 
       if (error) throw error;
 
-      setNewComment("");
-      setReplyingTo(null);
+      if (isReply) {
+        setReplyText("");
+        setReplyingTo(null);
+      } else {
+        setNewComment("");
+      }
+      
       await loadComments();
 
       toast({
@@ -218,6 +239,46 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
       toast({
         title: "Error",
         description: "Failed to post comment.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleLikeComment = async (commentId: number) => {
+    if (!user) return;
+
+    try {
+      // Check if user already liked this comment
+      const { data: existingLike } = await supabase
+        .from('comment_likes')
+        .select('*')
+        .eq('comment_id', commentId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (existingLike) {
+        // Unlike the comment
+        await supabase
+          .from('comment_likes')
+          .delete()
+          .eq('comment_id', commentId)
+          .eq('user_id', user.id);
+      } else {
+        // Like the comment
+        await supabase
+          .from('comment_likes')
+          .insert({
+            comment_id: commentId,
+            user_id: user.id
+          });
+      }
+
+      await loadComments();
+    } catch (error) {
+      console.error("Error handling like:", error);
+      toast({
+        title: "Error",
+        description: "Failed to update like.",
         variant: "destructive",
       });
     }
@@ -293,7 +354,7 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
                 <UserIcon className="w-4 h-4" />
                 <span>Signed in as {user.email}</span>
               </div>
-              <Button onClick={handleSubmitComment} className="flex items-center gap-2">
+              <Button onClick={() => handleSubmitComment(false)} className="flex items-center gap-2">
                 <Send className="w-4 h-4" />
                 Post Comment
               </Button>
@@ -359,6 +420,50 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
                 {comment.body}
               </p>
               
+              <div className="flex items-center gap-4 mb-4">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleLikeComment(comment.id)}
+                  className={`flex items-center gap-2 ${comment.user_has_liked ? 'text-red-500' : 'text-muted-foreground'}`}
+                >
+                  <Heart className={`w-4 h-4 ${comment.user_has_liked ? 'fill-current' : ''}`} />
+                  <span>{comment.like_count || 0}</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
+                  className="flex items-center gap-2 text-muted-foreground"
+                >
+                  <Reply className="w-4 h-4" />
+                  Reply
+                </Button>
+              </div>
+
+              {replyingTo === comment.id && (
+                <div className="mb-4 space-y-2">
+                  <Textarea
+                    placeholder="Write your reply..."
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    className="min-h-[80px] resize-none"
+                  />
+                  <div className="flex items-center gap-2">
+                    <Button size="sm" onClick={() => handleSubmitComment(true)} className="flex items-center gap-2">
+                      <Send className="w-3 h-3" />
+                      Post Reply
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={() => {
+                      setReplyingTo(null);
+                      setReplyText("");
+                    }}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+              
               {comment.replies && comment.replies.length > 0 && (
                 <div className="border-l-2 border-primary/20 pl-4 space-y-4">
                   {comment.replies.map((reply) => (
@@ -389,9 +494,20 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
                               <span>{formatDate(reply.created_at)}</span>
                             </div>
                           </div>
-                          <p className="text-xs text-foreground leading-relaxed">
+                          <p className="text-xs text-foreground leading-relaxed mb-2">
                             {reply.body}
                           </p>
+                          <div className="flex items-center gap-3">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleLikeComment(reply.id)}
+                              className={`flex items-center gap-1 text-xs h-6 px-2 ${reply.user_has_liked ? 'text-red-500' : 'text-muted-foreground'}`}
+                            >
+                              <Heart className={`w-3 h-3 ${reply.user_has_liked ? 'fill-current' : ''}`} />
+                              <span>{reply.like_count || 0}</span>
+                            </Button>
+                          </div>
                         </div>
                         {(isAdmin || reply.user_id === user.id) && (
                           <Button
