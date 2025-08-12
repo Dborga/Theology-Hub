@@ -247,7 +247,7 @@ export default function WorldReligionsStudyPage() {
                     this study with respect for different faith traditions while maintaining our commitment to biblical truth.
                   </p>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div className="p-6 bg-gradient-to-br from-orange-50 to-red-50 rounded-lg border border-orange-200">
                       <h4 className="font-semibold mb-3 text-orange-800 flex items-center gap-2">
                         <Book className="w-5 h-5" />
@@ -279,6 +279,51 @@ export default function WorldReligionsStudyPage() {
                         Examining Islamic theology, claims about previous scriptures, and critical analysis of apologetic arguments.
                       </p>
                       <Badge className="bg-blue-100 text-blue-800">Critical Analysis</Badge>
+                    </div>
+                    
+                    <div className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                      <h4 className="font-semibold mb-3 text-purple-800 flex items-center gap-2">
+                        <Eye className="w-5 h-5" />
+                        Spirituality
+                      </h4>
+                      <p className="text-sm text-purple-700 mb-4">
+                        Investigating modern spiritual practices, New Age movements, and their underlying spiritual influences.
+                      </p>
+                      <Badge className="bg-purple-100 text-purple-800">Modern Practices</Badge>
+                    </div>
+                  </div>
+                  
+                  {/* Key Focus Areas */}
+                  <div className="mt-8 p-6 bg-gradient-sacred rounded-lg border border-sacred/20">
+                    <h4 className="font-semibold mb-4 text-sacred flex items-center gap-2">
+                      <Shield className="w-5 h-5" />
+                      Our Biblical Perspective
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div className="flex items-start gap-2">
+                        <Target className="w-4 h-4 text-sacred mt-1 flex-shrink-0" />
+                        <span className="text-foreground">
+                          <strong>Truth-Seeking:</strong> Examining claims through the lens of Scripture and historical evidence
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Shield className="w-4 h-4 text-sacred mt-1 flex-shrink-0" />
+                        <span className="text-foreground">
+                          <strong>Spiritual Discernment:</strong> Identifying the forces behind various religious and spiritual practices
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Book className="w-4 h-4 text-sacred mt-1 flex-shrink-0" />
+                        <span className="text-foreground">
+                          <strong>Biblical Foundation:</strong> Comparing teachings with the unchanging Word of God
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <Eye className="w-4 h-4 text-sacred mt-1 flex-shrink-0" />
+                        <span className="text-foreground">
+                          <strong>Modern Context:</strong> Understanding how ancient practices manifest in contemporary spirituality
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
