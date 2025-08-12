@@ -381,6 +381,7 @@ const prayerCategories: PrayerCategory[] = [
 ];
 
 const PrayerJournalPage = () => {
+  console.log("PrayerJournalPage component loaded");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const selectedCategoryData = selectedCategory 
