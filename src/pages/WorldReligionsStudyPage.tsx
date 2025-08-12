@@ -1344,73 +1344,471 @@ export default function WorldReligionsStudyPage() {
                 </CardContent>
               </Card>
 
-              {/* Continue with remaining questions 6-10 following the same format... For brevity, I'll consolidate the remaining ones */}
-              
-              {/* Questions 6-10 Condensed */}
+              {/* Question 6: Muhammad Is Prophesied in the Bible */}
               <Card className="divine-card">
                 <CardHeader>
                   <CardTitle className="text-xl text-blue-800">
-                    🔹 6-10. Additional Critical Analysis Points
+                    🔹 6. Claim: Muhammad Is Prophesied in the Bible
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <Card className="bg-blue-50 border-blue-200">
-                      <CardHeader>
-                        <CardTitle className="text-blue-800 text-lg">6. Muhammad Prophesied in Bible</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-sm text-blue-700">
-                        <p>• Even if Muhammad is in Deuteronomy 18:18 — the rest of Deuteronomy condemns him as a false prophet for changing the law and taking people away from YHWH.</p>
-                        <p>• If the Bible is corrupted, you can't quote it to prove Muhammad. If it isn't corrupted, the Bible proves Muhammad false.</p>
-                        <p>• The Jews were expecting a political king from David's line — not a prophet from Arabia.</p>
-                      </CardContent>
-                    </Card>
+                  <Card className="bg-green-50 border-green-200">
+                    <CardHeader>
+                      <CardTitle className="text-green-800">🔸 I Agree (For the Sake of Argument)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-green-700">• So what if he is in Deuteronomy 18:18 — the rest of Deuteronomy condemns him as a false prophet for changing the law and taking people away from YHWH.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Deuteronomy 18:18–19 says: "I will raise up for them a prophet like you [Moses]… and I will put my words in his mouth."</p>
+                          <p>↳ Muslims argue "like Moses" = lawgiver, war leader, married, not divine — supposedly matching Muhammad.</p>
+                          <p>↳ However, Deuteronomy 13:1–5 explicitly says even if a prophet performs signs, if he leads you away from YHWH or His commands, he is false.</p>
+                          <p>↳ Muhammad rejected YHWH's name, redirected worship to a different direction (Qibla → Mecca), and introduced new rituals unknown to Israel.</p>
+                          <p>↳ Deuteronomy 18:20 warns: "But the prophet who presumes to speak a word in my name that I have not commanded… shall die."</p>
+                          <p>↳ Thus, even if Muhammad fulfilled verse 18, he violates the test in verse 20.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• Song of Songs says 'Machmad' — it's a love poem, not a prophecy. Even if that is Muhammad's name, the rest of the book doesn't apply.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Song of Songs 5:16 (Hebrew): "מַחֲמַדִּים" (machmadim) — means "desirable" or "lovely," not a proper name.</p>
+                          <p>↳ This is a plural intensive form — not "Muhammad" but a poetic adjective.</p>
+                          <p>↳ The context describes a romantic exchange between lovers — it is allegorical, not prophetic.</p>
+                          <p>↳ If this is a prophecy, why would Muhammad's name be hidden in erotic Hebrew poetry?</p>
+                          <p>↳ Even Muslims don't take the rest of Song of Songs as inspired.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• John 14 mentions a Helper who will be with believers forever — Muhammad is dead. So it cannot be him.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ John 14:16 — "I will ask the Father, and He will give you another Helper (Paraclete), to be with you forever."</p>
+                          <p>↳ Muslims claim this refers to Muhammad, suggesting the Greek word was "Periklutos" (praised one) — aligning with "Ahmad" in Quran 61:6.</p>
+                          <p>↳ But the actual word is "Paraklētos" (παράκλητος), meaning advocate, comforter, used consistently in the Gospel of John.</p>
+                          <p>↳ John 14:26 — identifies this Helper as "the Holy Spirit."</p>
+                          <p>↳ Acts 2 confirms this was fulfilled at Pentecost — not 600 years later in Arabia.</p>
+                          <p>↳ Additionally, John 14:17 says "He will be in you" — not physically, but spiritually. Muhammad cannot dwell in believers forever — the Holy Spirit can.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="bg-red-50 border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-red-800">🔸 I Disagree (With the Claim That Muhammad Is Found in the Bible)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-red-700">• The Jews were expecting a political king from David's line — not a prophet from Arabia.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ John 1:20–21 — The people asked John the Baptist if he was "the Christ," "Elijah," or "the Prophet."</p>
+                          <p>↳ "The Prophet" refers to a messianic figure expected to come alongside or as part of the return of God's kingdom — not a foreign prophet.</p>
+                          <p>↳ The Messiah was expected to be:</p>
+                          <p>&nbsp;&nbsp;• From David's line (2 Samuel 7:12–16)</p>
+                          <p>&nbsp;&nbsp;• Born in Bethlehem (Micah 5:2)</p>
+                          <p>&nbsp;&nbsp;• Ruling from Zion (Psalm 2, Isaiah 2:3)</p>
+                          <p>↳ Muhammad fulfills none of these:</p>
+                          <p>&nbsp;&nbsp;• Not from Isaac's line (specifically Jacob and Judah)</p>
+                          <p>&nbsp;&nbsp;• Not born in Bethlehem</p>
+                          <p>&nbsp;&nbsp;• Never reigned from Jerusalem</p>
+                          <p>↳ Thus, he doesn't match Jewish or Christian expectations.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• If the Bible is corrupted, you can't quote it to prove Muhammad. If it isn't corrupted, the Bible proves Muhammad false.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Muslims frequently cite Deuteronomy 18, Song of Songs, and John 14 to argue for Muhammad's prophecy.</p>
+                          <p>↳ But they also claim the Bible is corrupted (Quran 2:75, 3:78, 4:46).</p>
+                          <p>↳ This is inconsistent logic:</p>
+                          <p>&nbsp;&nbsp;• If the Bible is unreliable, these verses mean nothing.</p>
+                          <p>&nbsp;&nbsp;• If the Bible is reliable, then the rest — including Jesus' crucifixion, divinity, resurrection, and God's covenant with Israel — stands.</p>
+                          <p>↳ You cannot cherry-pick prophecies while ignoring the entire theological structure that contradicts Islam.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CardContent>
+              </Card>
 
-                    <Card className="bg-purple-50 border-purple-200">
-                      <CardHeader>
-                        <CardTitle className="text-purple-800 text-lg">7. Quran Honors Jesus More</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-sm text-purple-700">
-                        <p>• Suffering in obedience is the highest glory in God's kingdom. Jesus was glorified through the cross.</p>
-                        <p>• Honor isn't avoiding suffering — it's fulfilling God's mission.</p>
-                        <p>• The Quran removes Jesus's greatest work — his atoning death — and reduces him to a failed prophet who will come back just to correct others.</p>
-                      </CardContent>
-                    </Card>
+              {/* Question 7: The Quran Honors Jesus More Than Christianity Does */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="text-xl text-blue-800">
+                    🔹 7. Claim: The Quran Honors Jesus More Than Christianity Does
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  <Card className="bg-red-50 border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-red-800">🔸 I Disagree</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-red-700">• Suffering in obedience is the highest glory in God's kingdom. Jesus was glorified through the cross.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Isaiah 53:3–5 — "He was despised and rejected by men… pierced for our transgressions… by his wounds we are healed."</p>
+                          <p>↳ Philippians 2:8–11 — "He humbled himself by becoming obedient to death — even death on a cross! Therefore God exalted him to the highest place…"</p>
+                          <p>↳ Hebrews 12:2 — "For the joy set before him, he endured the cross, scorning its shame…"</p>
+                          <p>↳ Jesus' suffering wasn't humiliation — it was God's path to glory, prophesied and fulfilled with purpose.</p>
+                          <p>↳ In Christianity, the cross is not disgrace — it is the crown.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Jonah was more rebellious than Nineveh, but Nineveh didn't replace Israel. Just because Jesus suffered doesn't lower his status.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Jonah 4:1–3 — Jonah was angry at God's mercy to Nineveh and tried to run from God.</p>
+                          <p>↳ Nineveh repented more sincerely — but God never declared Nineveh as His chosen nation.</p>
+                          <p>↳ This analogy illustrates that obedience is more important than appearances, but God doesn't replace His covenant people based on momentary behavior.</p>
+                          <p>↳ Likewise, Jesus's suffering doesn't demote him — it confirms his role as the faithful servant, unlike rebellious Israel.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Honor isn't avoiding suffering — it's fulfilling God's mission.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ John 10:18 — "No one takes it [my life] from me, but I lay it down of my own accord."</p>
+                          <p>↳ Matthew 26:53 — Jesus says he could call 12 legions of angels but chose not to.</p>
+                          <p>↳ Revelation 5:12 — "Worthy is the Lamb who was slain, to receive power and wealth and wisdom and strength and honor…"</p>
+                          <p>↳ Jesus receives eternal honor because of his sacrifice, not in spite of it.</p>
+                          <p>↳ The Islamic view that Jesus was saved from death may sound honorable — but it strips him of the very mission he came to fulfill.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• The Quran removes Jesus's greatest work — his atoning death — and reduces him to a failed prophet who will come back just to correct others.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Quran 4:157–158 — denies crucifixion: "They did not kill him, nor crucify him… but it was made to appear so."</p>
+                          <p>↳ Quran 43:61 — says Jesus is a "sign for the Hour" but offers no role in salvation.</p>
+                          <p>↳ In Islam, Jesus doesn't:</p>
+                          <p>&nbsp;&nbsp;• Die</p>
+                          <p>&nbsp;&nbsp;• Rise</p>
+                          <p>&nbsp;&nbsp;• Atoningly suffer</p>
+                          <p>&nbsp;&nbsp;• Provide salvation</p>
+                          <p>↳ That is not honor — that is stripping him of every Messianic role he fulfilled in the Bible.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CardContent>
+              </Card>
 
-                    <Card className="bg-indigo-50 border-indigo-200">
-                      <CardHeader>
-                        <CardTitle className="text-indigo-800 text-lg">8. Linguistic Miracle of Quran</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-sm text-indigo-700">
-                        <p>• Other texts (Crowley's Book of the Law, the Vedas) are also inimitable — but that doesn't make them divine.</p>
-                        <p>• The Quran's own challenge is vague and circular: "Produce a surah like it." Like it how?</p>
-                        <p>• The Quran borrows language, stories, and structure from earlier traditions — it isn't unique in origin.</p>
-                      </CardContent>
-                    </Card>
+              {/* Question 8: The Quran Is Linguistically Miraculous and Cannot Be Imitated */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="text-xl text-blue-800">
+                    🔹 8. Claim: The Quran Is Linguistically Miraculous and Cannot Be Imitated
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  <Card className="bg-green-50 border-green-200">
+                    <CardHeader>
+                      <CardTitle className="text-green-800">🔸 I Agree (For the Sake of Argument)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-green-700">• So what? Other texts (Crowley's Book of the Law, the Vedas) are also inimitable — but that doesn't make them divine.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Aleister Crowley's The Book of the Law (1904) was written in trance, claimed to be dictated by a spiritual being. It contains cryptic, poetic language and occult "scriptural" authority that some followers revere as divinely revealed — yet Christians and Muslims alike reject it.</p>
+                          <p>↳ The Rig Veda (c. 1500 BC) — preserved with extreme oral precision, contains highly sophisticated poetic meter (like the Gayatri Mantra), theological depth, and cosmological insights that predate the Quran.</p>
+                          <p>↳ Hindu priests argue that the Vedas were never created, and have been passed down word-perfectly.</p>
+                          <p>↳ If inimitability = divinity, these texts have an equal or better claim than the Quran.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• Literary beauty doesn't prove truth — otherwise Hinduism or occultism would be valid.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Shakespeare's works are considered inimitable — but no one worships him.</p>
+                          <p>↳ Homer's Iliad and Odyssey shaped entire civilizations — but no one calls him a prophet.</p>
+                          <p>↳ The Epic of Gilgamesh predates the Bible and the Quran and contains a flood narrative — but it is not divine.</p>
+                          <p>↳ Therefore, the standard of "no one can write like it" is aesthetic, not evidentiary.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="bg-red-50 border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-red-800">🔸 I Disagree (With the Claim That Linguistic Inimitability Proves the Quran Is Divine)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-red-700">• The Quran's own challenge is vague and circular: "Produce a surah like it." Like it how? In length, rhyme, content, theology?</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Quran 2:23 — "If you are in doubt… then produce a surah like it."</p>
+                          <p>↳ Quran 10:38 — "Do they say: 'He has forged it'?… bring a surah like it."</p>
+                          <p>↳ But "like it" is never defined:</p>
+                          <p>&nbsp;&nbsp;• Rhyme scheme? (Many Arabic poets match or exceed it — pre-Islamic Qasida poetry was highly developed.)</p>
+                          <p>&nbsp;&nbsp;• Eloquence? (Subjective — what's eloquent to Arabs may not be to Persians, Malays, or Americans.)</p>
+                          <p>&nbsp;&nbsp;• Content? (The Quran repeats itself, uses vague metaphors, and has grammatical inconsistencies.)</p>
+                          <p>↳ The Quran becomes its own measuring stick — which is circular reasoning.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• The Quran borrows language, stories, and structure from earlier traditions — it isn't unique in origin.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Many Quranic stories parallel Jewish midrash, Christian apocrypha, and even Zoroastrian texts:</p>
+                          <p>&nbsp;&nbsp;• Surah 5:30–31 — Cain and Abel story has roots in Targum of Jonathan, including the raven.</p>
+                          <p>&nbsp;&nbsp;• Surah 18 (The Cave) — parallels the Seven Sleepers of Ephesus from Christian tradition.</p>
+                          <p>&nbsp;&nbsp;• Surah 19 — Mary's miraculous tree resembles Gospel of Pseudo-Matthew.</p>
+                          <p>↳ If the Quran draws on previous material, it is not "unmatched" — it is an adapted compilation.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Early Muslims and secular Arab scholars did try to imitate it — and some were executed or suppressed.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ The heretic Musaylimah, a rival prophet, composed verses with Quran-like rhythm. Though crude, he was considered a threat.</p>
+                          <p>↳ Al-Nazzam (9th-century Mutazilite thinker) denied the Quran's inimitability and argued it could be challenged.</p>
+                          <p>↳ Ibn al-Rawandi (9th century) criticized the Quran's style and theology — and was condemned.</p>
+                          <p>↳ Censorship and persecution does not equal success in answering the challenge — it prevents attempts.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• If inimitability made a book divine, then the most sophisticated AI poetry could be "from God."</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ GPT and modern AI can generate Quran-style or Biblical poetry today — unique, rhythmic, and structured.</p>
+                          <p>↳ Future generations will likely find such outputs indistinguishable from sacred texts.</p>
+                          <p>↳ Would that make GPT a prophet? No — beauty is not the same as truth or divine origin.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CardContent>
+              </Card>
 
-                    <Card className="bg-emerald-50 border-emerald-200">
-                      <CardHeader>
-                        <CardTitle className="text-emerald-800 text-lg">9. Islam = Abraham's Religion</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-sm text-emerald-700">
-                        <p>• Even if "submission" describes Abraham, Islam didn't exist until Muhammad.</p>
-                        <p>• The Torah already included foreigners under God's covenant — no new religion was needed.</p>
-                        <p>• Islam's claim is a desire, not a historical fact — no pre-Muhammad Arabia shows any evidence of "Islam."</p>
-                      </CardContent>
-                    </Card>
+              {/* Question 9: Islam Is the Original Religion of Abraham */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="text-xl text-blue-800">
+                    🔹 9. Claim: Islam Is the Original Religion of Abraham
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  <Card className="bg-green-50 border-green-200">
+                    <CardHeader>
+                      <CardTitle className="text-green-800">🔸 I Agree (For the Sake of Argument)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-green-700">• Even if "submission" describes Abraham, Islam didn't exist until Muhammad.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Quran 3:67 — "Abraham was neither a Jew nor a Christian, but he was a hanif [monotheist], submitting to Allah."</p>
+                          <p>↳ The Quran rebrands "Islam" to mean generic "submission," but that's a retroactive reinterpretation.</p>
+                          <p>↳ The term "Islam" as a formal religious system — with five pillars, Arabic prayer, pilgrimage to Mecca, and Muhammad as a prophet — did not exist during Abraham's time.</p>
+                          <p>↳ Abraham never mentioned the Kaaba, Shahada, or Quranic laws — there is no textual or archaeological evidence of Islamic practices in his era.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• Submission alone doesn't prove the Quran or Allah.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ James 2:21–23 — Abraham was "called God's friend" because of his faith in action.</p>
+                          <p>↳ Genesis 22 — Abraham obeyed God by nearly sacrificing Isaac — but that obedience was based on personal covenant, not generic submission.</p>
+                          <p>↳ Even demons submit to God's authority (James 2:19), yet they are not "Muslims."</p>
+                          <p>↳ Therefore, "submission" is not a religious identity, it's an action.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• You can't retroactively name ancient worship practices with a new religious label.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ It's logically invalid to say: "Because Abraham submitted to God, and Islam means submission, Abraham must be Muslim."</p>
+                          <p>↳ That's like inventing a religion today called Obeyism, and then claiming Moses and Jesus were Obeyists.</p>
+                          <p>↳ Religious identity is more than actions — it's tied to a specific revelation, covenant, and name.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="bg-red-50 border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-red-800">🔸 I Disagree (With the Claim That Islam Is Abraham's Faith)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-red-700">• The Torah already included foreigners under God's covenant — no new religion was needed.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Exodus 12:48–49 — "One law shall be for the native and for the stranger who dwells among you."</p>
+                          <p>↳ Numbers 15:15–16 — "The same law and the same ordinance shall be for you and for the stranger who sojourns with you."</p>
+                          <p>↳ Gentiles were always welcomed — by becoming part of Israel, not by creating a new religion.</p>
+                          <p>↳ Christianity continues this: Romans 11 speaks of Gentiles grafted into the olive tree (Israel) — not replacing it.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Islam's claim is a desire, not a historical fact — no pre-Muhammad Arabia shows any evidence of "Islam."</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ No pre-Islamic inscriptions, manuscripts, or oral traditions use "Islam" or "Muslim" in the Quranic sense before 610 AD.</p>
+                          <p>↳ Mecca was a pagan center, and the Kaaba housed 360 idols (Sahih al-Bukhari 5.59.583).</p>
+                          <p>↳ There is no evidence Abraham visited Mecca — not in the Bible, Jewish tradition, or early Christian writings.</p>
+                          <p>↳ Quran 2:125–127 claims Abraham and Ishmael built the Kaaba — but this contradicts all historical and geographical records.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Islam is not free of ethnic favoritism — it is Arab-centered.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ The Quran must be read and recited in Arabic for ritual purposes.</p>
+                          <p>↳ The Qibla (direction of prayer) is fixed on Mecca.</p>
+                          <p>↳ The pilgrimage (Hajj) is mandatory only to Mecca, not Jerusalem.</p>
+                          <p>↳ Muhammad is the final prophet — and he is Arab.</p>
+                          <p>↳ Thus, Islam claims to be universal — yet codifies Arab customs as divine law.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• God's personal name YHWH is never mentioned in Islam — nor is He called Father or Husband.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Exodus 3:15 — "YHWH… This is my name forever."</p>
+                          <p>↳ Isaiah 63:16 — "You, Lord, are our Father."</p>
+                          <p>↳ Hosea 2:19–20 — "I will betroth you to me forever…"</p>
+                          <p>↳ These central relational identifiers are entirely missing in Islam.</p>
+                          <p>↳ Allah is "the master," Muslims are "the slaves" — a dynamic alien to the Torah's intimacy between God and Israel.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• Islam erases God's covenant with Israel and replaces it with Mecca — without any justification.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Genesis 17:8 — "I will give to you and your descendants after you… the land of Canaan, as an everlasting possession."</p>
+                          <p>↳ Psalm 132:13 — "For the Lord has chosen Zion; He has desired it for His dwelling place."</p>
+                          <p>↳ Islam:</p>
+                          <p>&nbsp;&nbsp;• Replaces Jerusalem with Mecca</p>
+                          <p>&nbsp;&nbsp;• Ignores Israel's promised land</p>
+                          <p>&nbsp;&nbsp;• Cancels covenantal lineage from Isaac and Jacob</p>
+                          <p>↳ This contradicts God's eternal promise — which Islam never explains or justifies.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CardContent>
+              </Card>
 
-                    <Card className="bg-orange-50 border-orange-200">
-                      <CardHeader>
-                        <CardTitle className="text-orange-800 text-lg">10. Muhammad's Illiteracy = Miracle</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-sm text-orange-700">
-                        <p>• That makes him more vulnerable to deception, not more trustworthy.</p>
-                        <p>• Illiteracy doesn't mean the Quran wasn't influenced by others — Muhammad had access to Jews, Christians, and storytellers.</p>
-                        <p>• If being illiterate proves divinity, then every uneducated man could be a prophet — but that's absurd.</p>
-                      </CardContent>
-                    </Card>
-                  </div>
+              {/* Question 10: The Quran Is Miraculous Because Muhammad Was Illiterate */}
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="text-xl text-blue-800">
+                    🔹 10. Claim: The Quran Is Miraculous Because Muhammad Was Illiterate
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  
+                  <Card className="bg-green-50 border-green-200">
+                    <CardHeader>
+                      <CardTitle className="text-green-800">🔸 I Agree (For the Sake of Argument)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-green-700">• So what? That makes him more vulnerable to deception, not more trustworthy.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ If Muhammad was truly "unlettered" (Arabic: ummi, Quran 7:157), that means:</p>
+                          <p>&nbsp;&nbsp;• He couldn't read the revealed text himself.</p>
+                          <p>&nbsp;&nbsp;• He relied entirely on oral recollection.</p>
+                          <p>↳ That increases the risk of human error, especially since the Quran was revealed piecemeal over 23 years (Quran 25:32).</p>
+                          <p>↳ Illiteracy doesn't prove a miracle — it exposes a gap in direct verification.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• He was alone when the angel came — no scholars, no witnesses. What if he misunderstood?</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ The Quran claims the angel Gabriel appeared to Muhammad privately (Quran 96:1–5).</p>
+                          <p>↳ No one else heard the revelations — they were later dictated to scribes or memorized.</p>
+                          <p>↳ There were no rabbis, scribes, or elders to verify what was being revealed matched the Torah or Gospel.</p>
+                          <p>↳ Biblical prophets, in contrast, often spoke publicly and were tested by other prophets (Jeremiah 28, 1 Kings 22:28).</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• The Satanic Verses story shows he could be fooled by Satan — that's not divine protection.</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ According to early Islamic historians like al-Tabari and Ibn Ishaq, Muhammad once recited verses praising Al-Lat, Al-Uzza, and Manat (Quran 53:19–20).</p>
+                          <p>↳ He later claimed Satan "put words in his mouth," and that Gabriel corrected him.</p>
+                          <p>↳ This event is called the Gharaniq incident and raises serious doubts:</p>
+                          <p>&nbsp;&nbsp;• If Satan could insert false verses once, why not again?</p>
+                          <p>&nbsp;&nbsp;• Why would a true prophet fail to discern a demonic voice?</p>
+                          <p>↳ Quran 22:52 later rationalizes this: "Never did We send a messenger… but that Satan threw into his desires."</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• The Quran was written down years later — how do we know it's exactly what he said?</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ Muhammad died in 632 AD.</p>
+                          <p>↳ First compilation under Caliph Abu Bakr (~633 AD) after many memorizers died in the Battle of Yamama.</p>
+                          <p>↳ Zayd ibn Thabit led the effort to gather verses "from palm leaves, stones, and hearts of men" (Sahih al-Bukhari 6.61.509).</p>
+                          <p>↳ Final standardization under Caliph Uthman (~650 AD) — 18 years after Muhammad's death.</p>
+                          <p>↳ Uthman ordered all variant manuscripts to be burned (Sahih al-Bukhari 6.61.510).</p>
+                          <p>↳ Some early verses were lost or unknown to others — for example, the "stoning verse" (Sunan Ibn Majah 1944) was once part of the Quran but is no longer included.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-green-700">• Why send the final message to Arabs who had no prior scripture — instead of to Jews or Christians who actually needed correction?</p>
+                        <div className="ml-4 space-y-1 text-sm text-green-600">
+                          <p>↳ The Quran criticizes Jews and Christians throughout:</p>
+                          <p>&nbsp;&nbsp;• Quran 2:75 — accuses Jews of altering Scripture.</p>
+                          <p>&nbsp;&nbsp;• Quran 4:171 — rebukes Christians for calling Jesus the Son of God.</p>
+                          <p>↳ Yet, it was revealed in 7th-century pagan Arabia — to a people who:</p>
+                          <p>&nbsp;&nbsp;• Had no Torah or Gospel.</p>
+                          <p>&nbsp;&nbsp;• Worshipped idols.</p>
+                          <p>&nbsp;&nbsp;• Had zero tradition of Abrahamic revelation.</p>
+                          <p>↳ That's like God warning Americans about sin by sending a messenger to Mongols who had never even heard of America.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                  
+                  <Card className="bg-red-50 border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-red-800">🔸 I Disagree (With the Claim That Illiteracy Proves Divine Origin)</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <p className="font-medium text-red-700">• Illiteracy doesn't mean the Quran wasn't influenced by others — Muhammad had access to Jews, Christians, and storytellers.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Waraqah ibn Nawfal, Khadijah's cousin, was a Christian who likely introduced Muhammad to biblical themes (Sahih al-Bukhari 1.1.3).</p>
+                          <p>↳ Zayd ibn Amr, a Meccan Hanif, rejected paganism and embraced Abrahamic monotheism before Islam.</p>
+                          <p>↳ Quranic stories resemble Midrashic Jewish tales and Christian apocrypha:</p>
+                          <p>&nbsp;&nbsp;• The birth of Mary (Surah 3) parallels the Protoevangelium of James.</p>
+                          <p>&nbsp;&nbsp;• The raven teaching Cain burial rites (Surah 5:31) parallels Targum of Jonathan.</p>
+                          <p>&nbsp;&nbsp;• The seven sleepers of the cave (Surah 18) is taken from the Christian legend of the Seven Sleepers of Ephesus.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• The Quran contains internal contradictions and inconsistencies — a divine author would not contradict Himself.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Quran 4:157 — denies Jesus was crucified.</p>
+                          <p>↳ Yet Quran 19:33 — has Jesus say: "Peace on me the day I die, the day I am raised alive."</p>
+                          <p>↳ Quran 2:106 — says verses can be abrogated: "We do not abrogate a verse or cause it to be forgotten but bring one better than it."</p>
+                          <p>↳ A perfect, eternal word shouldn't need corrections or replacements — that undermines the claim of divine origin.</p>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <p className="font-medium text-red-700">• If being illiterate proves divinity, then every uneducated man could be a prophet — but that's absurd.</p>
+                        <div className="ml-4 space-y-1 text-sm text-red-600">
+                          <p>↳ Literacy is not a requirement for lying, copying, or being influenced.</p>
+                          <p>↳ Being unlettered doesn't stop someone from:</p>
+                          <p>&nbsp;&nbsp;• Repeating stories heard from others.</p>
+                          <p>&nbsp;&nbsp;• Inventing spiritual language.</p>
+                          <p>&nbsp;&nbsp;• Assembling a religious following.</p>
+                          <p>↳ Many cult leaders throughout history were illiterate — and led millions astray.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </CardContent>
               </Card>
 
