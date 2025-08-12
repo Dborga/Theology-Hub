@@ -79,6 +79,16 @@ export const StudyCategories = () => {
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Deep theological exploration across multiple dimensions of faith, science, and culture
           </p>
+          <div className="mt-8">
+            <Button
+              onClick={() => navigate('/study-plans')}
+              className="flex items-center gap-2 mx-auto"
+              variant="outline"
+            >
+              <BookOpen className="w-4 h-4" />
+              My Study Plans
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

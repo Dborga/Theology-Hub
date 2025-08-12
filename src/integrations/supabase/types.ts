@@ -111,6 +111,36 @@ export type Database = {
         }
         Relationships: []
       }
+      study_plans: {
+        Row: {
+          content: string
+          created_at: string
+          highlighted_content: Json | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          highlighted_content?: Json | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          highlighted_content?: Json | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_activities: {
         Row: {
           activity_data: Json | null

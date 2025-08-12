@@ -10,6 +10,7 @@ import ScriptureExplorerPage from "./pages/ScriptureExplorerPage";
 import SymbolismSocietyPage from "./pages/SymbolismSocietyPage";
 import PrayerJournalPage from "./pages/PrayerJournalPage";
 import WhyChristianityPage from "./pages/WhyChristianityPage";
+import StudyPlansPage from "./pages/StudyPlansPage";
 import { AuthPage } from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/symbolism-society" element={<SymbolismSocietyPage />} />
           <Route path="/prayer-journal" element={<PrayerJournalPage />} />
           <Route path="/why-christianity" element={<WhyChristianityPage />} />
+          <Route path="/study-plans" element={<StudyPlansPage />} />
           <Route path="/auth" element={<AuthPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
