@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import { ScienceTheologyPage } from "./pages/ScienceTheologyPage";
 import WorldReligionsStudyPage from "./pages/WorldReligionsStudyPage";
 import ScriptureExplorerPage from "./pages/ScriptureExplorerPage";
+import SymbolismSocietyPage from "./pages/SymbolismSocietyPage";
 import { AuthPage } from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/science-theology" element={<ScienceTheologyPage />} />
           <Route path="/world-religions-study" element={<WorldReligionsStudyPage />} />
           <Route path="/scripture-explorer" element={<ScriptureExplorerPage />} />
+          <Route path="/symbolism-society" element={<SymbolismSocietyPage />} />
           <Route path="/auth" element={<AuthPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

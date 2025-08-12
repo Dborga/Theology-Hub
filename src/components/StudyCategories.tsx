@@ -48,16 +48,6 @@ export const StudyCategories = () => {
       progress: 0
     },
     {
-      id: "human-nature",
-      title: "Human Nature & Worship",
-      description: "The innate desire to worship and its manifestations in modern society",
-      icon: Users,
-      color: "primary",
-      topics: ["Desire to Worship", "Idolatry in Modern Times", "Celebrity Culture", "Spiritual Independence"],
-      scripture: "Romans 1:25 - They worshiped the creature rather than the Creator",
-      progress: 0
-    },
-    {
       id: "symbolism",
       title: "Symbolism & Society",
       description: "Hidden meanings in architecture, logos, and cultural symbols",
@@ -75,16 +65,6 @@ export const StudyCategories = () => {
       color: "primary",
       topics: ["Historical Evidence", "Fulfilled Prophecy", "Personal Transformation", "Biblical Authority"],
       scripture: "John 14:6 - I am the way, the truth, and the life",
-      progress: 0
-    },
-    {
-      id: "spiritual-discernment",
-      title: "Spiritual Discernment",
-      description: "Learning to test all things and hold fast to what is good",
-      icon: Lightbulb,
-      color: "sacred",
-      topics: ["Testing the Spirits", "Biblical Worldview", "Media Influence", "Cultural Analysis"],
-      scripture: "1 Thessalonians 5:21 - Test everything; hold fast what is good",
       progress: 0
     }
   ];
@@ -161,6 +141,8 @@ export const StudyCategories = () => {
                       navigate('/science-theology');
                     } else if (category.id === 'world-religions') {
                       navigate('/world-religions-study');
+                    } else if (category.id === 'symbolism') {
+                      navigate('/symbolism-society');
                     }
                     // Add other category navigations here
                   }}
