@@ -46,6 +46,9 @@ export type Database = {
           created_at: string | null
           id: number
           is_hidden: boolean
+          media_thumbnail_url: string | null
+          media_type: string | null
+          media_url: string | null
           page_slug: string
           parent_id: number | null
           user_id: string
@@ -55,6 +58,9 @@ export type Database = {
           created_at?: string | null
           id?: never
           is_hidden?: boolean
+          media_thumbnail_url?: string | null
+          media_type?: string | null
+          media_url?: string | null
           page_slug: string
           parent_id?: number | null
           user_id: string
@@ -64,6 +70,9 @@ export type Database = {
           created_at?: string | null
           id?: never
           is_hidden?: boolean
+          media_thumbnail_url?: string | null
+          media_type?: string | null
+          media_url?: string | null
           page_slug?: string
           parent_id?: number | null
           user_id?: string
@@ -140,6 +149,30 @@ export type Database = {
           },
         ]
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       comment_like_counts: {
@@ -159,10 +192,24 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      get_display_name_for_comment: {
+        Args: { user_id: string }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _user_id: string
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: boolean
+      }
+      is_admin: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -289,6 +336,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
