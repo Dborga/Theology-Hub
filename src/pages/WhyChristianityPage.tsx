@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ContentHighlighter } from "@/components/ContentHighlighter";
+import { HighlightTool } from "@/components/HighlightTool";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -62,7 +63,7 @@ const WhyChristianityPage = () => {
       <Navigation />
       
       <main className="pt-24 pb-12">
-        <ContentHighlighter sourcePage="Why Christianity?">
+        <HighlightTool sourcePage="Why Christianity?">
           <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <div className="text-center mb-12">
@@ -337,7 +338,7 @@ const WhyChristianityPage = () => {
             </CardContent>
           </Card>
           </div>
-        </ContentHighlighter>
+        </HighlightTool>
       </main>
 
       <Footer />
