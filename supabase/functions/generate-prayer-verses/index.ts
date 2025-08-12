@@ -3,6 +3,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const openAIApiKey = Deno.env.get('OPENAI_API_KEY');
 
+console.log('Environment check - OpenAI key exists:', !!openAIApiKey);
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -14,7 +16,18 @@ serve(async (req) => {
   }
 
   try {
+    console.log('Received request:', { category: req.method });
+    
+    if (!openAIApiKey) {
+      console.error('OpenAI API key not found in environment');
+      return new Response(JSON.stringify({ error: 'OpenAI API key not configured' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { category, excludeVerses = [] } = await req.json();
+    console.log('Request data:', { category, excludeVersesCount: excludeVerses.length });
 
     const categoryPrompts = {
       'adoration': 'verses that declare who God is, His attributes, majesty, and glory',
@@ -78,7 +91,19 @@ Requirements:
       }),
     });
 
+    if (!response.ok) {
+      console.error('OpenAI API error:', response.status, response.statusText);
+      throw new Error(`OpenAI API error: ${response.status}`);
+    }
+
     const data = await response.json();
+    console.log('OpenAI response:', JSON.stringify(data, null, 2));
+
+    if (!data.choices || !data.choices[0] || !data.choices[0].message) {
+      console.error('Unexpected OpenAI response structure:', data);
+      throw new Error('Invalid response from OpenAI API');
+    }
+
     let generatedContent = data.choices[0].message.content;
 
     // Clean up the response to ensure it's valid JSON
