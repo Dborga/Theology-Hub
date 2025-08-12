@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Book, Brain, Zap, AlertTriangle, Eye, MessageSquare, Globe, Shield, Target } from "lucide-react";
+import { ArrowLeft, Book, Brain, Zap, AlertTriangle, Eye, MessageSquare, Globe, Shield, Target, Users, Search, User } from "lucide-react";
 
 export default function WorldReligionsStudyPage() {
   const navigate = useNavigate();
@@ -1162,6 +1162,294 @@ export default function WorldReligionsStudyPage() {
                       </CardContent>
                     </Card>
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Spirituality Section */}
+            <TabsContent value="spirituality" className="space-y-8">
+              <Card className="divine-card">
+                <CardHeader>
+                  <CardTitle className="text-2xl font-bold text-sacred flex items-center gap-3">
+                    <Eye className="w-8 h-8" />
+                    Modern Spirituality: A Biblical Analysis
+                  </CardTitle>
+                  <CardDescription className="text-lg leading-relaxed">
+                    Examining contemporary spiritual practices, New Age movements, and their underlying influences through Scripture
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-8">
+                  
+                  {/* Introduction */}
+                  <div className="prose max-w-none">
+                    <p className="text-lg leading-relaxed text-foreground">
+                      In our modern era, we witness an unprecedented explosion of spiritual practices that promise enlightenment, 
+                      healing, and connection to the divine. From crystal healing and chakra alignment to psychedelic "therapy" 
+                      and ancient Eastern meditation techniques, millions are seeking spiritual experiences outside traditional 
+                      religious frameworks. But what lies beneath these practices? What spiritual forces are truly at work?
+                    </p>
+                    
+                    <blockquote className="border-l-4 border-sacred pl-6 my-6 italic text-lg">
+                      "Beloved, do not believe every spirit, but test the spirits to see whether they are from God, 
+                      for many false prophets have gone out into the world." - 1 John 4:1
+                    </blockquote>
+                  </div>
+
+                  {/* Spiritual Symbols Grid */}
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-semibold text-sacred">Common Spiritual Symbols and Their Usage</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="aspect-square bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/evileye.jpg" alt="Evil Eye Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/hand.jpg" alt="Hamsa Hand Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/inti.jpeg" alt="Inti Sun Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/key.webp" alt="Mystical Key Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Three Groups Analysis */}
+                  <div className="space-y-6">
+                    <h3 className="text-xl font-semibold text-sacred">Three Groups of Modern Spiritual Practitioners</h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      {/* Group 1: Casual Practitioners */}
+                      <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+                        <CardHeader>
+                          <CardTitle className="text-blue-800 flex items-center gap-2">
+                            <Users className="w-5 h-5" />
+                            Group 1: Casual Practitioners
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <p className="text-blue-700 text-sm leading-relaxed">
+                            These individuals engage with spiritual symbols and practices casually, often for aesthetic 
+                            or social reasons. They might wear an evil eye bracelet "just in case" or practice yoga 
+                            purely for physical benefits.
+                          </p>
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-blue-800">Characteristics:</h5>
+                            <ul className="text-sm text-blue-700 space-y-1">
+                              <li>• Surface-level engagement</li>
+                              <li>• Cultural or fashion motivation</li>
+                              <li>• Limited spiritual investment</li>
+                              <li>• Often unaware of deeper meanings</li>
+                            </ul>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Group 2: Experimental Seekers */}
+                      <Card className="bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200">
+                        <CardHeader>
+                          <CardTitle className="text-purple-800 flex items-center gap-2">
+                            <Search className="w-5 h-5" />
+                            Group 2: Experimental Seekers
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <p className="text-purple-700 text-sm leading-relaxed">
+                            These seekers actively explore various spiritual practices, mixing and matching from 
+                            different traditions. They're genuinely seeking spiritual experiences and meaning.
+                          </p>
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-purple-800">Characteristics:</h5>
+                            <ul className="text-sm text-purple-700 space-y-1">
+                              <li>• Eclectic approach to spirituality</li>
+                              <li>• Seeking authentic experiences</li>
+                              <li>• Open to multiple traditions</li>
+                              <li>• Risk of spiritual confusion</li>
+                            </ul>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Group 3: Deep Practitioners */}
+                      <Card className="bg-gradient-to-br from-red-50 to-orange-50 border-red-200">
+                        <CardHeader>
+                          <CardTitle className="text-red-800 flex items-center gap-2">
+                            <Shield className="w-5 h-5" />
+                            Group 3: Deep Practitioners
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <p className="text-red-700 text-sm leading-relaxed">
+                            These individuals have committed deeply to specific spiritual paths, often involving 
+                            occult practices, spirit communication, or intensive psychedelic use.
+                          </p>
+                          <div className="space-y-2">
+                            <h5 className="font-medium text-red-800">Characteristics:</h5>
+                            <ul className="text-sm text-red-700 space-y-1">
+                              <li>• Deep spiritual commitment</li>
+                              <li>• Direct spiritual experiences</li>
+                              <li>• Often involve occult practices</li>
+                              <li>• Potential spiritual bondage</li>
+                            </ul>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Case Study */}
+                  <Card className="bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-200">
+                    <CardHeader>
+                      <CardTitle className="text-amber-800 flex items-center gap-2">
+                        <User className="w-5 h-5" />
+                        Case Study: A Friend's Journey
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-amber-700 leading-relaxed">
+                        I have a friend who exemplifies the progression from casual to deep spiritual practice. 
+                        What began as innocent interest in crystals and meditation gradually evolved into something 
+                        far more concerning. Over several years, I watched as she moved through these stages:
+                      </p>
+                      
+                      <div className="space-y-3">
+                        <div className="border-l-4 border-amber-300 pl-4">
+                          <h5 className="font-semibold text-amber-800">Stage 1: Aesthetic Interest</h5>
+                          <p className="text-sm text-amber-700">
+                            Started with collecting "pretty crystals" and attending yoga classes for flexibility.
+                          </p>
+                        </div>
+                        
+                        <div className="border-l-4 border-orange-300 pl-4">
+                          <h5 className="font-semibold text-orange-800">Stage 2: Spiritual Exploration</h5>
+                          <p className="text-sm text-orange-700">
+                            Began studying crystal "healing properties," chakras, and meditation techniques. 
+                            Started attending spiritual workshops and reading New Age literature.
+                          </p>
+                        </div>
+                        
+                        <div className="border-l-4 border-red-300 pl-4">
+                          <h5 className="font-semibold text-red-800">Stage 3: Deep Practice</h5>
+                          <p className="text-sm text-red-700">
+                            Now regularly practices psychedelic "medicine ceremonies," claims to communicate with 
+                            spirit guides, and has experienced what she describes as "entity encounters." 
+                            She speaks of receiving messages from beings she believes are benevolent guides.
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <p className="text-amber-700 leading-relaxed font-medium">
+                        From a biblical perspective, what she describes as "benevolent spirit guides" align 
+                        precisely with what Scripture warns us about regarding deceiving spirits and demons 
+                        masquerading as angels of light (2 Corinthians 11:14).
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  {/* Additional Spiritual Symbols */}
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-semibold text-sacred">Modern Spiritual Imagery and Symbolism</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="aspect-square bg-gradient-to-br from-indigo-50 to-purple-50 rounded-lg p-4 border border-indigo-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/medusa.jpg" alt="Medusa Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-emerald-50 to-teal-50 rounded-lg p-4 border border-emerald-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/newage.jpg" alt="New Age Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-pink-50 to-rose-50 rounded-lg p-4 border border-pink-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/nymph2.jpg" alt="Nymph Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                      <div className="aspect-square bg-gradient-to-br from-violet-50 to-purple-50 rounded-lg p-4 border border-violet-200 flex items-center justify-center">
+                        <img src="/lovable-uploads/zodiac.avif" alt="Zodiac Symbol" className="w-full h-full object-cover rounded-lg" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Biblical Analysis */}
+                  <Card className="bg-gradient-sacred border-sacred/20">
+                    <CardHeader>
+                      <CardTitle className="text-sacred flex items-center gap-2">
+                        <Book className="w-5 h-5" />
+                        Biblical Perspective on Modern Spirituality
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-foreground leading-relaxed">
+                        Scripture provides clear guidance on spiritual discernment and warns repeatedly about 
+                        the dangers of occult practices and false spiritual experiences:
+                      </p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-3">
+                          <h5 className="font-semibold text-sacred">Deuteronomy 18:10-12</h5>
+                          <p className="text-sm text-muted-foreground italic">
+                            "There shall not be found among you anyone who... practices divination or tells 
+                            fortunes or interprets omens, or a sorcerer or a charmer or a medium or a necromancer 
+                            or one who inquires of the dead, for whoever does these things is an abomination to the Lord."
+                          </p>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <h5 className="font-semibold text-sacred">Ephesians 6:12</h5>
+                          <p className="text-sm text-muted-foreground italic">
+                            "For we do not wrestle against flesh and blood, but against the rulers, against the 
+                            authorities, against the cosmic powers over this present darkness, against the spiritual 
+                            forces of evil in the heavenly places."
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-semibold text-yellow-800 mb-2">Key Biblical Warnings:</h5>
+                        <ul className="text-sm text-yellow-700 space-y-1">
+                          <li>• Satan masquerades as an angel of light (2 Corinthians 11:14)</li>
+                          <li>• False prophets will perform signs and wonders (Matthew 24:24)</li>
+                          <li>• Test every spirit against Scripture (1 John 4:1)</li>
+                          <li>• Avoid all forms of divination and occult practices (Leviticus 19:31)</li>
+                        </ul>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Conclusion */}
+                  <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+                    <CardHeader>
+                      <CardTitle className="text-blue-800 flex items-center gap-2">
+                        <Target className="w-5 h-5" />
+                        The Path Forward: Truth in Christ
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-blue-700 leading-relaxed">
+                        While the human hunger for spiritual connection is legitimate and God-given, Scripture 
+                        calls us to seek that connection through Jesus Christ alone. The spiritual experiences 
+                        offered by modern practices may seem appealing, but they often lead people away from 
+                        the true source of life and peace.
+                      </p>
+                      
+                      <blockquote className="border-l-4 border-blue-300 pl-6 italic text-blue-700">
+                        "Jesus said to him, 'I am the way, and the truth, and the life. No one comes to the 
+                        Father except through me.'" - John 14:6
+                      </blockquote>
+                      
+                      <p className="text-blue-700 leading-relaxed">
+                        Instead of seeking spiritual power through crystals, psychedelics, or spirit guides, 
+                        we are called to find our spiritual fulfillment in relationship with the living God 
+                        through Jesus Christ. This relationship offers genuine peace, purpose, and eternal security 
+                        that no counterfeit spiritual experience can provide.
+                      </p>
+                      
+                      <div className="mt-6 p-4 bg-blue-100 rounded-lg">
+                        <h5 className="font-semibold text-blue-800 mb-2">For Those Seeking Spiritual Truth:</h5>
+                        <p className="text-sm text-blue-700">
+                          If you're drawn to spiritual practices, I encourage you to examine them through the lens 
+                          of Scripture. Ask yourself: Do these practices align with biblical truth? Do they point 
+                          toward Jesus Christ or away from Him? True spiritual fulfillment comes not through mystical 
+                          experiences but through relationship with the Creator who made you and loves you.
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </CardContent>
               </Card>
             </TabsContent>
