@@ -655,6 +655,7 @@ const SymbolismSocietyPage = () => {
               </p>
             </CardContent>
           </Card>
+          </ContentGate>
 
         </div>
       </section>

@@ -10,7 +10,7 @@ import {
   Send, 
   Heart, 
   Reply, 
-  User, 
+  User as UserIcon, 
   Calendar,
   Shield,
   Trash2,
@@ -31,7 +31,7 @@ interface Comment {
   is_hidden: boolean;
   page_slug: string;
   media_url?: string;
-  media_type?: 'image' | 'video';
+  media_type?: string;
   media_thumbnail_url?: string;
   replies?: Comment[];
   user_profile?: {
@@ -55,10 +55,6 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
   const [newComment, setNewComment] = useState("");
   const [replyingTo, setReplyingTo] = useState<number | null>(null);
   const [replyText, setReplyText] = useState("");
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [mediaPreview, setMediaPreview] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -101,79 +97,62 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
 
   const loadComments = async () => {
     try {
+      // Get comments with basic data first
       const { data: commentsData, error: commentsError } = await supabase
         .from('comments')
-        .select(`
-          *,
-          profiles:user_id (
-            first_name,
-            last_name
-          )
-        `)
+        .select('*')
         .eq('page_slug', pageSlug)
         .eq('is_hidden', false)
         .order('created_at', { ascending: false });
 
       if (commentsError) throw commentsError;
 
-      const commentIds = commentsData?.map(c => c.id) || [];
-      let likeCounts: any[] = [];
-      let userLikes: any[] = [];
-      let adminStatuses: any[] = [];
-      
-      if (commentIds.length > 0) {
-        const { data: likeCountsData } = await supabase
-          .from('comment_like_counts')
-          .select('comment_id, like_count')
-          .in('comment_id', commentIds);
-        
-        likeCounts = likeCountsData || [];
+      // Get user profiles separately
+      const userIds = [...new Set(commentsData?.map(c => c.user_id) || [])];
+      const { data: profilesData } = await supabase
+        .from('profiles')
+        .select('id, first_name, last_name')
+        .in('id', userIds);
 
-        const userIds = [...new Set(commentsData?.map(c => c.user_id) || [])];
-        const { data: adminData } = await supabase
-          .from('user_roles')
-          .select('user_id')
-          .eq('role', 'admin')
-          .in('user_id', userIds);
-        
-        adminStatuses = adminData || [];
+      // Get admin statuses
+      const { data: adminData } = await supabase
+        .from('user_roles')
+        .select('user_id')
+        .eq('role', 'admin')
+        .in('user_id', userIds);
 
-        if (user) {
-          const { data: userLikesData } = await supabase
-            .from('comment_likes')
-            .select('comment_id')
-            .eq('user_id', user.id)
-            .in('comment_id', commentIds);
-          
-          userLikes = userLikesData || [];
-        }
-      }
+      const adminUserIds = new Set(adminData?.map(a => a.user_id) || []);
 
+      // Transform the data
       const transformedComments = commentsData
         ?.filter(comment => !comment.parent_id)
         .map(comment => {
-          const likeInfo = likeCounts.find(lc => lc.comment_id === comment.id);
-          const userHasLiked = userLikes.some(ul => ul.comment_id === comment.id);
-          const isAdminUser = adminStatuses.some(admin => admin.user_id === comment.user_id);
+          const profile = profilesData?.find(p => p.id === comment.user_id);
+          const isAdminUser = adminUserIds.has(comment.user_id);
           
           return {
             ...comment,
-            user_profile: comment.profiles || undefined,
-            like_count: likeInfo?.like_count || 0,
-            user_has_liked: userHasLiked,
+            user_profile: profile ? {
+              first_name: profile.first_name,
+              last_name: profile.last_name
+            } : undefined,
+            like_count: 0,
+            user_has_liked: false,
             is_admin: isAdminUser,
             replies: commentsData
               ?.filter(reply => reply.parent_id === comment.id)
               .map(reply => {
-                const replyLikeInfo = likeCounts.find(lc => lc.comment_id === reply.id);
-                const userHasLikedReply = userLikes.some(ul => ul.comment_id === reply.id);
-                const isReplyAdminUser = adminStatuses.some(admin => admin.user_id === reply.user_id);
+                const replyProfile = profilesData?.find(p => p.id === reply.user_id);
+                const isReplyAdminUser = adminUserIds.has(reply.user_id);
                 
                 return {
                   ...reply,
-                  user_profile: reply.profiles || undefined,
-                  like_count: replyLikeInfo?.like_count || 0,
-                  user_has_liked: userHasLikedReply,
+                  user_profile: replyProfile ? {
+                    first_name: replyProfile.first_name,
+                    last_name: replyProfile.last_name
+                  } : undefined,
+                  like_count: 0,
+                  user_has_liked: false,
                   is_admin: isReplyAdminUser,
                 };
               })
@@ -204,210 +183,68 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
     }
   };
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setMediaPreview(URL.createObjectURL(file));
-    }
-  };
-
   const handleSubmitComment = async () => {
-    if (!newComment.trim() && !selectedFile) {
+    if (!user || !newComment.trim()) {
       toast({
-        title: "Empty Comment",
-        description: "Please enter a comment or select a media file.",
+        title: "Error",
+        description: "Please enter a comment.",
         variant: "destructive",
       });
       return;
     }
 
-    setUploading(true);
-    let mediaUrl: string | null = null;
-    let mediaType: 'image' | 'video' | null = null;
-    let mediaThumbnailUrl: string | null = null;
-
     try {
-      if (selectedFile) {
-        const fileExt = selectedFile.name.split('.').pop();
-        const fileName = `${Math.random()}.${fileExt}`;
-        const filePath = `comment-media/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from('lovable-uploads')
-          .upload(filePath, selectedFile, {
-            cacheControl: '3600',
-            upsert: false
-          });
-
-        if (uploadError) {
-          throw uploadError;
-        }
-
-        mediaUrl = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/lovable-uploads/${filePath}`;
-        mediaType = selectedFile.type.startsWith('image/') ? 'image' : 'video';
-
-        if (mediaType === 'video') {
-          // Generate thumbnail for video (simplified - consider server-side processing)
-          mediaThumbnailUrl = '/path/to/default/thumbnail.jpg'; // Replace with actual thumbnail URL
-        }
-      }
-
-      const { error: commentError } = await supabase
+      const { error } = await supabase
         .from('comments')
-        .insert([{
-          body: newComment,
-          user_id: user!.id,
+        .insert({
+          body: newComment.trim(),
+          user_id: user.id,
           page_slug: pageSlug,
-          parent_id: replyingTo,
-          media_url: mediaUrl,
-          media_type: mediaType,
-          media_thumbnail_url: mediaThumbnailUrl,
-        }]);
+          parent_id: replyingTo
+        });
 
-      if (commentError) throw commentError;
-
-      toast({
-        title: "Comment Posted",
-        description: "Your comment has been successfully posted.",
-      });
+      if (error) throw error;
 
       setNewComment("");
-      setSelectedFile(null);
-      setMediaPreview(null);
       setReplyingTo(null);
-      setReplyText("");
-      loadComments();
+      await loadComments();
+
+      toast({
+        title: "Success",
+        description: "Comment posted successfully.",
+      });
     } catch (error) {
       console.error("Error submitting comment:", error);
       toast({
-        title: "Error Posting Comment",
-        description: "There was an error posting your comment. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const handleLike = async (commentId: number) => {
-    try {
-      const { data: existingLike, error: selectError } = await supabase
-        .from('comment_likes')
-        .select('*')
-        .eq('user_id', user!.id)
-        .eq('comment_id', commentId)
-        .single();
-
-      if (selectError && (selectError.message as string).includes('No rows found')) {
-        const { error: insertError } = await supabase
-          .from('comment_likes')
-          .insert([{ user_id: user!.id, comment_id: commentId }]);
-
-        if (insertError) throw insertError;
-
-        toast({
-          title: "Comment Liked",
-          description: "You have liked this comment.",
-        });
-      } else if (existingLike) {
-        const { error: deleteError } = await supabase
-          .from('comment_likes')
-          .delete()
-          .eq('user_id', user!.id)
-          .eq('comment_id', commentId);
-
-        if (deleteError) throw deleteError;
-
-        toast({
-          title: "Comment Unliked",
-          description: "You have unliked this comment.",
-        });
-      } else {
-        console.error("Error selecting existing like:", selectError);
-        throw selectError;
-      }
-
-      loadComments();
-    } catch (error) {
-      console.error("Error liking comment:", error);
-      toast({
-        title: "Error Liking Comment",
-        description: "There was an error liking this comment. Please try again.",
+        title: "Error",
+        description: "Failed to post comment.",
         variant: "destructive",
       });
     }
   };
 
-  const handleReply = async (commentId: number) => {
-    if (!replyText.trim()) {
-      toast({
-        title: "Empty Reply",
-        description: "Please enter a reply.",
-        variant: "destructive",
-      });
-      return;
-    }
+  const handleDeleteComment = async (commentId: number) => {
+    if (!user) return;
 
     try {
-      const { error: replyError } = await supabase
+      const { error } = await supabase
         .from('comments')
-        .insert([{
-          body: replyText,
-          user_id: user!.id,
-          page_slug: pageSlug,
-          parent_id: commentId,
-        }]);
-
-      if (replyError) throw replyError;
-
-      toast({
-        title: "Reply Posted",
-        description: "Your reply has been successfully posted.",
-      });
-
-      setReplyingTo(null);
-      setReplyText("");
-      loadComments();
-    } catch (error) {
-      console.error("Error submitting reply:", error);
-      toast({
-        title: "Error Posting Reply",
-        description: "There was an error posting your reply. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const handleAdminDelete = async (commentId: number) => {
-    if (!isAdmin) {
-      toast({
-        title: "Unauthorized",
-        description: "You do not have permission to delete comments.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      const { error: deleteError } = await supabase
-        .from('comments')
-        .update({ is_hidden: true })
+        .delete()
         .eq('id', commentId);
 
-      if (deleteError) throw deleteError;
+      if (error) throw error;
 
+      await loadComments();
+      
       toast({
-        title: "Comment Deleted",
-        description: "The comment has been successfully deleted.",
+        title: "Success",
+        description: "Comment deleted successfully.",
       });
-
-      loadComments();
     } catch (error) {
       console.error("Error deleting comment:", error);
       toast({
-        title: "Error Deleting Comment",
-        description: "There was an error deleting this comment. Please try again.",
+        title: "Error",
+        description: "Failed to delete comment.",
         variant: "destructive",
       });
     }
@@ -452,44 +289,11 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
               className="min-h-[100px] resize-none"
             />
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <User className="w-4 h-4" />
-                  <span>Signed in as {user.email}</span>
-                </div>
-                <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} disabled={uploading}>
-                  <Upload className="w-4 h-4 mr-2" />
-                  {uploading ? "Uploading..." : "Media"}
-                </Button>
-                <Input
-                  type="file"
-                  accept="image/*, video/*"
-                  onChange={handleFileSelect}
-                  className="hidden"
-                  ref={fileInputRef}
-                />
-                {mediaPreview && (
-                  <div className="relative w-24 h-24">
-                    {selectedFile?.type.startsWith('image/') ? (
-                      <img src={mediaPreview} alt="Media Preview" className="object-cover rounded-md" />
-                    ) : (
-                      <video src={mediaPreview} controls className="object-cover rounded-md"></video>
-                    )}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute top-0 right-0 rounded-full"
-                      onClick={() => {
-                        setSelectedFile(null);
-                        setMediaPreview(null);
-                      }}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                )}
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <UserIcon className="w-4 h-4" />
+                <span>Signed in as {user.email}</span>
               </div>
-              <Button className="flex items-center gap-2" onClick={handleSubmitComment} disabled={uploading}>
+              <Button onClick={handleSubmitComment} className="flex items-center gap-2">
                 <Send className="w-4 h-4" />
                 Post Comment
               </Button>
@@ -498,110 +302,116 @@ export const CommentSection = ({ pageSlug, title = "Comments" }: CommentSectionP
         </CardContent>
       </Card>
 
-      {comments.map((comment) => (
-        <Card key={comment.id} className="divine-card">
-          <CardHeader className="flex items-center space-x-4">
-            <Avatar>
-              <AvatarFallback>{getDisplayName(comment).charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col space-y-1">
-              <div className="text-sm font-semibold">{getDisplayName(comment)}</div>
-              <div className="text-xs text-muted-foreground">
-                {formatDate(comment.created_at)}
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <p>{comment.body}</p>
-            {comment.media_url && (
-              <div>
-                {comment.media_type === 'image' ? (
-                  <img src={comment.media_url} alt="Comment Media" className="max-w-full h-auto rounded-md" />
-                ) : (
-                  <video src={comment.media_url} controls className="max-w-full h-auto rounded-md"></video>
+      {comments.length === 0 ? (
+        <Card className="divine-card">
+          <CardContent className="text-center py-8">
+            <MessageSquare className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+            <p className="text-muted-foreground">
+              No comments yet. Be the first to share your thoughts!
+            </p>
+          </CardContent>
+        </Card>
+      ) : (
+        comments.map((comment) => (
+          <Card key={comment.id} className="divine-card">
+            <CardHeader>
+              <div className="flex items-start gap-3">
+                <Avatar className="w-8 h-8">
+                  <AvatarFallback>
+                    {comment.is_admin ? (
+                      <Shield className="w-4 h-4" />
+                    ) : (
+                      getDisplayName(comment).slice(0, 2).toUpperCase()
+                    )}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex-1 space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-sm">
+                      {getDisplayName(comment)}
+                    </span>
+                    {comment.is_admin && (
+                      <Badge variant="secondary" className="text-xs">
+                        <Shield className="w-3 h-3 mr-1" />
+                        Creator
+                      </Badge>
+                    )}
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Calendar className="w-3 h-3" />
+                      <span>{formatDate(comment.created_at)}</span>
+                    </div>
+                  </div>
+                </div>
+                {(isAdmin || comment.user_id === user.id) && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleDeleteComment(comment.id)}
+                    className="text-destructive hover:text-destructive"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
                 )}
               </div>
-            )}
-            <div className="flex items-center space-x-2 text-sm">
-              <Button variant="ghost" size="sm" onClick={() => handleLike(comment.id)}>
-                <Heart className="h-4 w-4 mr-1" />
-                <span>{comment.like_count || 0} Likes</span>
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => setReplyingTo(comment.id)}>
-                <Reply className="h-4 w-4 mr-1" />
-                Reply
-              </Button>
-              {isAdmin && (
-                <Button variant="ghost" size="sm" onClick={() => handleAdminDelete(comment.id)}>
-                  <Trash2 className="h-4 w-4 mr-1" />
-                  Delete
-                </Button>
-              )}
-            </div>
-            {replyingTo === comment.id && (
-              <div className="mt-4 space-y-2">
-                <Textarea
-                  placeholder="Write your reply..."
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  className="min-h-[80px] resize-none"
-                />
-                <div className="flex justify-end">
-                  <Button variant="outline" size="sm" onClick={() => setReplyingTo(null)}>
-                    Cancel
-                  </Button>
-                  <Button className="ml-2" size="sm" onClick={() => handleReply(comment.id)}>
-                    Post Reply
-                  </Button>
-                </div>
-              </div>
-            )}
-            {comment.replies && comment.replies.length > 0 && (
-              <div className="mt-4 ml-4 space-y-4">
-                {comment.replies.map((reply) => (
-                  <Card key={reply.id} className="divine-card">
-                    <CardHeader className="flex items-center space-x-4">
-                      <Avatar>
-                        <AvatarFallback>{getDisplayName(reply).charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div className="flex flex-col space-y-1">
-                        <div className="text-sm font-semibold">{getDisplayName(reply)}</div>
-                        <div className="text-xs text-muted-foreground">
-                          {formatDate(reply.created_at)}
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-foreground leading-relaxed mb-4">
+                {comment.body}
+              </p>
+              
+              {comment.replies && comment.replies.length > 0 && (
+                <div className="border-l-2 border-primary/20 pl-4 space-y-4">
+                  {comment.replies.map((reply) => (
+                    <div key={reply.id} className="space-y-2">
+                      <div className="flex items-start gap-3">
+                        <Avatar className="w-6 h-6">
+                          <AvatarFallback className="text-xs">
+                            {reply.is_admin ? (
+                              <Shield className="w-3 h-3" />
+                            ) : (
+                              getDisplayName(reply).slice(0, 2).toUpperCase()
+                            )}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium text-xs">
+                              {getDisplayName(reply)}
+                            </span>
+                            {reply.is_admin && (
+                              <Badge variant="secondary" className="text-xs">
+                                <Shield className="w-2 h-2 mr-1" />
+                                Creator
+                              </Badge>
+                            )}
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                              <Calendar className="w-3 h-3" />
+                              <span>{formatDate(reply.created_at)}</span>
+                            </div>
+                          </div>
+                          <p className="text-xs text-foreground leading-relaxed">
+                            {reply.body}
+                          </p>
                         </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      <p>{reply.body}</p>
-                      {reply.media_url && (
-                        <div>
-                          {reply.media_type === 'image' ? (
-                            <img src={reply.media_url} alt="Reply Media" className="max-w-full h-auto rounded-md" />
-                          ) : (
-                            <video src={reply.media_url} controls className="max-w-full h-auto rounded-md"></video>
-                          )}
-                        </div>
-                      )}
-                      <div className="flex items-center space-x-2 text-sm">
-                        <Button variant="ghost" size="sm" onClick={() => handleLike(reply.id)}>
-                          <Heart className="h-4 w-4 mr-1" />
-                          <span>{reply.like_count || 0} Likes</span>
-                        </Button>
-                        {isAdmin && (
-                          <Button variant="ghost" size="sm" onClick={() => handleAdminDelete(reply.id)}>
-                            <Trash2 className="h-4 w-4 mr-1" />
-                            Delete
+                        {(isAdmin || reply.user_id === user.id) && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDeleteComment(reply.id)}
+                            className="text-destructive hover:text-destructive h-6 w-6 p-0"
+                          >
+                            <Trash2 className="w-3 h-3" />
                           </Button>
                         )}
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        ))
+      )}
     </div>
   );
 };
