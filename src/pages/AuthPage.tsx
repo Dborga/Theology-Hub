@@ -10,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthDebug } from "@/components/AuthDebug";
 import { BookOpen, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -30,6 +32,7 @@ type SignInFormData = z.infer<typeof signInSchema>;
 
 export const AuthPage = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   const signUpForm = useForm<SignUpFormData>({
@@ -51,24 +54,26 @@ export const AuthPage = () => {
   });
 
   useEffect(() => {
-    // Check if user is already signed in
-    const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        navigate("/");
-      }
-    };
-    checkUser();
+    // Only redirect if we're sure the user is authenticated and not loading
+    if (!authLoading && user) {
+      console.log('User already authenticated, redirecting to home');
+      navigate("/");
+    }
+  }, [user, authLoading, navigate]);
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session) {
-        navigate("/");
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, [navigate]);
+  // Show loading while auth is initializing
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-peaceful flex items-center justify-center p-6">
+        <div className="text-center">
+          <div className="w-10 h-10 rounded-xl bg-gradient-divine flex items-center justify-center shadow-sacred mx-auto mb-4">
+            <BookOpen className="w-6 h-6 text-white animate-pulse" />
+          </div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   const onSignUp = async (data: SignUpFormData) => {
     setIsLoading(true);
@@ -145,6 +150,7 @@ export const AuthPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-peaceful flex items-center justify-center p-6">
+      <AuthDebug />
       <div className="w-full max-w-md">
         <div className="flex items-center justify-center mb-8">
           <Link to="/" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">

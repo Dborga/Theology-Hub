@@ -142,103 +142,49 @@ const PrayerJournalPage = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [verses, setVerses] = useState<PrayerVerse[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [globalUsedVerses, setGlobalUsedVerses] = useState<string[]>([]);
 
   const selectedCategoryData = selectedCategory 
     ? prayerCategories.find(cat => cat.id === selectedCategory)
     : null;
 
-  // Hardcoded verses as fallback while API is being fixed
-  const getHardcodedVerses = (categoryId: string): PrayerVerse[] => {
-    const versesByCategory: Record<string, PrayerVerse[]> = {
-      'adoration': [
-        {
-          reference: "Psalm 145:3",
-          text: "Great is the Lord and most worthy of praise; his greatness no one can fathom.",
-          explanation: "This verse declares God's infinite greatness and worthiness of our praise and adoration."
-        },
-        {
-          reference: "Revelation 4:11",
-          text: "You are worthy, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they were created and have their being.",
-          explanation: "This verse proclaims God's worthiness to receive all glory as the Creator of everything."
-        },
-        {
-          reference: "Psalm 96:4",
-          text: "For great is the Lord and most worthy of praise; he is to be feared above all gods.",
-          explanation: "This verse emphasizes God's supremacy and His deserving of our reverent worship."
-        }
-      ],
-      'thanksgiving': [
-        {
-          reference: "1 Thessalonians 5:18",
-          text: "Give thanks in all circumstances; for this is God's will for you in Christ Jesus.",
-          explanation: "This verse teaches us to maintain a heart of gratitude in every situation."
-        },
-        {
-          reference: "Psalm 136:1",
-          text: "Give thanks to the Lord, for he is good. His love endures forever.",
-          explanation: "This verse reminds us of God's goodness and eternal love as reasons for thanksgiving."
-        }
-      ],
-      'confession': [
-        {
-          reference: "1 John 1:9",
-          text: "If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness.",
-          explanation: "This verse assures us of God's faithful forgiveness when we confess our sins."
-        },
-        {
-          reference: "Psalm 51:10",
-          text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.",
-          explanation: "David's prayer for spiritual cleansing and renewal after confession."
-        }
-      ],
-      'petition': [
-        {
-          reference: "Philippians 4:6",
-          text: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
-          explanation: "This verse teaches us how to bring our needs and requests to God in prayer."
-        },
-        {
-          reference: "Matthew 7:7",
-          text: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.",
-          explanation: "Jesus encourages us to persistently ask God for what we need."
-        }
-      ]
-    };
-
-    return versesByCategory[categoryId] || [
-      {
-        reference: "Psalm 145:3",
-        text: "Great is the Lord and most worthy of praise; his greatness no one can fathom.",
-        explanation: `This verse relates to ${categoryId} prayer by guiding us in our spiritual communication with God.`
-      }
-    ];
-  };
-
-  const loadVerses = async (categoryId: string, isRefresh = false) => {
+  const loadNewVerses = async (categoryId: string, isRefresh = false) => {
     setIsLoading(true);
     try {
-      // Try API first, fallback to hardcoded verses
-      let newVerses: PrayerVerse[] = [];
+      console.log('Starting to load verses for category:', categoryId);
+      const excludeVerses = isRefresh ? [] : globalUsedVerses;
+      console.log('Excluded verses:', excludeVerses.length);
       
-      try {
-        newVerses = await PrayerVerseService.generateVerses(categoryId, []);
-        console.log('API verses loaded:', newVerses.length);
-      } catch (error) {
-        console.log('API failed, using hardcoded verses');
-        newVerses = getHardcodedVerses(categoryId);
-      }
+      const newVerses = await PrayerVerseService.generateVerses(categoryId, excludeVerses);
+      console.log('Received verses:', newVerses);
       
       if (newVerses.length > 0) {
-        setVerses(newVerses);
-        toast.success('Verses loaded successfully!');
+        if (isRefresh) {
+          setVerses(newVerses);
+          setGlobalUsedVerses(newVerses.map(v => v.reference));
+        } else {
+          setVerses(prev => [...prev, ...newVerses]);
+          setGlobalUsedVerses(prev => [...prev, ...newVerses.map(v => v.reference)]);
+        }
+        toast.success(`New verse loaded!`);
       } else {
-        setVerses(getHardcodedVerses(categoryId));
-        toast.info('Showing example verses while API is being fixed.');
+        toast.error('No verse received from the service.');
       }
     } catch (error) {
-      console.error('Error loading verses:', error);
-      setVerses(getHardcodedVerses(categoryId));
-      toast.info('Showing example verses while API is being fixed.');
+      console.error('Detailed error loading verses:', error);
+      
+      // More specific error messages
+      if (error.message.includes('Failed to generate verses')) {
+        toast.error('Verse service is temporarily unavailable. Please try again in a moment.', {
+          duration: 5000
+        });
+      } else if (error.message.includes('network') || error.message.includes('connection')) {
+        toast.error('Network connection issue. Please check your internet connection.');
+      } else if (error.message.includes('timeout')) {
+        toast.error('Request timed out. Please try again.');
+      } else {
+        toast.error('Unable to load verses. Please try again in a few moments.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -247,21 +193,21 @@ const PrayerJournalPage = () => {
   const handleCategorySelect = async (categoryId: string) => {
     setSelectedCategory(categoryId);
     setVerses([]);
-    await loadVerses(categoryId, true);
+    // Start fresh for new category - don't exclude any verses initially
+    await loadNewVerses(categoryId, true);
   };
 
   const handleLoadMore = () => {
     if (selectedCategory) {
-      // Add more hardcoded verses or refresh current ones
-      const moreVerses = getHardcodedVerses(selectedCategory);
-      setVerses(prev => [...prev, ...moreVerses]);
-      toast.success('More verses added!');
+      loadNewVerses(selectedCategory, false);
     }
   };
 
   const handleRefresh = () => {
     if (selectedCategory) {
-      loadVerses(selectedCategory, true);
+      setVerses([]);
+      setGlobalUsedVerses([]);
+      loadNewVerses(selectedCategory, true);
     }
   };
 
@@ -289,7 +235,7 @@ const PrayerJournalPage = () => {
             Prayer Journal
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Explore different types of biblical prayer with verses to guide your spiritual journey
+            Explore different types of biblical prayer with carefully selected Bible verses to guide your spiritual journey
           </p>
         </div>
 
@@ -316,7 +262,7 @@ const PrayerJournalPage = () => {
                 </CardHeader>
                 <CardContent>
                   <Badge variant="secondary" className="text-xs">
-                    AI Generated Verses
+                    One Verse at a Time
                   </Badge>
                 </CardContent>
               </Card>
@@ -334,20 +280,30 @@ const PrayerJournalPage = () => {
                 Back to Categories
               </Button>
               
-              <div className="flex items-center space-x-4 mb-6">
-                <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
-                  {selectedCategoryData && (
-                    <selectedCategoryData.icon className="w-8 h-8 text-primary" />
-                  )}
+              <div className="flex justify-between items-center mb-6">
+                <div className="flex items-center space-x-4">
+                  <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
+                    {selectedCategoryData && (
+                      <selectedCategoryData.icon className="w-8 h-8 text-primary" />
+                    )}
+                  </div>
+                  <div>
+                    <h2 className="text-3xl font-serif font-bold text-foreground">
+                      {selectedCategoryData?.title}
+                    </h2>
+                    <p className="text-lg text-muted-foreground">
+                      {selectedCategoryData?.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="text-3xl font-serif font-bold text-foreground">
-                    {selectedCategoryData?.title}
-                  </h2>
-                  <p className="text-lg text-muted-foreground">
-                    {selectedCategoryData?.description}
-                  </p>
-                </div>
+                {verses.length > 0 && (
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-primary">{verses.length}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {verses.length === 1 ? 'Verse' : 'Verses'} Collected
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -360,18 +316,38 @@ const PrayerJournalPage = () => {
                   className="flex items-center gap-2"
                 >
                   <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-                  New Selection
+                  Start Fresh
                 </Button>
                 <Button 
                   onClick={handleLoadMore}
                   disabled={isLoading}
                   className="flex items-center gap-2"
                 >
-                  {isLoading ? 'Loading...' : 'Load More Verses'}
+                  {isLoading ? 'Loading...' : 'Get Another Verse'}
                 </Button>
+                {globalUsedVerses.length > 0 && (
+                  <Badge variant="outline" className="flex items-center gap-1">
+                    <span className="text-xs">
+                      {globalUsedVerses.length} verse{globalUsedVerses.length === 1 ? '' : 's'} in memory
+                    </span>
+                  </Badge>
+                )}
               </div>
 
               <div className="space-y-4">
+                {isLoading && verses.length === 0 && (
+                  <Card>
+                    <CardContent className="p-6 text-center">
+                      <div className="flex items-center justify-center space-x-2">
+                        <RefreshCw className="w-5 h-5 animate-spin text-primary" />
+                        <p className="text-muted-foreground">
+                          Finding a relevant Bible verse for your prayer category...
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+                
                 {verses.map((verse, index) => (
                   <Card key={index} className="border-l-4 border-l-primary">
                     <CardContent className="p-6">
@@ -394,7 +370,7 @@ const PrayerJournalPage = () => {
                 <Card>
                   <CardContent className="p-6 text-center">
                     <p className="text-muted-foreground">
-                      Click "New Selection" to load verses for this prayer category.
+                      Loading your first verse for this prayer category...
                     </p>
                   </CardContent>
                 </Card>

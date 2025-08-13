@@ -48,7 +48,7 @@ export const Navigation = () => {
   };
 
   const navItems = [
-    { name: "Study", href: "#study" },
+    { name: "Study", href: "/study-plans" },
     { name: "Scripture", href: "/scripture-explorer" },
     { name: "Prayer", href: "/prayer-journal" },
     { name: "Why Christianity?", href: "/why-christianity" },

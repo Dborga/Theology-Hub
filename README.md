@@ -1,73 +1,127 @@
-# Welcome to your Lovable project
+# Sacred Script Wisdom - Theology Hub
 
-## Project info
+A comprehensive theological study platform for believers to deepen their faith through systematic study and spiritual reflection.
 
-**URL**: https://lovable.dev/projects/414c85d8-cbac-467c-ad6c-b6ce6cd4af02
+## 🚀 Quick Start
 
-## How can I edit this code?
+### Prerequisites
+- Node.js 18+ and npm (install with [nvm](https://github.com/nvm-sh/nvm#installing-and-updating))
+- Supabase account and project
 
-There are several ways of editing your application.
+### Setup
 
-**Use Lovable**
+1. **Clone the repository**
+```bash
+git clone <your-repo-url>
+cd sacred-script-wisdom
+```
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/414c85d8-cbac-467c-ad6c-b6ce6cd4af02) and start prompting.
+2. **Install dependencies**
+```bash
+npm install
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+3. **Environment Configuration**
+```bash
+# Copy the example environment file
+cp .env.example .env
 
-**Use your preferred IDE**
+# Edit .env and add your Supabase credentials:
+# VITE_SUPABASE_URL=your_supabase_project_url
+# VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+4. **Start development server**
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## 🛠️ Technology Stack
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- **Frontend**: React 18 + TypeScript + Vite
+- **UI Library**: shadcn/ui + Tailwind CSS  
+- **Backend**: Supabase (Authentication, Database, Storage)
+- **Routing**: React Router v6
+- **State Management**: React Context API
+- **Forms**: React Hook Form + Zod validation
+- **Notifications**: Sonner (toast notifications)
 
-**Use GitHub Codespaces**
+## 🔒 Security & Environment Variables
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This project uses environment variables to secure sensitive configuration:
 
-## What technologies are used for this project?
+- `VITE_SUPABASE_URL` - Your Supabase project URL
+- `VITE_SUPABASE_PUBLISHABLE_KEY` - Your Supabase publishable (anon) key
 
-This project is built with:
+**Important Security Notes:**
+- Never commit `.env` files to version control
+- The publishable key is safe for client-side use (protected by RLS policies)
+- All sensitive data is handled by Supabase's Row Level Security
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📁 Project Structure
 
-## How can I deploy this project?
+```
+src/
+├── components/          # Reusable UI components
+├── contexts/           # React Context providers (Auth, etc.)
+├── hooks/              # Custom React hooks
+├── integrations/       # External service integrations (Supabase)
+├── lib/                # Utility functions
+├── pages/              # Route components
+└── services/           # API services and business logic
 
-Simply open [Lovable](https://lovable.dev/projects/414c85d8-cbac-467c-ad6c-b6ce6cd4af02) and click on Share -> Publish.
+supabase/
+├── config.toml         # Supabase configuration (gitignored)
+├── migrations/         # Database migrations
+└── functions/          # Edge functions
+```
 
-## Can I connect a custom domain to my Lovable project?
+## 🚀 Deployment
 
-Yes, you can!
+### Environment Setup
+1. Set up environment variables in your hosting platform
+2. Ensure Supabase RLS policies are properly configured
+3. Deploy using your preferred platform (Vercel, Netlify, etc.)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Build Production
+```bash
+npm run build
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## 🔐 Authentication & Authorization
+
+- User authentication via Supabase Auth
+- Row Level Security (RLS) policies protect user data
+- Session management with automatic token refresh
+- Protected routes for authenticated users only
+
+## 📱 Features
+
+- **User Authentication**: Secure sign up/sign in with email
+- **Study Plans**: Create and manage personal theological study plans
+- **Scripture Explorer**: Browse and study biblical texts
+- **Prayer Journal**: Private space for spiritual reflection
+- **Responsive Design**: Optimized for desktop and mobile
+- **Legal Compliance**: Privacy policy, terms of service, cookie policy
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Ensure environment variables are not committed
+5. Submit a pull request
+
+## 📞 Contact
+
+- Email: yeshuathelight@yahoo.com
+- Instagram: [@yeshualordofhosts](https://www.instagram.com/yeshualordofhosts)
+- TikTok: [@yeshuathelight](https://www.tiktok.com/@yeshuathelight)
+
+## 📄 License
+
+This project is private and proprietary.
+
+---
+
+**© 2025 Theology Hub** - Empowering believers through systematic theological study

@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 import { 
   BookOpen, 
   Plus, 
@@ -18,7 +19,8 @@ import {
   ArrowLeft,
   FileText,
   Highlighter,
-  Edit3
+  Edit3,
+  LogOut
 } from "lucide-react";
 
 interface HighlightedContent {
@@ -42,33 +44,83 @@ const StudyPlansPage = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const { user, loading: authLoading, signOut: authSignOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      navigate('/auth');
+    console.log('StudyPlansPage useEffect - authLoading:', authLoading, 'user:', user?.email);
+    
+    // Don't do anything while auth is loading
+    if (authLoading) {
+      console.log('Auth is still loading, waiting...');
       return;
     }
-    setUser(session.user);
+    
+    // If no user after auth is done loading, redirect to auth
+    if (!user) {
+      console.log('No user found after auth loaded, redirecting to auth');
+      // Add a small delay to prevent immediate redirect loops
+      setTimeout(() => {
+        navigate('/auth');
+      }, 100);
+      return;
+    }
+    
+    // User is authenticated, fetch study plans
+    console.log('User authenticated, fetching study plans for:', user.email);
     fetchStudyPlans();
-  };
+  }, [user, authLoading]); // Remove navigate from dependencies to prevent loops
 
   const fetchStudyPlans = async () => {
+    if (!user) {
+      console.log('No user available for fetchStudyPlans');
+      setLoading(false);
+      return;
+    }
+    
     try {
+      console.log('Fetching study plans for user:', user.id);
+      setLoading(true);
+      
+      // Check if we have a valid session
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !session) {
+        console.error('Invalid session when fetching study plans:', sessionError);
+        throw new Error('Authentication required. Please sign in again.');
+      }
+      
+      console.log('Session valid, making database query...');
+      
       const { data, error } = await supabase
         .from('study_plans')
         .select('*')
+        .eq('user_id', user.id)
         .order('updated_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase error fetching study plans:', error);
+        console.error('Error details:', {
+          code: error.code,
+          message: error.message,
+          details: error.details,
+          hint: error.hint
+        });
+        
+        // Handle specific error cases
+        if (error.code === 'PGRST116') {
+          throw new Error('Study plans feature is not available. Please contact support.');
+        } else if (error.code === 'PGRST301' || error.message.includes('JWT')) {
+          throw new Error('Your session has expired. Please sign in again.');
+        } else if (error.message.includes('permission')) {
+          throw new Error('You do not have permission to access study plans.');
+        } else {
+          throw new Error(`Database error: ${error.message}`);
+        }
+      }
+      
+      console.log('Successfully fetched study plans:', data?.length || 0);
       const formattedData = (data || []).map(plan => ({
         ...plan,
         highlighted_content: Array.isArray(plan.highlighted_content) 
@@ -76,14 +128,23 @@ const StudyPlansPage = () => {
           : []
       }));
       setStudyPlans(formattedData);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching study plans:', error);
+      
+      // Don't redirect to auth on every error, only on auth errors
+      if (error.message.includes('Authentication required') || error.message.includes('expired')) {
+        setTimeout(() => {
+          navigate('/auth');
+        }, 1000);
+      }
+      
       toast({
         title: "Error",
-        description: "Failed to load study plans",
+        description: error.message || "Failed to load study plans",
         variant: "destructive"
       });
     } finally {
+      console.log('Setting loading to false');
       setLoading(false);
     }
   };
@@ -96,7 +157,15 @@ const StudyPlansPage = () => {
   };
 
   const savePlan = async () => {
-    if (!user) return;
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to save your study plan",
+        variant: "destructive"
+      });
+      navigate('/auth');
+      return;
+    }
 
     try {
       if (selectedPlan) {
@@ -108,7 +177,8 @@ const StudyPlansPage = () => {
             content,
             updated_at: new Date().toISOString()
           })
-          .eq('id', selectedPlan.id);
+          .eq('id', selectedPlan.id)
+          .eq('user_id', user.id); // Add user check for security
 
         if (error) throw error;
         
@@ -136,7 +206,7 @@ const StudyPlansPage = () => {
       }
 
       setIsEditing(false);
-      fetchStudyPlans();
+      await fetchStudyPlans();
       toast({
         title: "Success",
         description: "Study plan saved successfully"
@@ -152,11 +222,22 @@ const StudyPlansPage = () => {
   };
 
   const deletePlan = async (planId: string) => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to delete study plans",
+        variant: "destructive"
+      });
+      navigate('/auth');
+      return;
+    }
+
     try {
       const { error } = await supabase
         .from('study_plans')
         .delete()
-        .eq('id', planId);
+        .eq('id', planId)
+        .eq('user_id', user.id); // Add user check for security
 
       if (error) throw error;
 
@@ -187,7 +268,69 @@ const StudyPlansPage = () => {
     setIsEditing(false);
   };
 
-  if (loading) {
+  const signOut = async () => {
+    try {
+      await authSignOut();
+      
+      // Clear local state
+      setStudyPlans([]);
+      setSelectedPlan(null);
+      setIsEditing(false);
+      
+      toast({
+        title: "Signed out successfully",
+        description: "You have been signed out of your account"
+      });
+      
+      navigate('/');
+    } catch (error) {
+      console.error('Error signing out:', error);
+      toast({
+        title: "Error",
+        description: "Failed to sign out",
+        variant: "destructive"
+      });
+    }
+  };
+
+  // Test database connectivity
+  const testDatabaseConnection = async () => {
+    try {
+      console.log('Testing database connection...');
+      const { data: { session } } = await supabase.auth.getSession();
+      console.log('Current session:', session ? 'exists' : 'null');
+      
+      // Test a simple query
+      const { data, error } = await supabase
+        .from('study_plans')
+        .select('count(*)')
+        .limit(1);
+        
+      if (error) {
+        console.error('Database test error:', error);
+        toast({
+          title: "Database Test Failed",
+          description: `Error: ${error.message}`,
+          variant: "destructive"
+        });
+      } else {
+        console.log('Database test successful:', data);
+        toast({
+          title: "Database Test Successful",
+          description: "Database connection is working"
+        });
+      }
+    } catch (error: any) {
+      console.error('Database test failed:', error);
+      toast({
+        title: "Database Test Failed",
+        description: error.message,
+        variant: "destructive"
+      });
+    }
+  };
+
+  if (authLoading || loading) {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
@@ -207,7 +350,7 @@ const StudyPlansPage = () => {
       
       <main className="container mx-auto px-6 py-8">
         <div className="mb-8 space-y-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between">
             <Button
               variant="ghost"
               onClick={() => navigate('/')}
@@ -216,6 +359,26 @@ const StudyPlansPage = () => {
               <ArrowLeft className="w-4 h-4" />
               Return Home
             </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                onClick={() => navigate('/#study')}
+                className="flex items-center gap-2"
+              >
+                <BookOpen className="w-4 h-4" />
+                Browse Study Categories
+              </Button>
+              {user && (
+                <Button
+                  variant="outline"
+                  onClick={signOut}
+                  className="flex items-center gap-2 text-destructive hover:text-destructive"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </Button>
+              )}
+            </div>
           </div>
           
           <div className="text-center space-y-2">

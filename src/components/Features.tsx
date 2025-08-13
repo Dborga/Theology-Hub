@@ -87,8 +87,9 @@ export const Features = () => {
                       navigate('/scripture-explorer');
                     } else if (feature.title === 'Prayer Journal') {
                       navigate('/prayer-journal');
+                    } else if (feature.title === 'Study Plans') {
+                      navigate('/study-plans');
                     }
-                    // Add other feature navigations here
                   }}
                 >
                   Explore Feature

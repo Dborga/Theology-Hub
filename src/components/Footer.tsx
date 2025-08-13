@@ -1,11 +1,11 @@
-import { BookOpen, Heart, Mail, Github } from "lucide-react";
+import { BookOpen, Mail, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -26,11 +26,15 @@ export const Footer = () => {
                   </svg>
                 </a>
               </Button>
-              <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-foreground/10">
-                <Github className="w-4 h-4" />
+              <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-foreground/10" asChild>
+                <a href="https://www.instagram.com/yeshualordofhosts?igsh=MWxtMjUzbTd3cWxlag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+                  <Instagram className="w-4 h-4" />
+                </a>
               </Button>
-              <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-foreground/10">
-                <Mail className="w-4 h-4" />
+              <Button variant="ghost" size="sm" className="text-primary-foreground hover:bg-primary-foreground/10" asChild>
+                <a href="mailto:yeshuathelight@yahoo.com">
+                  <Mail className="w-4 h-4" />
+                </a>
               </Button>
             </div>
           </div>
@@ -46,25 +50,11 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Resources */}
-          <div className="space-y-4">
-            <h3 className="font-serif font-semibold text-lg">Resources</h3>
-            <ul className="space-y-2 text-primary-foreground/80">
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Theology Library</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Study Notes</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Prayer Journal</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Mobile App</a></li>
-            </ul>
-          </div>
-
           {/* Support */}
           <div className="space-y-4">
             <h3 className="font-serif font-semibold text-lg">Support</h3>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Help Center</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Community</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Contact Us</a></li>
-              <li><a href="#" className="hover:text-primary-foreground transition-colors">Feedback</a></li>
+              <li><a href="/contact" className="hover:text-primary-foreground transition-colors">Contact Us</a></li>
             </ul>
           </div>
         </div>
@@ -73,12 +63,12 @@ export const Footer = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-primary-foreground/60 text-sm">
-            © 2024 Theology Hub. Made with <Heart className="w-4 h-4 inline text-sacred mx-1" /> for the faith community.
+            © 2025 Theology Hub
           </p>
           <div className="flex items-center gap-6 text-sm text-primary-foreground/60">
-            <a href="#" className="hover:text-primary-foreground transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-primary-foreground transition-colors">Cookie Policy</a>
+            <a href="/privacy-policy" className="hover:text-primary-foreground transition-colors">Privacy Policy</a>
+            <a href="/terms-of-service" className="hover:text-primary-foreground transition-colors">Terms of Service</a>
+            <a href="/cookie-policy" className="hover:text-primary-foreground transition-colors">Cookie Policy</a>
           </div>
         </div>
       </div>
